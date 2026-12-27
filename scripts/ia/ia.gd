@@ -2,7 +2,8 @@
 ## Per ogni richiesta valuta le opzioni simulandole su una copia dello stato:
 ## applica l'opzione, completa le sotto-decisioni in modo goloso e valuta lo stato
 ## raggiunto alla fine della propria sequenza (quando torna il menu o tocca ad altri).
-## Livelli: 1 = facile (valutazione grezza e un po' di casualità), 2 = normale, 3 = esperto.
+## Livelli: 1 = facile (pesi a mano e un po' di casualità), 2 = normale (rete di valutazione),
+## 3 = esperto (rete + simulazione dei turni seguenti, miei e degli avversari).
 class_name IA
 extends RefCounted
 
@@ -32,11 +33,11 @@ func _init(liv: int = 2) -> void:
 	usa_rete = liv >= 2 and ReteValore.pronta()
 
 # --- sguardo in avanti (livello 3)
-var candidate := 4            # mosse migliori da approfondire
-var margine := 4.0            # mosse più lontane di così dalla migliore non si approfondiscono
-var mondi := 8                # futuri diversi simulati per ogni mossa
-var orizzonte := 8            # turni (di tutti i giocatori) giocati in ogni futuro
-var ms_max := 4000            # tempo massimo per decisione
+var candidate := 3            # mosse migliori da approfondire
+var margine := 2.5            # mosse più lontane di così dalla migliore non si approfondiscono
+var mondi := 6                # futuri diversi simulati per ogni mossa
+var orizzonte := 6            # turni (di tutti i giocatori) giocati in ogni futuro
+var ms_max := 3000            # tempo massimo per decisione
 var _m: Motore
 var _l: Array = []
 var _stat: Array = []         # [somma, quanti, id, valore immediato]

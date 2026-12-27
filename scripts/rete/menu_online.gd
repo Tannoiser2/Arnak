@@ -169,7 +169,7 @@ func _inizia_host() -> void:
 			umani_remoti[gioc.size()] = i
 			gioc.append({"nome": posti[i]["nome"], "ia": false, "colore": Motore.COLORI[i], "posto": i})
 		elif tipo_posti[i] == "ia":
-			gioc.append({"nome": ["Prof. Kutil", "Ruby", "Dr. Ara", "Mina"][i], "ia": true, "livello_ia": 2, "colore": Motore.COLORI[i], "posto": i})
+			gioc.append({"nome": ["Prof. Kutil", "Ruby", "Dr. Ara", "Mina"][i], "ia": true, "livello_ia": 3, "colore": Motore.COLORI[i], "posto": i})
 	if gioc.is_empty():
 		return
 	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
