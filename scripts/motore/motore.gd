@@ -1695,6 +1695,7 @@ func _scopri_sito(gi: int, sid: String) -> void:
 	var g: Dictionary = s["giocatori"][gi]
 	var si: Dictionary = s["siti"][sid]
 	si["scoperto"] = true
+	si["scopritore"] = gi
 	var effetto_idolo := []
 	for k in si["idoli"].size():
 		var iid: String = si["idoli"][k]

@@ -12,11 +12,11 @@ const VALORE := {"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 
 
 ## Pesi della valutazione (tarati con partite IA contro IA, vedi tools/tara_ia.gd).
 var P := {
-	"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 1.6, "gioiello": 2.6,
-	"lente": 3.0, "quaderno": 2.0, "tempio": 4.0, "squilibrio": 0.5,
-	"oggetto": 0.9, "oggetto_costo": 0.25, "artefatto": 1.0, "artefatto_costo": 0.3,
-	"paura": 0.4, "mano": 0.35, "assistente": 2.8, "assistente_oro": 3.6, "pronto": 0.4,
-	"dono": 0.8, "idolo_casse": 0.6, "archeologo": 1.2, "minaccia": 1.2, "avversario": 0.15,
+	"moneta": 0.75, "bussola": 1.95, "tavoletta": 1.15, "freccia": 1.6, "gioiello": 2.6, "lente": 3.0,
+	"quaderno": 1.2, "tempio": 4.0, "squilibrio": 0.85, "oggetto": 0.9, "oggetto_costo": 0.25, "artefatto": 1.0,
+	"artefatto_costo": 0.3, "paura": 0.729, "mano": 0.35, "assistente": 1.26, "assistente_oro": 3.6, "pronto": 0.4,
+	"dono": 0.8, "idolo_casse": 0.81, "archeologo": 1.2, "minaccia": 0.72, "avversario": 0.203, "scoperta": 2.5,
+	"preda": 0.5, "slancio": 0.0,
 }
 var livello := 2
 var rng := RandomNumberGenerator.new()
@@ -174,6 +174,13 @@ func _valuta(m: Motore, gi: int) -> float:
 	v += futuro * (righe_lente * P["lente"] + righe_quad * P["quaderno"])
 	if int(g["lente"]["r"]) > m.Dati_righe(m):
 		v += P["tempio"] * futuro
+	# la ricerca rende sempre di più salendo: conta metà del passo successivo (punti convessi)
+	var tab_r: Array = Dati.tabellone(m.s["lato"])["ricerca"]
+	var vicino: float = clamp(round_rim / 2.0, 0.0, 1.0)
+	if righe_lente < tab_r.size():
+		v += P["slancio"] * vicino * float(tab_r[righe_lente]["lente_punti"])
+	if righe_quad < tab_r.size():
+		v += P["slancio"] * vicino * float(tab_r[righe_quad]["quaderno_punti"])
 	if righe_lente > righe_quad + 2:
 		v -= P["squilibrio"] * (righe_lente - righe_quad - 2)
 	# qualità del mazzo: carte comprate hanno valore d'uso futuro
@@ -207,8 +214,23 @@ func _valuta(m: Motore, gi: int) -> float:
 		v += m.archeologi_liberi(g) * P["archeologo"]
 	# guardiani sui propri siti a fine round = paura
 	for sid in m.siti_occupati_da(gi):
-		if m.s["siti"][sid]["guardiano"] != "" and not g["flag"].get("maschera", false):
+		var gid: String = m.s["siti"][sid]["guardiano"]
+		if gid == "":
+			continue
+		# un guardiano che si può già sconfiggere è un'occasione, altrimenti una minaccia
+		var costo: Dictionary = m.costo_guardiano(gid)
+		var ok := true
+		for k in costo:
+			if g["risorse"].has(k) and int(g["risorse"][k]) < int(costo[k]):
+				ok = false
+		if ok and not g["passato"]:
+			v += P["preda"]
+		elif not g["flag"].get("maschera", false):
 			v -= P["minaccia"]
+	# siti scoperti da questo giocatore: idoli già presi e nuovi luoghi da scavare (guida BGA)
+	for sid in m.s["siti"]:
+		if int(m.s["siti"][sid].get("scopritore", -1)) == gi:
+			v += P["scoperta"] * futuro
 	# confronto con gli avversari
 	v -= _miglior_avversario(m, gi) * P["avversario"]
 	return v

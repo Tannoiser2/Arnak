@@ -12,7 +12,7 @@ BASE = {"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 1.6, "gio
         "lente": 3.0, "quaderno": 2.0, "tempio": 4.0, "squilibrio": 0.5,
         "oggetto": 0.9, "oggetto_costo": 0.25, "artefatto": 1.0, "artefatto_costo": 0.3,
         "paura": 0.4, "mano": 0.35, "assistente": 2.8, "assistente_oro": 3.6, "pronto": 0.4,
-        "dono": 0.8, "idolo_casse": 0.6, "archeologo": 1.2, "minaccia": 1.2, "avversario": 0.15}
+        "dono": 0.8, "idolo_casse": 0.6, "archeologo": 1.2, "minaccia": 1.2, "avversario": 0.15, "scoperta": 2.5, "preda": 0.5}
 
 def sfida(pa, pb, n, seme):
     fa, fb = os.path.join(DIR, 'a_%d.json' % seme), os.path.join(DIR, 'b_%d.json' % seme)
