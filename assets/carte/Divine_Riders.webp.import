@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/Divine_Riders.webp-7cd8b72b1746f2fd2a2455ecf1
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.82
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -1,26 +1,35 @@
-## Avvia una partita di prova, gioca qualche mossa con la IA e salva uno screenshot.
+## Screenshot di prova: -- <file.png> <modo> [mosse]   modi: menu, regole, tutorial, partita
 extends SceneTree
-var fotogrammi := 0
+var f := 0
 var princ
 func _init() -> void:
-	var scena = load("res://scenes/principale.tscn").instantiate()
-	root.add_child(scena)
-	princ = scena
+	princ = load("res://scenes/principale.tscn").instantiate()
+	root.add_child(princ)
 func _process(_d: float) -> bool:
-	fotogrammi += 1
-	var args := OS.get_cmdline_user_args()
-	var mosse: int = int(args[1]) if args.size() > 1 else 0
-	if fotogrammi == 3 and princ.tavolo == null:
-		princ._avvia_partita({"giocatori": [{"nome": "Stefano"}, {"nome": "Prof. Kutil", "ia": true}], "seme": 42})
-	if fotogrammi == 6 and princ.tavolo and mosse > 0:
+	f += 1
+	var a := OS.get_cmdline_user_args()
+	var modo: String = a[1] if a.size() > 1 else "partita"
+	var mosse: int = int(a[2]) if a.size() > 2 else 0
+	if f == 3:
+		match modo:
+			"regole":
+				princ._mostra_regolamento()
+			"tutorial":
+				princ._avvia_tutorial()
+			"partita":
+				princ._avvia_partita({"giocatori": [{"nome": "Stefano"}, {"nome": "Prof. Kutil", "ia": true}, {"nome": "Ruby", "ia": true}], "seme": 42})
+	if f == 5 and modo == "regole":
+		princ.get_child(princ.get_child_count() - 1)._mostra(8)
+	if f == 6 and modo == "partita" and mosse > 0:
 		var m: Motore = princ.tavolo.m
 		var ia := IA.new(2)
-		for k in mosse:
-			if m.s["finita"]:
-				break
+		var k := 0
+		while k < mosse and not m.s["finita"]:
 			m.applica(ia.scegli(m))
-	if fotogrammi == 20:
-		var img := root.get_viewport().get_texture().get_image()
-		img.save_png(args[0] if args.size() > 0 else "/tmp/shot.png")
+			k += 1
+		# riporta il turno a un umano in attesa
+		princ.tavolo.aggiorna()
+	if f == 25:
+		root.get_viewport().get_texture().get_image().save_png(a[0])
 		quit()
 	return false

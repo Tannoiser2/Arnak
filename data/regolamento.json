@@ -1,0 +1,68 @@
+{
+ "pagine": [
+  {
+   "titolo": "Benvenuto ad Arnak",
+   "testo": "Guidi una spedizione sull'isola inesplorata di Arnak. In 5 round mandi i tuoi archeologi a scavare nei siti, scopri nuove rovine con i loro idoli, affronti i guardiani che le proteggono, migliori il tuo mazzo con oggetti e artefatti e porti avanti la ricerca fino al Tempio Perduto.\n\nVince chi a fine partita ha più punti. I punti arrivano dal percorso di ricerca, dalle tessere tempio, dagli idoli, dai guardiani sconfitti e dalle carte acquistate; ogni Paura nel mazzo toglie un punto.\n\nLe risorse: le monete servono per comprare oggetti; le bussole per scoprire siti e trovare artefatti; le tavolette per usare gli artefatti dalla mano e per la ricerca; le punte di freccia per sconfiggere i guardiani e per la ricerca; i gioielli, rari, per le tappe più alte della ricerca.\n\nIn questa versione digitale le carte sono comandi: toccale per usarle. Gli elementi che puoi usare sono evidenziati in oro; le scelte che non corrispondono a un oggetto sul tavolo compaiono come pulsanti nella barra in basso. Tieni premuta una carta (o passaci sopra col mouse) per vederla in grande."
+  },
+  {
+   "titolo": "Preparazione",
+   "testo": "Il tabellone mostra, in alto, la fila delle carte con il bastone della luna; al centro l'isola con 5 siti di campo già disponibili (in basso), 8 siti di livello I e 4 di livello II da scoprire, ognuno con i suoi idoli; a destra il percorso di ricerca che sale fino al Tempio Perduto.\n\nOgni giocatore ha 2 archeologi, una lente d'ingrandimento e un quaderno sul punto di partenza della ricerca, e un mazzo iniziale di 6 carte: 2 Finanziamento, 2 Esplorazione e 2 Paure. Pesca 5 carte.\n\nRisorse iniziali secondo l'ordine di turno: 1° giocatore 2 monete; 2° una moneta e una bussola; 3° 2 monete e una bussola; 4° una moneta e 2 bussole.\n\nCon 2 giocatori ogni sito di campo ha un solo spazio per archeologo; con 3 giocatori il secondo spazio è bloccato in 3 siti di campo a caso. La fila inizia con 1 artefatto a sinistra del bastone e 5 oggetti a destra."
+  },
+  {
+   "titolo": "Il round",
+   "testo": "1. Ognuno pesca fino ad avere 5 carte in mano.\n2. A partire dal primo giocatore si fanno turni a giro. Nel tuo turno fai UNA azione principale e quante azioni gratuite vuoi (prima, durante o dopo).\n3. Quando non vuoi o non puoi fare altro, passi: salti i turni successivi del round. Il round finisce quando tutti hanno passato.\n4. Fine del round: riprendi i tuoi archeologi (per ogni archeologo che torna da un sito con un guardiano prendi una Paura), le carte che hai giocato vengono mescolate e messe in fondo al tuo mazzo, gli assistenti tornano pronti.\n5. Nella fila vengono esiliate le due carte vicine al bastone della luna, il bastone avanza di un round e la fila si riempie: ogni round ci sono un artefatto in più e un oggetto in meno. Il primo giocatore passa a sinistra.\n\nDopo il round V si contano i punti."
+  },
+  {
+   "titolo": "Azioni principali",
+   "testo": "Scavare in un sito: paga il costo di viaggio dello spazio libero, metti lì un tuo archeologo e ricevi l'effetto del sito.\n\nScoprire un nuovo sito: paga le bussole (3 per il livello I, 6 per il livello II) e il viaggio; prendi l'idolo (o i due idoli) del sito e usa l'effetto di quello scoperto; si rivela una tessera sito e ne usi l'effetto; infine si risveglia un guardiano che resta sul sito.\n\nSconfiggere un guardiano: su un sito dove hai un archeologo, paghi il costo scritto in basso sulla tessera; il guardiano va da te: vale 5 punti e una volta per partita puoi usarne il dono.\n\nComprare un oggetto (con monete: va in fondo al tuo mazzo) o un artefatto (con bussole: va subito nell'area di gioco e puoi usarne l'effetto gratis).\n\nGiocare una carta il cui effetto non è gratuito. Gli artefatti giocati dalla mano costano una tavoletta.\n\nRicercare: fai avanzare la lente o il quaderno.\n\nPassare."
+  },
+  {
+   "titolo": "Viaggio e pagamento",
+   "testo": "Ogni carta ha in alto a sinistra uno o due simboli di viaggio: stivale, auto, barca o aereo. Per pagare un viaggio metti in gioco carte dalla mano usandone solo il simbolo (non l'effetto).\n\nGerarchia: l'aereo paga qualsiasi simbolo; auto e barca pagano anche lo stivale; lo stivale paga solo lo stivale. Una carta con due simboli può pagare un costo doppio.\n\nAssumere un pilota: in qualsiasi momento puoi pagare 2 monete per ottenere un aereo.\n\nLe Paure non hanno effetto ma hanno uno stivale: servono per andare nei siti di campo.\n\nAlcune carte, assistenti e doni danno simboli di viaggio da spendere nello stesso turno: restano disponibili fino alla fine del turno e il tavolo li mostra sotto le risorse."
+  },
+  {
+   "titolo": "Azioni gratuite",
+   "testo": "Le carte e gli effetti con il simbolo del lampo sono azioni gratuite: non consumano l'azione principale del turno.\n\nSono gratuite anche: usare un assistente (tranne il Mercante, che compra con sconto), mettere un idolo in uno spazio della plancia e usare il dono di un guardiano sconfitto.\n\nPuoi giocare le azioni gratuite anche dopo l'azione principale; quando hai finito tocca «Termina il turno»."
+  },
+  {
+   "titolo": "Idoli e spazi della plancia",
+   "testo": "Ogni idolo vale 3 punti a fine partita. Come azione gratuita puoi metterne uno nel primo spazio libero della plancia e scegliere uno dei 5 effetti: paga una moneta per un gioiello; una punta di freccia; 2 tavolette; una moneta e una bussola; pesca una carta.\n\nOgni spazio rimasto vuoto vale punti a fine partita (1, 2, 3 e 4 da sinistra): usare gli ultimi idoli ha quindi un costo. Un idolo messo in uno spazio non si sposta più (salvo carte come la Chiave di Pietra)."
+  },
+  {
+   "titolo": "Guardiani",
+   "testo": "Quando scopri un sito si risveglia un guardiano. Non ti blocca, ma a fine round prendi una Paura per ogni archeologo che torna da un sito con un guardiano, anche se non sei stato tu a risvegliarlo.\n\nPer sconfiggerlo devi avere un archeologo sul suo sito e pagare il costo (risorse, simboli di viaggio o carte da mettere in gioco). Alcune carte lo sconfiggono gratis (Rivoltella, Mazza da Guerra, Tagliola).\n\nIl dono di un guardiano si usa una volta per partita come azione gratuita: può dare un simbolo di viaggio, un esilio, una pesca o uno scambio. Il guardiano vale 5 punti anche se hai usato il dono.\n\nNon sempre conviene sconfiggerli: una Paura a fine partita vale solo -1."
+  },
+  {
+   "titolo": "Il percorso di ricerca",
+   "testo": "Con l'azione Ricercare porti la lente o il quaderno alla riga successiva, in una casella collegata a quella attuale, pagando il costo stampato sotto la casella di arrivo. Il quaderno non può mai superare la riga della lente.\n\nSe nella casella c'è una tessera bonus, il primo che arriva la prende e ne usa l'effetto. Poi ricevi l'effetto della riga: quello della lente o quello del quaderno, a seconda del segnalino mosso. Il quaderno ti fa prendere assistenti (righe 1 e 2), migliorarli al lato oro (righe 3 e 4), ottenere 3 bussole, un artefatto gratis e sconfiggere un guardiano gratis.\n\nA fine partita ogni segnalino vale i punti della sua riga.\n\nIl Tempio Perduto: quando la lente arriva in cima occupa lo spazio libero che vale di più (23, 21, 20 o 19 punti, in ordine d'arrivo) e scegli una tessera bonus dalla pila del tempio. Il quaderno non può entrare nel tempio.\n\nEsplorare il tempio: con la lente nel tempio, ogni azione Ricercare compra una tessera tempio: 11 punti (tutti e tre i costi), 6 punti (due costi vicini) o 2 punti (un costo). Le tessere sono limitate."
+  },
+  {
+   "titolo": "Assistenti",
+   "testo": "Gli assistenti si prendono dalla plancia rifornimento grazie al quaderno (o a carte e bonus). Puoi averne al massimo 2.\n\nOgni assistente si usa una volta per round, come azione gratuita: dopo l'uso si gira di lato (stanco) e torna pronto a fine round. Alcune carte lo ricaricano prima.\n\nMigliorare un assistente lo gira sul lato oro, più forte, e lo rende subito pronto.\n\nLe guide dei giocatori esperti consigliano di prendere un assistente già nel primo round e di migliorarlo appena possibile."
+  },
+  {
+   "titolo": "Esilio, Paura e carte",
+   "testo": "Esiliare toglie una carta dalla mano o dall'area di gioco per il resto della partita: è il modo per liberarsi delle Paure (che tornano nel mazzo delle Paure). Gli oggetti e gli artefatti esiliati vanno nelle pile dell'esilio.\n\n«Metti in gioco una carta dalla mano»: la carta va nell'area di gioco senza effetto e senza viaggio; se non hai carte in mano, l'effetto non si può usare.\n\nIl mazzo non si rimescola mai durante il round: le carte giocate tornano in fondo al mazzo solo a fine round. Un oggetto comprato va in fondo al mazzo, sopra le carte rimescolate a fine round, quindi di solito lo rivedi nel round successivo.\n\nSe devi prendere una Paura e il mazzo delle Paure è vuoto, prendi una tessera Paura che vale -2."
+  },
+  {
+   "titolo": "Punteggio finale",
+   "testo": "Ricerca: i punti della riga di lente e quaderno (nel tempio, i punti dello spazio occupato).\nTessere tempio: il loro valore.\nIdoli: 3 punti ciascuno, più i punti degli spazi della plancia rimasti vuoti.\nGuardiani sconfitti: 5 punti ciascuno.\nOggetti e artefatti: i punti in basso a destra.\nPaure: -1 ciascuna (tessere Paura -2).\n\nIn caso di parità vince chi è arrivato prima al Tempio Perduto; se nessuno ci è arrivato, chi ha più punti dalla ricerca."
+  },
+  {
+   "titolo": "Solitario: la spedizione rivale",
+   "testo": "In solitario giochi contro una spedizione rivale che agisce sempre per prima, con le regole del tabellone per 2 giocatori. Inizi con una moneta e una bussola.\n\nIl rivale ha 10 tessere azione: 5 scavi (uno per ogni risorsa dei siti di campo) e una tessera per coppia fra scoprire, ricercare, sconfiggere, comprare un oggetto, comprare un artefatto; la versione rossa è più aggressiva. Il numero di tessere rosse è la difficoltà (0-5; qui 2).\n\nIl rivale occupa siti per toglierti risorse, scopre siti (prendendo gli idoli), avanza con la sua lente, sconfigge i guardiani dove si trova e compra carte dalla fila: l'oggetto o artefatto che vale meno (verde) o più (rosso). Non spende risorse e non prende Paure. Passa solo quando ha usato tutte e 10 le tessere.\n\nIl rivale segna punti per la lente, le tessere tempio, i guardiani, le carte e gli idoli (3 per quelli diversi, 2 per i doppioni). Vinci se fai più punti."
+  },
+  {
+   "titolo": "Parole chiave",
+   "testo": "Attivare un sito: usi il suo effetto senza bisogno di un archeologo e senza pagare viaggio; non si possono attivare siti non scoperti.\nRicollocare: sposti un tuo archeologo già piazzato in uno spazio libero di un altro sito scoperto, senza pagare viaggio.\nSconto: riduce il costo indicato, senza scendere sotto zero e senza riportare il resto.\nOttenere una carta: come comprarla, ma senza pagarne il costo.\nSito occupato: un sito con almeno un archeologo (i guardiani non occupano).\nPassa per ottenere: devi passare per avere il beneficio.\nScambio: una tavoletta diventa punta di freccia, oppure una punta di freccia diventa gioiello."
+  },
+  {
+   "titolo": "Domande frequenti",
+   "testo": "Posso avere più di 5 carte in mano? Sì: il limite vale solo quando peschi a inizio round.\n\nPosso usare nello stesso round un oggetto appena comprato? Sì, se una pesca te lo porta in mano.\n\nCosa succede se il mazzo finisce? Non peschi più fino a fine round. Un oggetto comprato va nello spazio del mazzo.\n\nUna carta può spostare gli archeologi degli altri? No: nessun effetto agisce su carte, archeologi o segnalini degli altri giocatori.\n\nAttivare e ricollocare sono la stessa cosa? No: scavare o scoprire usa un archeologo dalla plancia e paga il viaggio; ricollocare sposta un archeologo già piazzato e non paga viaggio."
+  },
+  {
+   "titolo": "Le espansioni in questa versione",
+   "testo": "Sono incluse le carte, i siti, gli idoli, i guardiani e gli assistenti dell'espansione Capi Spedizione (mescolati con quelli del gioco base, come prevede il regolamento) e le carte promo Sassofono, Rune dell'Indovino, Ratto e Corno di Unicorno.\n\nI sei capi spedizione con le loro plance e abilità, i nuovi percorsi di ricerca, il lato Tempio del Serpente, Sentieri Tortuosi, Il Rifornimento Inaspettato e la campagna La Spedizione Scomparsa arriveranno nelle prossime versioni."
+  }
+ ]
+}

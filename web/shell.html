@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f3a2c">
+<title>Le Rovine Perdute di Arnak</title>
+<style>
+@font-face { font-family: 'AlegreyaSC'; src: url('font/AlegreyaSC-Bold.ttf'); }
+@font-face { font-family: 'Alegreya'; src: url('font/Alegreya-Medium.ttf'); }
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { background: #14261c; overflow: hidden; touch-action: none; font-family: 'Alegreya', serif; color: #3a2714; }
+#canvas { display: block; width: 100vw; height: 100vh; }
+#canvas:focus { outline: none; }
+#avvio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 10; text-align: center; padding: 20px;
+  background: linear-gradient(rgba(20,38,28,.55), rgba(20,38,28,.85)), url('copertina.webp') center/cover; }
+#avvio h1 { font-family: 'AlegreyaSC'; font-size: min(9vw, 96px); line-height: 1; margin: 0; color: #e0b04a; text-shadow: 0 4px 0 #3a2714, 0 0 30px #000; }
+#avvio .box { background: #e9d8b0; border: 4px solid #c9ab72; border-radius: 18px; padding: 18px 30px; max-width: 720px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+#avvio p { font-size: 22px; margin: 8px 0; }
+#avvio button { font-family: 'AlegreyaSC'; font-size: 36px; color: #e9d8b0; background: #2f5a41; border: 4px solid #e0b04a; border-radius: 14px; padding: 8px 36px; cursor: pointer; }
+#avvio .piccolo { font-size: 18px; color: #6b5636; }
+#avvio a { color: #2f5a41; font-weight: bold; }
+#stato { font-size: 20px; min-height: 28px; color: #e9d8b0; }
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas">Il tuo browser non supporta i canvas.</canvas>
+<div id="avvio">
+  <h1>Le Rovine Perdute di Arnak</h1>
+  <div class="box">
+    <p>Esplora l'isola, scopri i siti, affronta i guardiani e trova il Tempio Perduto.</p>
+    <button id="apri">Apri il tavolo</button>
+    <p class="piccolo">Per giocare col telefono: apri il tavolo sulla TV, poi «TV e telefoni / Online».<br>
+    Sei un giocatore? <a href="telefono.html">Entra dal telefono</a></p>
+  </div>
+  <div id="stato"></div>
+</div>
+<script src="js/vendor/qrcode.js"></script>
+<div id="versione" style="position:fixed;right:8px;bottom:2px;color:#c9ab72;font-size:12px;z-index:11">versione __VERSIONE__</div>
+<script src="$GODOT_URL?v=__VERSIONE__"></script>
+<script type="module">
+import './js/ponte.js?v=__VERSIONE__';
+const GODOT_CONFIG = $GODOT_CONFIG;
+GODOT_CONFIG.mainPack = (GODOT_CONFIG.mainPack || 'index.pck') + '?v=__VERSIONE__';
+const engine = new Engine(GODOT_CONFIG);
+const stato = document.getElementById('stato');
+const q = new URLSearchParams(location.search);
+async function schermoAcceso() { try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) { /* ok */ } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schermoAcceso(); });
+let partito = false;
+async function parti() {
+  if (partito) return;
+  partito = true;
+  schermoAcceso();
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) { stato.textContent = 'Questo browser non riesce ad aprire il gioco: ' + missing.join(', '); return; }
+  stato.innerHTML = 'Preparo la spedizione... <progress id="pr"></progress>';
+  const pr = document.getElementById('pr');
+  try {
+    await engine.startGame({ onProgress(cur, tot) { if (cur > 0 && tot > 0) { pr.value = cur; pr.max = tot; } } });
+    document.getElementById('avvio').remove();
+    document.getElementById('versione').remove();
+  } catch (e) { console.error(e); stato.textContent = 'Errore: ' + (e?.message || e); }
+}
+document.getElementById('apri').addEventListener('click', parti);
+if (q.has('auto')) parti();
+</script>
+</body>
+</html>

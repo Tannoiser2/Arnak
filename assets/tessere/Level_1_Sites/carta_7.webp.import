@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/carta_7.webp-5627baa3e6c177d7ef3b37d17be4ee2c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.82
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -38,6 +38,9 @@ var _ultimo_tocco := 0
 var _tocco_lungo: Timer
 var _anteprima_bloccata := false
 var tutorial = null          # gestore del tutorial (facoltativo)
+var ia_locale := true        # false sugli schermi remoti: l'IA gira sull'host
+var inoltra: Callable        # se impostato, le scelte vengono inviate all'host invece di applicarle
+var _finale_mostrato := false
 
 func _ready() -> void:
 	theme = Stile.tema()
@@ -65,7 +68,7 @@ func avvia(motore: Motore, umani: Array, tv: bool = false) -> void:
 	umani_locali = umani
 	modo_tv = tv
 	for i in m.s["n"]:
-		if m.s["giocatori"][i]["ia"]:
+		if m.s["giocatori"][i]["ia"] and ia_locale:
 			ias[i] = IA.new(int(m.s["giocatori"][i].get("livello_ia", 2)))
 	m.cambiato.connect(aggiorna)
 	_disponi()
@@ -189,7 +192,9 @@ func aggiorna() -> void:
 	_disegna_sinistra()
 	_disegna_barra(r, visibile)
 	if m.s["finita"]:
-		_mostra_finale()
+		if not _finale_mostrato:
+			_finale_mostrato = true
+			_mostra_finale()
 		return
 	if not r.is_empty() and ias.has(int(r["giocatore"])):
 		_timer_ia.start(0.45 if r["gestore"] == "menu" else 0.25)
@@ -200,7 +205,9 @@ func _richiesta_mia(r: Dictionary) -> bool:
 	if r.is_empty():
 		return false
 	var gi: int = r["giocatore"]
-	if ias.has(gi):
+	if ias.has(gi) or m.s["giocatori"][gi]["ia"]:
+		return false
+	if modo_tv:
 		return false
 	return umani_locali.has(gi) or umani_locali.is_empty()
 
@@ -232,6 +239,9 @@ func _chiave_opzione(o: Dictionary) -> String:
 func _scegli(o: Dictionary) -> void:
 	_nascondi_anteprima()
 	if tutorial and not tutorial.consenti(self, o):
+		return
+	if inoltra.is_valid():
+		inoltra.call(str(o["id"]))
 		return
 	m.applica(o["id"])
 
@@ -462,9 +472,9 @@ func _disegna_sito(c: Dictionary, campo: bool) -> void:
 		return
 	if si["scoperto"]:
 		var t := Dati.per_id("siti1" if si["livello"] == 1 else "siti2", si["tessera"])
-		var nodo := _immagine(strato_tab, t.get("img", ""), p - Vector2(0, 150), 300, chiave)
+		var nodo := _immagine(strato_tab, t.get("img", ""), p - Vector2(0, 120), 200, chiave)
 		if si["guardiano"] != "":
-			_immagine(strato_tab, Dati.per_id("guardiani", si["guardiano"])["img"], p - Vector2(0, 40), 230)
+			_immagine(strato_tab, Dati.per_id("guardiani", si["guardiano"])["img"], p + Vector2(70, -40), 140)
 	else:
 		var z := Control.new()
 		z.size = Vector2(260, 230)
@@ -765,7 +775,7 @@ func _disegna_barra(r: Dictionary, mia: bool) -> void:
 	var gi: int = r["giocatore"]
 	var g: Dictionary = m.s["giocatori"][gi]
 	if not mia:
-		barra_testo.text = "%s sta pensando..." % g["nome"] if ias.has(gi) else "In attesa di %s" % g["nome"]
+		barra_testo.text = "%s sta pensando..." % g["nome"] if g["ia"] else ("Tocca a %s: scegli sul telefono." % g["nome"] if modo_tv else "In attesa di %s" % g["nome"])
 		return
 	var testo: String = r["testo"]
 	if r["gestore"] == "menu":

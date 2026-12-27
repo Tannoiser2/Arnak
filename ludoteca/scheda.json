@@ -1,0 +1,13 @@
+{
+  "titolo": "Le Rovine Perdute di Arnak",
+  "sottotitolo": "con le carte di Capi Spedizione e le promo",
+  "descrizione": "Deckbuilding e piazzamento lavoratori sull'isola di Arnak: manda gli archeologi a scavare, scopri siti e idoli, affronta i guardiani e porta la ricerca fino al Tempio Perduto. Tutte le carte in italiano con la grafica originale, IA per i posti vuoti, solitario contro la spedizione rivale, tutorial guidato e regolamento completo. Si gioca sulla TV con i telefoni (QR code) o online con salvataggio su Firebase.",
+  "online": true,
+  "sezione": "conversione",
+  "ordine": 205,
+  "generi": [
+    "Deckbuilding",
+    "Piazzamento lavoratori",
+    "Avventura"
+  ]
+}
