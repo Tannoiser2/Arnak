@@ -136,6 +136,8 @@ func _inizia_locale() -> void:
 		if p["tipo"] == "vuoto":
 			continue
 		var capo: String = p.get("capo", "")
+		if capo != "" and capo != "casuale" and gioc.any(func(x): return x["capo"] == capo):
+			capo = "casuale"
 		if capo == "casuale":
 			capo = liberi.pop_back() if liberi.size() > 0 else ""
 		gioc.append({"nome": p["nome"], "ia": p["tipo"] == "ia", "livello_ia": p["livello"], "colore": Motore.COLORI[posti.find(p)], "capo": capo})

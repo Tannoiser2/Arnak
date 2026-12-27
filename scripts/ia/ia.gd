@@ -10,6 +10,14 @@ extends RefCounted
 # le tavolette servono per ricerca e artefatti, le bussole per scoperte e artefatti).
 const VALORE := {"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 1.6, "gioiello": 2.6}
 
+## Pesi della valutazione (tarati con partite IA contro IA, vedi tools/tara_ia.gd).
+var P := {
+	"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 1.6, "gioiello": 2.6,
+	"lente": 3.0, "quaderno": 2.0, "tempio": 4.0, "squilibrio": 0.5,
+	"oggetto": 0.9, "oggetto_costo": 0.25, "artefatto": 1.0, "artefatto_costo": 0.3,
+	"paura": 0.4, "mano": 0.35, "assistente": 2.8, "assistente_oro": 3.6, "pronto": 0.4,
+	"dono": 0.8, "idolo_casse": 0.6, "archeologo": 1.2, "minaccia": 1.2, "avversario": 0.15,
+}
 var livello := 2
 var rng := RandomNumberGenerator.new()
 
@@ -157,17 +165,17 @@ func _valuta(m: Motore, gi: int) -> float:
 	# risorse: valgono di più finché c'è tempo per spenderle; a fine partita poco
 	for r in VALORE:
 		var q: float = float(g["risorse"][r])
-		var val: float = VALORE[r] * (0.15 + 0.85 * clamp((round_rim - 1.0) / 4.0, 0.0, 1.0) + 0.15)
+		var val: float = float(P[r]) * (0.15 + 0.85 * clamp((round_rim - 1.0) / 4.0, 0.0, 1.0) + 0.15)
 		# rendimenti decrescenti sull'accumulo eccessivo
 		v += val * min(q, 6.0) + val * 0.4 * max(0.0, q - 6.0)
 	# potenziale di ricerca: ogni riga in più apre punti futuri
 	var righe_lente: int = int(g["lente"]["r"])
 	var righe_quad: int = int(g["quaderno"]["r"])
-	v += futuro * (righe_lente * 3.0 + righe_quad * 2.0)
+	v += futuro * (righe_lente * P["lente"] + righe_quad * P["quaderno"])
 	if int(g["lente"]["r"]) > m.Dati_righe(m):
-		v += 4.0 * futuro
+		v += P["tempio"] * futuro
 	if righe_lente > righe_quad + 2:
-		v -= 0.5 * (righe_lente - righe_quad - 2)
+		v -= P["squilibrio"] * (righe_lente - righe_quad - 2)
 	# qualità del mazzo: carte comprate hanno valore d'uso futuro
 	var paure := 0
 	var buone := 0.0
@@ -176,33 +184,33 @@ func _valuta(m: Motore, gi: int) -> float:
 			var c := Dati.carta(u)
 			match c.get("tipo", ""):
 				"paura": paure += 1
-				"oggetto": buone += 0.9 + float(c.get("costo", 0)) * 0.25
-				"artefatto": buone += 1.0 + float(c.get("costo", 0)) * 0.3
+				"oggetto": buone += P["oggetto"] + float(c.get("costo", 0)) * P["oggetto_costo"]
+				"artefatto": buone += P["artefatto"] + float(c.get("costo", 0)) * P["artefatto_costo"]
 	# (guida BGA) il mazzo conta soprattutto nei round 1-2: il valore d'uso cala in fretta
 	var fattore_mazzo: float = clamp((round_rim - 1.0) / 4.0, 0.0, 1.0)
 	v += fattore_mazzo * buone
 	# (guida BGA) le Paure non vanno esiliate in fretta: penalità moderata
-	v -= fattore_mazzo * paure * 0.4
+	v -= fattore_mazzo * paure * P["paura"]
 	# carte ancora in mano dopo aver agito valgono qualcosa nel turno (viaggio)
-	v += g["mano"].size() * 0.35 * (1.0 if not g["passato"] else 0.0)
+	v += g["mano"].size() * P["mano"] * (1.0 if not g["passato"] else 0.0)
 	# assistenti e doni
 	for a in g["assistenti"]:
 		# (guida BGA) assistenti presto e potenziati appena possibile
-		v += futuro * (3.6 if a["oro"] else 2.8) + (0.4 if not a["stanco"] else 0.0)
+		v += futuro * (P["assistente_oro"] if a["oro"] else P["assistente"]) + (P["pronto"] if not a["stanco"] else 0.0)
 	for gg in g["guardiani"]:
 		if not gg["usato"]:
-			v += 0.8
+			v += P["dono"]
 	# idoli non ancora usati negli spazi: opzione flessibile
-	v += g["idoli"].size() * 0.6 * futuro
+	v += g["idoli"].size() * P["idolo_casse"] * futuro
 	# archeologi ancora da usare in questo round
 	if not g["passato"]:
-		v += m.archeologi_liberi(g) * 1.2
+		v += m.archeologi_liberi(g) * P["archeologo"]
 	# guardiani sui propri siti a fine round = paura
 	for sid in m.siti_occupati_da(gi):
 		if m.s["siti"][sid]["guardiano"] != "" and not g["flag"].get("maschera", false):
-			v -= 1.2
+			v -= P["minaccia"]
 	# confronto con gli avversari
-	v -= _miglior_avversario(m, gi) * 0.15
+	v -= _miglior_avversario(m, gi) * P["avversario"]
 	return v
 
 func _miglior_avversario(m: Motore, gi: int) -> float:

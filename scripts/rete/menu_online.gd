@@ -7,6 +7,9 @@ signal avvia_partita(m: Motore, umani: Array, tv: bool)
 var rete: Rete
 var posti := {}          # indice -> {nome, uid}
 var tipo_posti := ["telefono", "ia", "vuoto", "vuoto"]
+var capo_posti := ["", "", "", ""]
+const CAPI_CHIAVI := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+const CAPI_NOMI := ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico"]
 var box: VBoxContainer
 var lista: VBoxContainer
 var qr_rect: TextureRect
@@ -134,6 +137,15 @@ func _aggiorna_lista() -> void:
 				tipo_posti[i] = "vuoto" if tipo_posti[i] == "ia" else "ia"
 				_aggiorna_lista())
 			hb.add_child(b)
+		var capo := OptionButton.new()
+		for t in CAPI_NOMI:
+			capo.add_item(t)
+		capo.selected = max(0, CAPI_CHIAVI.find(capo_posti[i]))
+		capo.custom_minimum_size = Vector2(190, 0)
+		capo.add_theme_font_override("font", Stile.font("medio"))
+		capo.add_theme_font_size_override("font_size", 18)
+		capo.item_selected.connect(func(k): capo_posti[i] = CAPI_CHIAVI[k])
+		hb.add_child(capo)
 		lista.add_child(hb)
 
 func _imposta_qr(testo: String) -> void:
@@ -160,6 +172,15 @@ func _inizia_host() -> void:
 			gioc.append({"nome": ["Prof. Kutil", "Ruby", "Dr. Ara", "Mina"][i], "ia": true, "livello_ia": 2, "colore": Motore.COLORI[i], "posto": i})
 	if gioc.is_empty():
 		return
+	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	for c in capo_posti:
+		liberi.erase(c)
+	liberi.shuffle()
+	for g in gioc:
+		var c: String = capo_posti[int(g["posto"])]
+		if c == "casuale":
+			c = liberi.pop_back() if liberi.size() > 0 else ""
+		g["capo"] = c
 	motore = Motore.new()
 	motore.nuova_partita({"giocatori": gioc})
 	motore.cambiato.connect(_pubblica)
