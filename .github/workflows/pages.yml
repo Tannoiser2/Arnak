@@ -43,6 +43,12 @@ jobs:
       - name: Esporta il tavolo e copia la pagina dei telefoni
         run: tools/costruisci_web.sh ./godot
 
+      - name: Abilita GitHub Pages (se non è già attivo)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+        continue-on-error: true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
