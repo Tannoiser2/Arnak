@@ -16,7 +16,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Soothsayers Runes.webp",
+   "img": "res://assets/carte/Soothsayers_Runes.webp",
    "espansione": "promo"
   },
   "9101": {
@@ -39,7 +39,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Saxophone.webp",
+   "img": "res://assets/carte/Saxophone.webp",
    "espansione": "promo"
   },
   "1207": {
@@ -63,7 +63,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Divine Riders.webp",
+   "img": "res://assets/carte/Divine_Riders.webp",
    "espansione": "capi"
   },
   "1210": {
@@ -94,7 +94,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/One-Eyed Statue.webp",
+   "img": "res://assets/carte/One-Eyed_Statue.webp",
    "espansione": "capi"
   },
   "1203": {
@@ -116,7 +116,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Guardians Lute.webp",
+   "img": "res://assets/carte/Guardians_Lute.webp",
    "espansione": "capi"
   },
   "1211": {
@@ -141,7 +141,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Pathfinders Hat.webp",
+   "img": "res://assets/carte/Pathfinders_Hat.webp",
    "espansione": "capi"
   },
   "1205": {
@@ -160,7 +160,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Guardians Fang.webp",
+   "img": "res://assets/carte/Guardians_Fang.webp",
    "espansione": "capi"
   },
   "1204": {
@@ -182,7 +182,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Cursed Idol.webp",
+   "img": "res://assets/carte/Cursed_Idol.webp",
    "espansione": "capi"
   },
   "1206": {
@@ -204,7 +204,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Rod of Division.webp",
+   "img": "res://assets/carte/Rod_of_Division.webp",
    "espansione": "capi"
   },
   "1209": {
@@ -223,7 +223,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Pedestal.webp",
+   "img": "res://assets/carte/Pedestal.webp",
    "espansione": "capi"
   },
   "1201": {
@@ -242,7 +242,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Cape of Dawn.webp",
+   "img": "res://assets/carte/Cape_of_Dawn.webp",
    "espansione": "capi"
   },
   "1202": {
@@ -261,7 +261,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Friendship Medallion.webp",
+   "img": "res://assets/carte/Friendship_Medallion.webp",
    "espansione": "capi"
   },
   "1212": {
@@ -280,7 +280,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Ruby Candleholder.webp",
+   "img": "res://assets/carte/Ruby_Candleholder.webp",
    "espansione": "capi"
   },
   "1208": {
@@ -299,7 +299,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Stone Key.webp",
+   "img": "res://assets/carte/Stone_Key.webp",
    "espansione": "base"
   },
   "1117": {
@@ -341,7 +341,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Army Belt.webp",
+   "img": "res://assets/carte/Army_Belt.webp",
    "espansione": "capi"
   },
   "1105": {
@@ -365,7 +365,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Parachute.webp",
+   "img": "res://assets/carte/Parachute.webp",
    "espansione": "capi"
   },
   "1114": {
@@ -393,7 +393,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Cat.webp",
+   "img": "res://assets/carte/Cat.webp",
    "espansione": "capi"
   },
   "1102": {
@@ -420,7 +420,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Goat.webp",
+   "img": "res://assets/carte/Goat.webp",
    "espansione": "capi"
   },
   "1101": {
@@ -447,7 +447,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Little Monkey.webp",
+   "img": "res://assets/carte/Little_Monkey.webp",
    "espansione": "capi"
   },
   "1107": {
@@ -473,7 +473,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Landing Net.webp",
+   "img": "res://assets/carte/Landing_Net.webp",
    "espansione": "capi"
   },
   "1103": {
@@ -497,7 +497,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Sieve.webp",
+   "img": "res://assets/carte/Sieve.webp",
    "espansione": "capi"
   },
   "1111": {
@@ -520,7 +520,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Fountain Pen.webp",
+   "img": "res://assets/carte/Fountain_Pen.webp",
    "espansione": "capi"
   },
   "1112": {
@@ -544,7 +544,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Coffee.webp",
+   "img": "res://assets/carte/Coffee.webp",
    "espansione": "capi"
   },
   "1116": {
@@ -569,7 +569,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Hammock.webp",
+   "img": "res://assets/carte/Hammock.webp",
    "espansione": "capi"
   },
   "1118": {
@@ -589,7 +589,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Camera.webp",
+   "img": "res://assets/carte/Camera.webp",
    "espansione": "capi"
   },
   "1106": {
@@ -625,7 +625,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Iron Rations.webp",
+   "img": "res://assets/carte/Iron_Rations.webp",
    "espansione": "capi"
   },
   "1104": {
@@ -651,7 +651,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Shovel.webp",
+   "img": "res://assets/carte/Shovel.webp",
    "espansione": "capi"
   },
   "1110": {
@@ -671,7 +671,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/First Aid Kit.webp",
+   "img": "res://assets/carte/First_Aid_Kit.webp",
    "espansione": "capi"
   },
   "1115": {
@@ -694,7 +694,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Airship.webp",
+   "img": "res://assets/carte/Airship.webp",
    "espansione": "capi"
   },
   "1108": {
@@ -713,7 +713,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Hand Lens.webp",
+   "img": "res://assets/carte/Hand_Lens.webp",
    "espansione": "capi"
   },
   "1109": {
@@ -758,7 +758,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Crowbar.webp",
+   "img": "res://assets/carte/Crowbar.webp",
    "espansione": "capi"
   },
   "1113": {
@@ -778,7 +778,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Tool Box.webp",
+   "img": "res://assets/carte/Tool_Box.webp",
    "espansione": "capi"
   },
   "1014": {
@@ -817,7 +817,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Blindsight.webp",
+   "img": "res://assets/carte/Blindsight.webp",
    "espansione": "capi"
   },
   "1013": {
@@ -861,7 +861,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Divine Guidance.webp",
+   "img": "res://assets/carte/Divine_Guidance.webp",
    "espansione": "capi"
   },
   "1016": {
@@ -905,7 +905,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Meditation.webp",
+   "img": "res://assets/carte/Meditation.webp",
    "espansione": "capi"
   },
   "1015": {
@@ -949,7 +949,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Wordly Goods.webp",
+   "img": "res://assets/carte/Wordly_Goods.webp",
    "espansione": "capi"
   },
   "1019": {
@@ -971,7 +971,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Special Delivery.webp",
+   "img": "res://assets/carte/Special_Delivery.webp",
    "espansione": "capi"
   },
   "1018": {
@@ -1023,7 +1023,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Resourcefulness.webp",
+   "img": "res://assets/carte/Resourcefulness.webp",
    "espansione": "capi"
   },
   "1017": {
@@ -1070,7 +1070,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Research Notes.webp",
+   "img": "res://assets/carte/Research_Notes.webp",
    "espansione": "capi"
   },
   "1020": {
@@ -1096,7 +1096,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Connections.webp",
+   "img": "res://assets/carte/Connections.webp",
    "espansione": "capi"
   },
   "1024": {
@@ -1113,7 +1113,7 @@
    ],
    "costo": 0,
    "punti": -2,
-   "img": "carte/Hidden Fear.webp",
+   "img": "res://assets/carte/Hidden_Fear.webp",
    "espansione": "capi"
   },
   "1023": {
@@ -1136,7 +1136,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Funding.webp",
+   "img": "res://assets/carte/Funding.webp",
    "espansione": "capi"
   },
   "1021": {
@@ -1181,7 +1181,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Piloting.webp",
+   "img": "res://assets/carte/Piloting.webp",
    "espansione": "capi"
   },
   "1022": {
@@ -1235,7 +1235,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Transmission.webp",
+   "img": "res://assets/carte/Transmission.webp",
    "espansione": "capi"
   },
   "1008": {
@@ -1258,7 +1258,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Funding_2.webp",
+   "img": "res://assets/carte/Funding_2.webp",
    "espansione": "capi"
   },
   "1007": {
@@ -1294,7 +1294,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Cartography.webp",
+   "img": "res://assets/carte/Cartography.webp",
    "espansione": "capi"
   },
   "1006": {
@@ -1330,7 +1330,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Hike.webp",
+   "img": "res://assets/carte/Hike.webp",
    "espansione": "capi"
   },
   "1005": {
@@ -1356,7 +1356,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Scouting.webp",
+   "img": "res://assets/carte/Scouting.webp",
    "espansione": "capi"
   },
   "1002": {
@@ -1382,7 +1382,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Tracking.webp",
+   "img": "res://assets/carte/Tracking.webp",
    "espansione": "capi"
   },
   "1004": {
@@ -1437,7 +1437,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Animal Bond.webp",
+   "img": "res://assets/carte/Animal_Bond.webp",
    "espansione": "capi"
   },
   "1001": {
@@ -1471,7 +1471,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Falconry.webp",
+   "img": "res://assets/carte/Falconry.webp",
    "espansione": "capi"
   },
   "1003": {
@@ -1494,7 +1494,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Funding_3.webp",
+   "img": "res://assets/carte/Funding_3.webp",
    "espansione": "capi"
   },
   "1011": {
@@ -1551,7 +1551,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Linguistics.webp",
+   "img": "res://assets/carte/Linguistics.webp",
    "espansione": "capi"
   },
   "1009": {
@@ -1577,7 +1577,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Arnakology.webp",
+   "img": "res://assets/carte/Arnakology.webp",
    "espansione": "capi"
   },
   "1012": {
@@ -1600,7 +1600,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Funding_4.webp",
+   "img": "res://assets/carte/Funding_4.webp",
    "espansione": "capi"
   },
   "1010": {
@@ -1634,7 +1634,7 @@
    ],
    "costo": 0,
    "punti": 0,
-   "img": "carte/Preservation.webp",
+   "img": "res://assets/carte/Preservation.webp",
    "espansione": "capi"
   },
   "0218": {
@@ -1658,7 +1658,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Serpents Gold.webp",
+   "img": "res://assets/carte/Serpents_Gold.webp",
    "espansione": "base"
   },
   "0201": {
@@ -1682,7 +1682,7 @@
    ],
    "costo": 4,
    "punti": 3,
-   "img": "carte/Treasure Chest.webp",
+   "img": "res://assets/carte/Treasure_Chest.webp",
    "espansione": "base"
   },
   "0213": {
@@ -1701,7 +1701,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Ornate Hammer.webp",
+   "img": "res://assets/carte/Ornate_Hammer.webp",
    "espansione": "base"
   },
   "0216": {
@@ -1733,7 +1733,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Star Charts.webp",
+   "img": "res://assets/carte/Star_Charts.webp",
    "espansione": "base"
   },
   "0214": {
@@ -1752,7 +1752,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Crystal Earring.webp",
+   "img": "res://assets/carte/Crystal_Earring.webp",
    "espansione": "base"
   },
   "0206": {
@@ -1776,7 +1776,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Ritual Dagger.webp",
+   "img": "res://assets/carte/Ritual_Dagger.webp",
    "espansione": "base"
   },
   "0205": {
@@ -1802,7 +1802,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Pathfinders Staff.webp",
+   "img": "res://assets/carte/Pathfinders_Staff.webp",
    "espansione": "base"
   },
   "0204": {
@@ -1827,7 +1827,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Runes of the Dead.webp",
+   "img": "res://assets/carte/Runes_of_the_Dead.webp",
    "espansione": "base"
   },
   "0225": {
@@ -1852,7 +1852,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Pathfinders Sandals.webp",
+   "img": "res://assets/carte/Pathfinders_Sandals.webp",
    "espansione": "base"
   },
   "0210": {
@@ -1874,7 +1874,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/War Club.webp",
+   "img": "res://assets/carte/War_Club.webp",
    "espansione": "base"
   },
   "0208": {
@@ -1899,7 +1899,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Tigerclaw Hairpin.webp",
+   "img": "res://assets/carte/Tigerclaw_Hairpin.webp",
    "espansione": "base"
   },
   "0217": {
@@ -1925,7 +1925,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Guardians Ocarina.webp",
+   "img": "res://assets/carte/Guardians_Ocarina.webp",
    "espansione": "base"
   },
   "0223": {
@@ -1948,7 +1948,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Passage Shell.webp",
+   "img": "res://assets/carte/Passage_Shell.webp",
    "espansione": "base"
   },
   "0212": {
@@ -1972,7 +1972,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Traders Scales.webp",
+   "img": "res://assets/carte/Traders_Scales.webp",
    "espansione": "base"
   },
   "0235": {
@@ -2009,7 +2009,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Sundial.webp",
+   "img": "res://assets/carte/Sundial.webp",
    "espansione": "base"
   },
   "0234": {
@@ -2028,7 +2028,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Decorated Horn.webp",
+   "img": "res://assets/carte/Decorated_Horn.webp",
    "espansione": "base"
   },
   "0228": {
@@ -2048,7 +2048,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Guiding Stone.webp",
+   "img": "res://assets/carte/Guiding_Stone.webp",
    "espansione": "base"
   },
   "0220": {
@@ -2070,7 +2070,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Cleansing Cauldron.webp",
+   "img": "res://assets/carte/Cleansing_Cauldron.webp",
    "espansione": "base"
   },
   "0219": {
@@ -2094,7 +2094,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Traders Coins.webp",
+   "img": "res://assets/carte/Traders_Coins.webp",
    "espansione": "base"
   },
   "0215": {
@@ -2113,7 +2113,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Guardians Crown.webp",
+   "img": "res://assets/carte/Guardians_Crown.webp",
    "espansione": "base"
   },
   "0211": {
@@ -2132,7 +2132,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Obsidian Earring.webp",
+   "img": "res://assets/carte/Obsidian_Earring.webp",
    "espansione": "base"
   },
   "0231": {
@@ -2156,7 +2156,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Serpent Idol.webp",
+   "img": "res://assets/carte/Serpent_Idol.webp",
    "espansione": "base"
   },
   "0207": {
@@ -2178,7 +2178,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Monkey Medallion.webp",
+   "img": "res://assets/carte/Monkey_Medallion.webp",
    "espansione": "base"
   },
   "0226": {
@@ -2202,7 +2202,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/War Mask.webp",
+   "img": "res://assets/carte/War_Mask.webp",
    "espansione": "base"
   },
   "0203": {
@@ -2226,7 +2226,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Hunting Arrows.webp",
+   "img": "res://assets/carte/Hunting_Arrows.webp",
    "espansione": "base"
   },
   "0233": {
@@ -2255,7 +2255,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Inscribed Blade.webp",
+   "img": "res://assets/carte/Inscribed_Blade.webp",
    "espansione": "base"
   },
   "0202": {
@@ -2284,7 +2284,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Guiding Skull.webp",
+   "img": "res://assets/carte/Guiding_Skull.webp",
    "espansione": "base"
   },
   "0221": {
@@ -2308,7 +2308,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Mortar.webp",
+   "img": "res://assets/carte/Mortar.webp",
    "espansione": "base"
   },
   "0222": {
@@ -2335,7 +2335,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Ancient Wine.webp",
+   "img": "res://assets/carte/Ancient_Wine.webp",
    "espansione": "base"
   },
   "0232": {
@@ -2354,7 +2354,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Stone Jar.webp",
+   "img": "res://assets/carte/Stone_Jar.webp",
    "espansione": "base"
   },
   "0227": {
@@ -2381,7 +2381,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Coconut Flask.webp",
+   "img": "res://assets/carte/Coconut_Flask.webp",
    "espansione": "base"
   },
   "0224": {
@@ -2405,7 +2405,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Idol of Ara-Anu.webp",
+   "img": "res://assets/carte/Idol_of_Ara-Anu.webp",
    "espansione": "base"
   },
   "0209": {
@@ -2427,7 +2427,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Sacred Drum.webp",
+   "img": "res://assets/carte/Sacred_Drum.webp",
    "espansione": "base"
   },
   "0230": {
@@ -2446,7 +2446,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Ceremonial Rattle.webp",
+   "img": "res://assets/carte/Ceremonial_Rattle.webp",
    "espansione": "base"
   },
   "0109": {
@@ -2468,7 +2468,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Rope.webp",
+   "img": "res://assets/carte/Rope.webp",
    "espansione": "base"
   },
   "0110": {
@@ -2495,7 +2495,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Ostrich.webp",
+   "img": "res://assets/carte/Ostrich.webp",
    "espansione": "base"
   },
   "0108": {
@@ -2535,7 +2535,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Watch.webp",
+   "img": "res://assets/carte/Watch.webp",
    "espansione": "base"
   },
   "0107": {
@@ -2565,7 +2565,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Trowel.webp",
+   "img": "res://assets/carte/Trowel.webp",
    "espansione": "base"
   },
   "0132": {
@@ -2607,7 +2607,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Chronometer.webp",
+   "img": "res://assets/carte/Chronometer.webp",
    "espansione": "base"
   },
   "0106": {
@@ -2629,7 +2629,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Carrier Pigeon.webp",
+   "img": "res://assets/carte/Carrier_Pigeon.webp",
    "espansione": "base"
   },
   "0105": {
@@ -2655,7 +2655,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Horse.webp",
+   "img": "res://assets/carte/Horse.webp",
    "espansione": "base"
   },
   "0104": {
@@ -2676,7 +2676,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Binoculars.webp",
+   "img": "res://assets/carte/Binoculars.webp",
    "espansione": "base"
   },
   "0103": {
@@ -2696,7 +2696,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Flask.webp",
+   "img": "res://assets/carte/Flask.webp",
    "espansione": "base"
   },
   "0101": {
@@ -2720,7 +2720,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Journal.webp",
+   "img": "res://assets/carte/Journal.webp",
    "espansione": "base"
   },
   "0102": {
@@ -2747,7 +2747,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Dog.webp",
+   "img": "res://assets/carte/Dog.webp",
    "espansione": "base"
   },
   "0119": {
@@ -2778,7 +2778,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Pickaxe.webp",
+   "img": "res://assets/carte/Pickaxe.webp",
    "espansione": "base"
   },
   "0120": {
@@ -2803,7 +2803,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Precision Compass.webp",
+   "img": "res://assets/carte/Precision_Compass.webp",
    "espansione": "base"
   },
   "0118": {
@@ -2827,7 +2827,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Torch.webp",
+   "img": "res://assets/carte/Torch.webp",
    "espansione": "base"
   },
   "0117": {
@@ -2847,7 +2847,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Pack Donkey.webp",
+   "img": "res://assets/carte/Pack_Donkey.webp",
    "espansione": "base"
   },
   "0116": {
@@ -2869,7 +2869,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Rough Map.webp",
+   "img": "res://assets/carte/Rough_Map.webp",
    "espansione": "base"
   },
   "0111": {
@@ -2899,7 +2899,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Sturdy Boots.webp",
+   "img": "res://assets/carte/Sturdy_Boots.webp",
    "espansione": "base"
   },
   "0112": {
@@ -2922,7 +2922,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Airdrop.webp",
+   "img": "res://assets/carte/Airdrop.webp",
    "espansione": "base"
   },
   "0130": {
@@ -2945,7 +2945,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Gold Pan.webp",
+   "img": "res://assets/carte/Gold_Pan.webp",
    "espansione": "base"
   },
   "0129": {
@@ -2970,7 +2970,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Grappling Hook.webp",
+   "img": "res://assets/carte/Grappling_Hook.webp",
    "espansione": "base"
   },
   "0115": {
@@ -2994,7 +2994,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Large Backpack.webp",
+   "img": "res://assets/carte/Large_Backpack.webp",
    "espansione": "base"
   },
   "0127": {
@@ -3021,7 +3021,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Sea Turtle.webp",
+   "img": "res://assets/carte/Sea_Turtle.webp",
    "espansione": "base"
   },
   "0123": {
@@ -3044,7 +3044,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Bow and Arrows.webp",
+   "img": "res://assets/carte/Bow_and_Arrows.webp",
    "espansione": "base"
   },
   "0122": {
@@ -3065,7 +3065,7 @@
    ],
    "costo": 3,
    "punti": 2,
-   "img": "carte/Lantern.webp",
+   "img": "res://assets/carte/Lantern.webp",
    "espansione": "base"
   },
   "0121": {
@@ -3089,7 +3089,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Axe.webp",
+   "img": "res://assets/carte/Axe.webp",
    "espansione": "base"
   },
   "0114": {
@@ -3112,7 +3112,7 @@
    ],
    "costo": 3,
    "punti": 3,
-   "img": "carte/Brush.webp",
+   "img": "res://assets/carte/Brush.webp",
    "espansione": "base"
   },
   "0126": {
@@ -3160,7 +3160,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Army Knife.webp",
+   "img": "res://assets/carte/Army_Knife.webp",
    "espansione": "base"
   },
   "0139": {
@@ -3188,7 +3188,7 @@
    ],
    "costo": 3,
    "punti": 1,
-   "img": "carte/Theodolite.webp",
+   "img": "res://assets/carte/Theodolite.webp",
    "espansione": "base"
   },
   "0137": {
@@ -3213,7 +3213,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Whip.webp",
+   "img": "res://assets/carte/Whip.webp",
    "espansione": "base"
   },
   "0136": {
@@ -3236,7 +3236,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Hat.webp",
+   "img": "res://assets/carte/Hat.webp",
    "espansione": "base"
   },
   "9102": {
@@ -3258,7 +3258,7 @@
    ],
    "costo": 1,
    "punti": 1,
-   "img": "carte/Rat.webp",
+   "img": "res://assets/carte/Rat.webp",
    "espansione": "promo"
   },
   "9202": {
@@ -3290,7 +3290,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Alicorn.webp",
+   "img": "res://assets/carte/Alicorn.webp",
    "espansione": "promo"
   },
   "0113": {
@@ -3322,7 +3322,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Revolver.webp",
+   "img": "res://assets/carte/Revolver.webp",
    "espansione": "base"
   },
   "0125": {
@@ -3345,7 +3345,7 @@
    ],
    "costo": 3,
    "punti": 3,
-   "img": "carte/Automobile.webp",
+   "img": "res://assets/carte/Automobile.webp",
    "espansione": "base"
   },
   "0140": {
@@ -3368,7 +3368,7 @@
    ],
    "costo": 3,
    "punti": 3,
-   "img": "carte/Steam Boat.webp",
+   "img": "res://assets/carte/Steam_Boat.webp",
    "espansione": "base"
   },
   "0135": {
@@ -3393,7 +3393,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Fishing Rod.webp",
+   "img": "res://assets/carte/Fishing_Rod.webp",
    "espansione": "base"
   },
   "0133": {
@@ -3416,7 +3416,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Bear Trap.webp",
+   "img": "res://assets/carte/Bear_Trap.webp",
    "espansione": "base"
   },
   "0128": {
@@ -3441,7 +3441,7 @@
    ],
    "costo": 4,
    "punti": 2,
-   "img": "carte/Tent.webp",
+   "img": "res://assets/carte/Tent.webp",
    "espansione": "base"
   },
   "0124": {
@@ -3468,7 +3468,7 @@
    ],
    "costo": 2,
    "punti": 1,
-   "img": "carte/Hot Air Balloon.webp",
+   "img": "res://assets/carte/Hot_Air_Balloon.webp",
    "espansione": "base"
   },
   "0138": {
@@ -3492,7 +3492,7 @@
    ],
    "costo": 2,
    "punti": 2,
-   "img": "carte/Parrot.webp",
+   "img": "res://assets/carte/Parrot.webp",
    "espansione": "base"
   },
   "0134": {
@@ -3516,7 +3516,7 @@
    ],
    "costo": 4,
    "punti": 1,
-   "img": "carte/Machete.webp",
+   "img": "res://assets/carte/Machete.webp",
    "espansione": "base"
   },
   "0131": {
@@ -3543,7 +3543,7 @@
    ],
    "costo": 4,
    "punti": 3,
-   "img": "carte/Aeroplane.webp",
+   "img": "res://assets/carte/Aeroplane.webp",
    "espansione": "base"
   },
   "0021_rosso_barca": {
@@ -3565,7 +3565,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Exploration_2.webp",
+   "img": "res://assets/carte/Exploration_2.webp",
    "espansione": "base"
   },
   "0020_rosso_barca": {
@@ -3587,7 +3587,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Funding_5.webp",
+   "img": "res://assets/carte/Funding_5.webp",
    "espansione": "base"
   },
   "0020_rosso_auto": {
@@ -3609,7 +3609,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Funding_6.webp",
+   "img": "res://assets/carte/Funding_6.webp",
    "espansione": "base"
   },
   "0021_rosso_auto": {
@@ -3631,7 +3631,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Exploration_3.webp",
+   "img": "res://assets/carte/Exploration_3.webp",
    "espansione": "base"
   },
   "0020_blu_barca": {
@@ -3653,7 +3653,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Funding_7.webp",
+   "img": "res://assets/carte/Funding_7.webp",
    "espansione": "base"
   },
   "0020_blu_auto": {
@@ -3675,7 +3675,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Funding_8.webp",
+   "img": "res://assets/carte/Funding_8.webp",
    "espansione": "base"
   },
   "0021_blu_barca": {
@@ -3697,7 +3697,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Exploration_4.webp",
+   "img": "res://assets/carte/Exploration_4.webp",
    "espansione": "base"
   },
   "0021_blu_auto": {
@@ -3719,7 +3719,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Exploration_5.webp",
+   "img": "res://assets/carte/Exploration_5.webp",
    "espansione": "base"
   },
   "0020_verde_barca": {
@@ -3741,7 +3741,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Funding_9.webp",
+   "img": "res://assets/carte/Funding_9.webp",
    "espansione": "base"
   },
   "0020_verde_auto": {
@@ -3763,7 +3763,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Funding_10.webp",
+   "img": "res://assets/carte/Funding_10.webp",
    "espansione": "base"
   },
   "0021_verde_barca": {
@@ -3785,7 +3785,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Exploration_6.webp",
+   "img": "res://assets/carte/Exploration_6.webp",
    "espansione": "base"
   },
   "0021_verde_auto": {
@@ -3807,7 +3807,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Exploration_7.webp",
+   "img": "res://assets/carte/Exploration_7.webp",
    "espansione": "base"
   },
   "0020_giallo_auto": {
@@ -3829,7 +3829,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Funding_11.webp",
+   "img": "res://assets/carte/Funding_11.webp",
    "espansione": "base"
   },
   "0020_giallo_barca": {
@@ -3851,7 +3851,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Funding_12.webp",
+   "img": "res://assets/carte/Funding_12.webp",
    "espansione": "base"
   },
   "0021_giallo_auto": {
@@ -3873,7 +3873,7 @@
    "viaggio": [
     "auto"
    ],
-   "img": "carte/Exploration_8.webp",
+   "img": "res://assets/carte/Exploration_8.webp",
    "espansione": "base"
   },
   "0021_giallo_barca": {
@@ -3895,7 +3895,7 @@
    "viaggio": [
     "barca"
    ],
-   "img": "carte/Exploration_9.webp",
+   "img": "res://assets/carte/Exploration_9.webp",
    "espansione": "base"
   },
   "0000": {
@@ -3910,7 +3910,7 @@
    ],
    "costo": 0,
    "punti": -1,
-   "img": "carte/Fear.webp",
+   "img": "res://assets/carte/Fear.webp",
    "espansione": "base"
   }
  },

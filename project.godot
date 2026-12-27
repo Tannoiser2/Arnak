@@ -8,7 +8,7 @@ config/name="Le Rovine Perdute di Arnak"
 config/description="Versione digitale di Lost Ruins of Arnak con Capi Spedizione"
 run/main_scene="res://scenes/principale.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://ludoteca/copertina.webp"
+config/icon="res://assets/copertina.webp"
 
 [display]
 

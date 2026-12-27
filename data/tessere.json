@@ -11,7 +11,7 @@
      "auto"
     ]
    },
-   "img": "Guardians/fronte/carta.webp",
+   "img": "res://assets/tessere/Guardians/carta.webp",
    "esp": "base"
   },
   {
@@ -25,7 +25,7 @@
      "barca"
     ]
    },
-   "img": "Guardians/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Guardians/carta_2.webp",
    "esp": "base"
   },
   {
@@ -42,7 +42,7 @@
      "auto"
     ]
    },
-   "img": "Guardians/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Guardians/carta_3.webp",
    "esp": "base"
   },
   {
@@ -58,7 +58,7 @@
      "aereo"
     ]
    },
-   "img": "Guardians/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Guardians/carta_4.webp",
    "esp": "base"
   },
   {
@@ -72,7 +72,7 @@
    "dono": {
     "esilia": 1
    },
-   "img": "Guardians/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Guardians/carta_5.webp",
    "esp": "base"
   },
   {
@@ -85,7 +85,7 @@
    "dono": {
     "esilia": 1
    },
-   "img": "Guardians/fronte/carta_6.webp",
+   "img": "res://assets/tessere/Guardians/carta_6.webp",
    "esp": "base"
   },
   {
@@ -100,7 +100,7 @@
    "dono": {
     "esilia": 1
    },
-   "img": "Guardians/fronte/carta_7.webp",
+   "img": "res://assets/tessere/Guardians/carta_7.webp",
    "esp": "base"
   },
   {
@@ -115,7 +115,7 @@
    "dono": {
     "esilia": 1
    },
-   "img": "Guardians/fronte/carta_8.webp",
+   "img": "res://assets/tessere/Guardians/carta_8.webp",
    "esp": "base"
   },
   {
@@ -128,7 +128,7 @@
      "aereo"
     ]
    },
-   "img": "Guardians/fronte/carta_9.webp",
+   "img": "res://assets/tessere/Guardians/carta_9.webp",
    "esp": "base"
   },
   {
@@ -143,7 +143,7 @@
      "barca"
     ]
    },
-   "img": "Guardians/fronte/carta_10.webp",
+   "img": "res://assets/tessere/Guardians/carta_10.webp",
    "esp": "base"
   },
   {
@@ -156,7 +156,7 @@
    "dono": {
     "pesca": 1
    },
-   "img": "Guardians/fronte/carta_11.webp",
+   "img": "res://assets/tessere/Guardians/carta_11.webp",
    "esp": "base"
   },
   {
@@ -167,7 +167,7 @@
    "dono": {
     "migliora": 1
    },
-   "img": "Guardians/fronte/carta_12.webp",
+   "img": "res://assets/tessere/Guardians/carta_12.webp",
    "esp": "base"
   },
   {
@@ -181,7 +181,7 @@
    "dono": {
     "esilia": 1
    },
-   "img": "Guardians/fronte/carta_13.webp",
+   "img": "res://assets/tessere/Guardians/carta_13.webp",
    "esp": "base"
   },
   {
@@ -197,7 +197,7 @@
      "barca"
     ]
    },
-   "img": "Guardians/fronte/carta_14.webp",
+   "img": "res://assets/tessere/Guardians/carta_14.webp",
    "esp": "base"
   },
   {
@@ -213,7 +213,7 @@
      "auto"
     ]
    },
-   "img": "Guardians/fronte/carta_15.webp",
+   "img": "res://assets/tessere/Guardians/carta_15.webp",
    "esp": "base"
   },
   {
@@ -225,7 +225,7 @@
    "dono": {
     "migliora": 1
    },
-   "img": "Guardians Expedition Leaders/fronte/carta.webp",
+   "img": "res://assets/tessere/Guardians_Expedition_Leaders/carta.webp",
    "esp": "capi"
   },
   {
@@ -245,7 +245,7 @@
      }
     ]
    },
-   "img": "Guardians Expedition Leaders/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Guardians_Expedition_Leaders/carta_2.webp",
    "esp": "capi"
   },
   {
@@ -265,7 +265,7 @@
      }
     ]
    },
-   "img": "Guardians Expedition Leaders/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Guardians_Expedition_Leaders/carta_3.webp",
    "esp": "capi"
   },
   {
@@ -285,7 +285,7 @@
      ]
     }
    },
-   "img": "Guardians Expedition Leaders/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Guardians_Expedition_Leaders/carta_4.webp",
    "esp": "capi"
   },
   {
@@ -308,7 +308,7 @@
      ]
     }
    },
-   "img": "Guardians Expedition Leaders/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Guardians_Expedition_Leaders/carta_5.webp",
    "esp": "capi"
   }
  ],
@@ -322,7 +322,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta.webp",
+   "img": "res://assets/tessere/Idols/carta.webp",
    "esp": "base"
   },
   {
@@ -334,7 +334,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Idols/carta_2.webp",
    "esp": "base"
   },
   {
@@ -344,7 +344,7 @@
      "esilia": 1
     }
    ],
-   "img": "Idols/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Idols/carta_3.webp",
    "esp": "base"
   },
   {
@@ -356,7 +356,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Idols/carta_4.webp",
    "esp": "base"
   },
   {
@@ -366,7 +366,7 @@
      "esilia": 1
     }
    ],
-   "img": "Idols/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Idols/carta_5.webp",
    "esp": "base"
   },
   {
@@ -376,7 +376,7 @@
      "ricarica": 1
     }
    ],
-   "img": "Idols/fronte/carta_6.webp",
+   "img": "res://assets/tessere/Idols/carta_6.webp",
    "esp": "base"
   },
   {
@@ -388,7 +388,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_7.webp",
+   "img": "res://assets/tessere/Idols/carta_7.webp",
    "esp": "base"
   },
   {
@@ -400,7 +400,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_8.webp",
+   "img": "res://assets/tessere/Idols/carta_8.webp",
    "esp": "base"
   },
   {
@@ -412,7 +412,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_9.webp",
+   "img": "res://assets/tessere/Idols/carta_9.webp",
    "esp": "base"
   },
   {
@@ -422,7 +422,7 @@
      "migliora": 1
     }
    ],
-   "img": "Idols/fronte/carta_10.webp",
+   "img": "res://assets/tessere/Idols/carta_10.webp",
    "esp": "base"
   },
   {
@@ -434,7 +434,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_11.webp",
+   "img": "res://assets/tessere/Idols/carta_11.webp",
    "esp": "base"
   },
   {
@@ -446,7 +446,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_12.webp",
+   "img": "res://assets/tessere/Idols/carta_12.webp",
    "esp": "base"
   },
   {
@@ -456,7 +456,7 @@
      "migliora": 1
     }
    ],
-   "img": "Idols/fronte/carta_13.webp",
+   "img": "res://assets/tessere/Idols/carta_13.webp",
    "esp": "base"
   },
   {
@@ -466,7 +466,7 @@
      "esilia": 1
     }
    ],
-   "img": "Idols/fronte/carta_14.webp",
+   "img": "res://assets/tessere/Idols/carta_14.webp",
    "esp": "base"
   },
   {
@@ -478,7 +478,7 @@
      }
     }
    ],
-   "img": "Idols/fronte/carta_15.webp",
+   "img": "res://assets/tessere/Idols/carta_15.webp",
    "esp": "base"
   },
   {
@@ -488,7 +488,7 @@
      "ricarica": 1
     }
    ],
-   "img": "Idols/fronte/carta_16.webp",
+   "img": "res://assets/tessere/Idols/carta_16.webp",
    "esp": "base"
   },
   {
@@ -498,7 +498,7 @@
      "esilia": 1
     }
    ],
-   "img": "Idols Expedition Leaders/fronte/carta.webp",
+   "img": "res://assets/tessere/Idols_Expedition_Leaders/carta.webp",
    "esp": "capi"
   },
   {
@@ -513,7 +513,7 @@
      }
     }
    ],
-   "img": "Idols Expedition Leaders/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Idols_Expedition_Leaders/carta_2.webp",
    "esp": "capi"
   },
   {
@@ -528,7 +528,7 @@
      }
     }
    ],
-   "img": "Idols Expedition Leaders/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Idols_Expedition_Leaders/carta_3.webp",
    "esp": "capi"
   },
   {
@@ -540,7 +540,7 @@
      }
     }
    ],
-   "img": "Idols Expedition Leaders/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Idols_Expedition_Leaders/carta_4.webp",
    "esp": "capi"
   }
  ],
@@ -590,8 +590,8 @@
      ]
     }
    ],
-   "img": "Assistants/fronte/carta.webp",
-   "img_oro": "Assistants/retro/carta.webp",
+   "img": "res://assets/tessere/Assistants/carta.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta.webp",
    "esp": "base",
    "principale": false
   },
@@ -613,8 +613,8 @@
      "esilia": 1
     }
    ],
-   "img": "Assistants/fronte/carta_2.webp",
-   "img_oro": "Assistants/retro/carta_2.webp",
+   "img": "res://assets/tessere/Assistants/carta_2.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_2.webp",
    "esp": "base",
    "principale": false
   },
@@ -666,8 +666,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_3.webp",
-   "img_oro": "Assistants/retro/carta_3.webp",
+   "img": "res://assets/tessere/Assistants/carta_3.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_3.webp",
    "esp": "base",
    "principale": false
   },
@@ -687,8 +687,8 @@
      "pesca": 1
     }
    ],
-   "img": "Assistants/fronte/carta_4.webp",
-   "img_oro": "Assistants/retro/carta_4.webp",
+   "img": "res://assets/tessere/Assistants/carta_4.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_4.webp",
    "esp": "base",
    "principale": false
   },
@@ -710,8 +710,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_5.webp",
-   "img_oro": "Assistants/retro/carta_5.webp",
+   "img": "res://assets/tessere/Assistants/carta_5.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_5.webp",
    "esp": "base",
    "principale": false
   },
@@ -742,8 +742,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_6.webp",
-   "img_oro": "Assistants/retro/carta_6.webp",
+   "img": "res://assets/tessere/Assistants/carta_6.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_6.webp",
    "esp": "base",
    "principale": true
   },
@@ -792,8 +792,8 @@
      ]
     }
    ],
-   "img": "Assistants/fronte/carta_7.webp",
-   "img_oro": "Assistants/retro/carta_7.webp",
+   "img": "res://assets/tessere/Assistants/carta_7.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_7.webp",
    "esp": "base",
    "principale": false
   },
@@ -814,8 +814,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_8.webp",
-   "img_oro": "Assistants/retro/carta_8.webp",
+   "img": "res://assets/tessere/Assistants/carta_8.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_8.webp",
    "esp": "base",
    "principale": false
   },
@@ -845,8 +845,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_9.webp",
-   "img_oro": "Assistants/retro/carta_9.webp",
+   "img": "res://assets/tessere/Assistants/carta_9.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_9.webp",
    "esp": "base",
    "principale": false
   },
@@ -894,8 +894,8 @@
      ]
     }
    ],
-   "img": "Assistants/fronte/carta_10.webp",
-   "img_oro": "Assistants/retro/carta_10.webp",
+   "img": "res://assets/tessere/Assistants/carta_10.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_10.webp",
    "esp": "base",
    "principale": false
   },
@@ -917,8 +917,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_11.webp",
-   "img_oro": "Assistants/retro/carta_11.webp",
+   "img": "res://assets/tessere/Assistants/carta_11.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_11.webp",
    "esp": "base",
    "principale": false
   },
@@ -944,8 +944,8 @@
      }
     }
    ],
-   "img": "Assistants/fronte/carta_12.webp",
-   "img_oro": "Assistants/retro/carta_12.webp",
+   "img": "res://assets/tessere/Assistants/carta_12.webp",
+   "img_oro": "res://assets/tessere/Assistants_retro/carta_12.webp",
    "esp": "base",
    "principale": false
   },
@@ -983,8 +983,8 @@
      }
     }
    ],
-   "img": "Assistants Expedition Leaders/fronte/carta.webp",
-   "img_oro": "Assistants Expedition Leaders/retro/carta.webp",
+   "img": "res://assets/tessere/Assistants_Expedition_Leaders/carta.webp",
+   "img_oro": "res://assets/tessere/Assistants_Expedition_Leaders_retro/carta.webp",
    "esp": "capi",
    "principale": false
   },
@@ -1005,8 +1005,8 @@
      }
     }
    ],
-   "img": "Assistants Expedition Leaders/fronte/carta_2.webp",
-   "img_oro": "Assistants Expedition Leaders/retro/carta_2.webp",
+   "img": "res://assets/tessere/Assistants_Expedition_Leaders/carta_2.webp",
+   "img_oro": "res://assets/tessere/Assistants_Expedition_Leaders_retro/carta_2.webp",
    "esp": "capi",
    "principale": false
   },
@@ -1040,8 +1040,8 @@
      "migliora": 1
     }
    ],
-   "img": "Assistants Expedition Leaders/fronte/carta_3.webp",
-   "img_oro": "Assistants Expedition Leaders/retro/carta_3.webp",
+   "img": "res://assets/tessere/Assistants_Expedition_Leaders/carta_3.webp",
+   "img_oro": "res://assets/tessere/Assistants_Expedition_Leaders_retro/carta_3.webp",
    "esp": "capi",
    "principale": false
   }
@@ -1061,7 +1061,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta.webp",
    "esp": "base"
   },
   {
@@ -1078,7 +1078,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_2.webp",
    "esp": "base"
   },
   {
@@ -1092,7 +1092,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_3.webp",
    "esp": "base"
   },
   {
@@ -1108,7 +1108,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_4.webp",
    "esp": "base"
   },
   {
@@ -1136,7 +1136,7 @@
      ]
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_5.webp",
    "esp": "base"
   },
   {
@@ -1150,7 +1150,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_6.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_6.webp",
    "esp": "base"
   },
   {
@@ -1164,7 +1164,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_7.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_7.webp",
    "esp": "base"
   },
   {
@@ -1178,7 +1178,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_8.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_8.webp",
    "esp": "base"
   },
   {
@@ -1191,7 +1191,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_9.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_9.webp",
    "esp": "base"
   },
   {
@@ -1208,7 +1208,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites/fronte/carta_10.webp",
+   "img": "res://assets/tessere/Level_1_Sites/carta_10.webp",
    "esp": "base"
   },
   {
@@ -1226,7 +1226,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites Expedition Leaders/fronte/carta.webp",
+   "img": "res://assets/tessere/Level_1_Sites_Expedition_Leaders/carta.webp",
    "esp": "capi"
   },
   {
@@ -1245,7 +1245,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites Expedition Leaders/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Level_1_Sites_Expedition_Leaders/carta_2.webp",
    "esp": "capi"
   },
   {
@@ -1259,7 +1259,7 @@
      }
     }
    ],
-   "img": "Level 1 Sites Expedition Leaders/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Level_1_Sites_Expedition_Leaders/carta_3.webp",
    "esp": "capi"
   },
   {
@@ -1275,7 +1275,7 @@
      "migliora": 1
     }
    ],
-   "img": "Level 1 Sites Expedition Leaders/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Level_1_Sites_Expedition_Leaders/carta_4.webp",
    "esp": "capi"
   },
   {
@@ -1291,7 +1291,7 @@
      "migliora": 1
     }
    ],
-   "img": "Level 1 Sites Expedition Leaders/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Level_1_Sites_Expedition_Leaders/carta_5.webp",
    "esp": "capi"
   }
  ],
@@ -1310,7 +1310,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta.webp",
    "esp": "base"
   },
   {
@@ -1326,7 +1326,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta_2.webp",
    "esp": "base"
   },
   {
@@ -1343,7 +1343,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta_3.webp",
    "esp": "base"
   },
   {
@@ -1357,7 +1357,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta_4.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta_4.webp",
    "esp": "base"
   },
   {
@@ -1371,7 +1371,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta_5.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta_5.webp",
    "esp": "base"
   },
   {
@@ -1385,7 +1385,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites/fronte/carta_6.webp",
+   "img": "res://assets/tessere/Level_2_Sites/carta_6.webp",
    "esp": "base"
   },
   {
@@ -1404,7 +1404,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites Expedition Leaders/fronte/carta.webp",
+   "img": "res://assets/tessere/Level_2_Sites_Expedition_Leaders/carta.webp",
    "esp": "capi"
   },
   {
@@ -1424,7 +1424,7 @@
      "pesca": 1
     }
    ],
-   "img": "Level 2 Sites Expedition Leaders/fronte/carta_2.webp",
+   "img": "res://assets/tessere/Level_2_Sites_Expedition_Leaders/carta_2.webp",
    "esp": "capi"
   },
   {
@@ -1442,7 +1442,7 @@
      }
     }
    ],
-   "img": "Level 2 Sites Expedition Leaders/fronte/carta_3.webp",
+   "img": "res://assets/tessere/Level_2_Sites_Expedition_Leaders/carta_3.webp",
    "esp": "capi"
   }
  ],
@@ -1469,7 +1469,7 @@
      ]
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile.webp",
    "esp": "capi"
   },
   {
@@ -1494,7 +1494,7 @@
      ]
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_2.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_2.webp",
    "esp": "capi"
   },
   {
@@ -1504,7 +1504,7 @@
      "assistente_nuovo": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_3.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_3.webp",
    "esp": "capi"
   },
   {
@@ -1514,7 +1514,7 @@
      "assistente_nuovo": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_4.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_4.webp",
    "esp": "capi"
   },
   {
@@ -1524,7 +1524,7 @@
      "speciale": "ricarica_dono"
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_5.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_5.webp",
    "esp": "capi"
   },
   {
@@ -1534,7 +1534,7 @@
      "speciale": "ricarica_dono"
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_6.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_6.webp",
    "esp": "capi"
   },
   {
@@ -1544,7 +1544,7 @@
      "pesca": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_7.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_7.webp",
    "esp": "base"
   },
   {
@@ -1556,7 +1556,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_8.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_8.webp",
    "esp": "base"
   },
   {
@@ -1566,7 +1566,7 @@
      "pesca": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_9.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_9.webp",
    "esp": "base"
   },
   {
@@ -1576,7 +1576,7 @@
      "migliora": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_10.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_10.webp",
    "esp": "base"
   },
   {
@@ -1588,7 +1588,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_11.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_11.webp",
    "esp": "base"
   },
   {
@@ -1598,7 +1598,7 @@
      "esilia": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_12.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_12.webp",
    "esp": "base"
   },
   {
@@ -1610,7 +1610,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_13.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_13.webp",
    "esp": "base"
   },
   {
@@ -1622,7 +1622,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_14.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_14.webp",
    "esp": "base"
   },
   {
@@ -1632,7 +1632,7 @@
      "esilia": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_15.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_15.webp",
    "esp": "base"
   },
   {
@@ -1644,7 +1644,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_16.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_16.webp",
    "esp": "base"
   },
   {
@@ -1654,7 +1654,7 @@
      "esilia": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_17.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_17.webp",
    "esp": "base"
   },
   {
@@ -1664,7 +1664,7 @@
      "pesca": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_18.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_18.webp",
    "esp": "base"
   },
   {
@@ -1674,7 +1674,7 @@
      "migliora": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_19.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_19.webp",
    "esp": "base"
   },
   {
@@ -1686,7 +1686,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_20.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_20.webp",
    "esp": "base"
   },
   {
@@ -1698,7 +1698,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_21.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_21.webp",
    "esp": "base"
   },
   {
@@ -1708,7 +1708,7 @@
      "migliora": 1
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_22.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_22.webp",
    "esp": "base"
   },
   {
@@ -1720,7 +1720,7 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_23.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_23.webp",
    "esp": "base"
   },
   {
@@ -1732,13 +1732,13 @@
      }
     }
    ],
-   "img": "Research Bonus Tiles/fronte/Custom_Tile_24.webp",
+   "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_24.webp",
    "esp": "base"
   }
  ],
  "tabellone": {
   "uccello": {
-   "img": "tessere/fronte/Bird Temple.webp",
+   "img": "res://assets/plance/tempio_uccello.webp",
    "campo": [
     {
      "id": "c1",
@@ -2392,8 +2392,8 @@
    }
   }
  },
- "retro_guardiano": "Guardians/retro/carta.webp",
- "retro_idolo": "Idols/retro/carta.webp",
+ "retro_guardiano": "res://assets/tessere/Guardians_retro/carta.webp",
+ "retro_idolo": "res://assets/tessere/Idols_retro/carta.webp",
  "slot_idolo": {
   "punti": [
    1,
@@ -2446,5 +2446,15 @@
     }
    ]
   ]
+ },
+ "immagini": {
+  "rifornimento": "res://assets/plance/rifornimento.webp",
+  "plancia": "res://assets/plance/plancia_base.webp",
+  "moneta": "res://assets/gettoni/moneta.webp",
+  "bussola": "res://assets/gettoni/bussola.webp",
+  "tavoletta": "res://assets/gettoni/tavoletta.webp",
+  "freccia": "res://assets/gettoni/freccia.webp",
+  "gioiello": "res://assets/gettoni/gioiello.webp",
+  "paura_tessera": "res://assets/gettoni/paura_tessera.webp"
  }
 }

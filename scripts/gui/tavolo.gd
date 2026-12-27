@@ -1,0 +1,845 @@
+## Tavolo di gioco 2D (TV, monitor, iPad). Disegna tabellone, plancia rifornimento,
+## plance dei giocatori e mano; trasforma le opzioni del motore in elementi cliccabili.
+class_name Tavolo
+extends Control
+
+signal esci
+
+const P := 2400.0 / 1279.0          # scala dall'anteprima del tabellone (1279 px) alle unità del tabellone
+const L_SINISTRA := 330.0
+const L_TABELLONE := 770.0
+const SLOT_X := [100, 320, 540, 760, 975, 1190]
+const MAZZI := {"artefatti": Vector2(100, 130), "esilio_a": Vector2(365, 130), "paura": Vector2(640, 130), "esilio_o": Vector2(905, 130), "oggetti": Vector2(1175, 130)}
+const LUNA_X := [200, 420, 640, 855, 1075]
+const PILE_TEMPIO := [Vector2(1040, 590), Vector2(985, 662), Vector2(1095, 662), Vector2(930, 732), Vector2(1040, 732), Vector2(1150, 732)]
+const RIF_RISORSE := {"tavoletta": Vector2(0.11, 0.22), "freccia": Vector2(0.33, 0.22), "gioiello": Vector2(0.55, 0.22), "moneta": Vector2(0.11, 0.71), "bussola": Vector2(0.33, 0.71)}
+const RIF_ASSISTENTI := [Vector2(0.725, 0.30), Vector2(0.835, 0.30), Vector2(0.945, 0.30)]
+const RIF_PILE := {"siti1": Vector2(0.555, 0.71), "guardiani": Vector2(0.71, 0.71), "siti2": Vector2(0.88, 0.71)}
+
+var m: Motore
+var ias := {}
+var umani_locali := []      # indici dei giocatori controllati da questo schermo
+var modo_tv := false        # true: le mani sono sui telefoni, il tavolo non le mostra
+var vista: VistaMappa
+var tab: Control
+var strato_tab: Control
+var pannello_sx: VBoxContainer
+var rif_box: Control
+var strato_rif: Control
+var plancia_box: Control
+var mano_box: Control
+var barra: PanelContainer
+var barra_testo: Label
+var barra_pulsanti: HFlowContainer
+var anteprima: PanelContainer
+var _timer_ia: Timer
+var _opz_mappa := {}         # chiave elemento -> opzione
+var _ultimo_tocco := 0
+var _tocco_lungo: Timer
+var _anteprima_bloccata := false
+var tutorial = null          # gestore del tutorial (facoltativo)
+
+func _ready() -> void:
+	theme = Stile.tema()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var sfondo := TextureRect.new()
+	sfondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(sfondo)
+	var cr := ColorRect.new()
+	cr.color = Stile.GIUNGLA
+	cr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(cr)
+	_crea_layout()
+	_timer_ia = Timer.new()
+	_timer_ia.one_shot = true
+	_timer_ia.timeout.connect(_mossa_ia)
+	add_child(_timer_ia)
+	_tocco_lungo = Timer.new()
+	_tocco_lungo.one_shot = true
+	_tocco_lungo.wait_time = 0.45
+	add_child(_tocco_lungo)
+	resized.connect(_disponi)
+
+func avvia(motore: Motore, umani: Array, tv: bool = false) -> void:
+	m = motore
+	umani_locali = umani
+	modo_tv = tv
+	for i in m.s["n"]:
+		if m.s["giocatori"][i]["ia"]:
+			ias[i] = IA.new(int(m.s["giocatori"][i].get("livello_ia", 2)))
+	m.cambiato.connect(aggiorna)
+	_disponi()
+	aggiorna()
+
+# --------------------------------------------------------------------- layout
+func _crea_layout() -> void:
+	# colonna sinistra: giocatori, area di gioco, diario
+	var sx := PanelContainer.new()
+	sx.name = "Sinistra"
+	sx.add_theme_stylebox_override("panel", Stile.riquadro(Color("#17291f"), Color("#0d1912"), 0, 0))
+	add_child(sx)
+	pannello_sx = VBoxContainer.new()
+	pannello_sx.add_theme_constant_override("separation", 6)
+	sx.add_child(pannello_sx)
+	# tabellone
+	vista = VistaMappa.new()
+	vista.name = "Tabellone"
+	add_child(vista)
+	tab = Control.new()
+	var img := TextureRect.new()
+	img.texture = Stile.tex(Dati.tabellone()["img"])
+	img.size = Vector2(2400, 3377)
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tab.add_child(img)
+	strato_tab = Control.new()
+	strato_tab.size = Vector2(2400, 3377)
+	strato_tab.mouse_filter = Control.MOUSE_FILTER_PASS
+	tab.add_child(strato_tab)
+	vista.imposta_contenuto(tab, Vector2(2400, 3377))
+	var centra := Stile.pulsante("Centra", 18)
+	centra.position = Vector2(8, 8)
+	centra.pressed.connect(vista.centra)
+	vista.add_child(centra)
+	# plancia rifornimento
+	rif_box = Control.new()
+	rif_box.name = "Rifornimento"
+	add_child(rif_box)
+	var rimg := TextureRect.new()
+	rimg.name = "Img"
+	rimg.texture = Stile.tex(Dati.tessere()["immagini"]["rifornimento"])
+	rimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rimg.stretch_mode = TextureRect.STRETCH_SCALE
+	rimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rif_box.add_child(rimg)
+	strato_rif = Control.new()
+	strato_rif.mouse_filter = Control.MOUSE_FILTER_PASS
+	rif_box.add_child(strato_rif)
+	# plancia del giocatore e mano
+	plancia_box = Control.new()
+	plancia_box.name = "Plancia"
+	add_child(plancia_box)
+	mano_box = Control.new()
+	mano_box.name = "Mano"
+	add_child(mano_box)
+	# barra delle decisioni
+	barra = PanelContainer.new()
+	barra.add_theme_stylebox_override("panel", Stile.riquadro(Stile.PERGAMENA, Stile.ORO, 10, 3))
+	add_child(barra)
+	var vb := VBoxContainer.new()
+	barra.add_child(vb)
+	barra_testo = Stile.etichetta("", 22, Stile.INCHIOSTRO, "grassetto")
+	barra_testo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	barra_testo.custom_minimum_size = Vector2(300, 0)
+	barra_testo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(barra_testo)
+	barra_pulsanti = HFlowContainer.new()
+	barra_pulsanti.add_theme_constant_override("h_separation", 8)
+	barra_pulsanti.add_theme_constant_override("v_separation", 6)
+	vb.add_child(barra_pulsanti)
+	# anteprima carta
+	anteprima = PanelContainer.new()
+	anteprima.visible = false
+	anteprima.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	anteprima.add_theme_stylebox_override("panel", Stile.riquadro(Color(0.08, 0.06, 0.03, 0.92), Stile.ORO, 14, 3))
+	add_child(anteprima)
+
+func _disponi() -> void:
+	var W := size.x
+	var H := size.y
+	if W <= 0:
+		return
+	var sx: float = clamp(W * 0.17, 250.0, L_SINISTRA)
+	var largh_tab: float = min(H * 2400.0 / 3377.0, W * 0.42)
+	var dx: float = W - sx - largh_tab
+	get_node("Sinistra").position = Vector2(0, 0)
+	get_node("Sinistra").size = Vector2(sx, H)
+	vista.position = Vector2(sx, 0)
+	vista.size = Vector2(largh_tab, H)
+	var x0 := sx + largh_tab
+	var h_rif: float = dx * 849.0 / 2200.0
+	rif_box.position = Vector2(x0, 0)
+	rif_box.size = Vector2(dx, h_rif)
+	rif_box.get_node("Img").size = rif_box.size
+	strato_rif.size = rif_box.size
+	var h_pl: float = min(dx * 328.0 / 1270.0, H * 0.24)
+	plancia_box.position = Vector2(x0, h_rif)
+	plancia_box.size = Vector2(dx, h_pl)
+	var h_barra: float = 120.0
+	barra.position = Vector2(x0 + 6, H - h_barra - 6)
+	barra.size = Vector2(dx - 12, h_barra)
+	mano_box.position = Vector2(x0, h_rif + h_pl)
+	mano_box.size = Vector2(dx, H - h_rif - h_pl - h_barra - 12)
+	if m:
+		aggiorna()
+
+# --------------------------------------------------------------------- aggiornamento
+func aggiorna() -> void:
+	if m == null or not is_inside_tree():
+		return
+	var r := m.richiesta()
+	_opz_mappa.clear()
+	var visibile := _richiesta_mia(r)
+	if visibile:
+		for o in r["opzioni"]:
+			_opz_mappa[_chiave_opzione(o)] = o
+	_disegna_tabellone()
+	_disegna_rifornimento()
+	_disegna_plancia()
+	_disegna_mano()
+	_disegna_sinistra()
+	_disegna_barra(r, visibile)
+	if m.s["finita"]:
+		_mostra_finale()
+		return
+	if not r.is_empty() and ias.has(int(r["giocatore"])):
+		_timer_ia.start(0.45 if r["gestore"] == "menu" else 0.25)
+	if tutorial:
+		tutorial.aggiorna(self)
+
+func _richiesta_mia(r: Dictionary) -> bool:
+	if r.is_empty():
+		return false
+	var gi: int = r["giocatore"]
+	if ias.has(gi):
+		return false
+	return umani_locali.has(gi) or umani_locali.is_empty()
+
+## Associa un'opzione a un elemento del tavolo (o "" se va mostrata come pulsante).
+func _chiave_opzione(o: Dictionary) -> String:
+	var id: String = str(o["id"])
+	if o.has("carta"):
+		return "carta:" + str(o["carta"])
+	if o.has("sito"):
+		return "sito:" + str(o["sito"])
+	if o.get("tipo", "") == "ricerca":
+		if int(o["casella"]) >= 100:
+			return "tempio:%d" % (int(o["casella"]) - 100)
+		return "ricerca:%s:%d" % [o["segnalino"], int(o["casella"])]
+	if o.get("tipo", "") == "assistente":
+		return "assistente:%d" % int(o["indice"])
+	if o.get("tipo", "") == "dono":
+		return "dono:%d" % int(o["indice"])
+	if o.has("pila"):
+		return "pila_ass:%d" % int(o["pila"])
+	if o.has("bonus"):
+		return "bonus_t:" + str(o["bonus"])
+	if id == "idolo":
+		return "idoli"
+	if id == "pilota":
+		return "pilota"
+	return ""
+
+func _scegli(o: Dictionary) -> void:
+	_nascondi_anteprima()
+	if tutorial and not tutorial.consenti(self, o):
+		return
+	m.applica(o["id"])
+
+func _mossa_ia() -> void:
+	var r := m.richiesta()
+	if r.is_empty() or not ias.has(int(r["giocatore"])):
+		return
+	m.applica(ias[int(r["giocatore"])].scegli(m))
+
+# --------------------------------------------------------------------- elementi cliccabili
+## Crea un nodo immagine posizionato (centro, larghezza) con evidenza e clic se c'è un'opzione.
+func _immagine(padre: Control, percorso: String, centro: Vector2, largh: float, chiave: String = "", carta: String = "", rot: float = 0.0) -> Control:
+	var t := Stile.tex(percorso)
+	var alt: float = largh * (float(t.get_height()) / float(t.get_width()) if t else 1.4)
+	var c := Control.new()
+	c.size = Vector2(largh, alt)
+	c.position = centro - c.size / 2.0
+	c.pivot_offset = c.size / 2.0
+	c.rotation = rot
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tr := TextureRect.new()
+	tr.texture = t
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.size = c.size
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(tr)
+	padre.add_child(c)
+	_rendi_interattivo(c, chiave, carta)
+	return c
+
+func _rendi_interattivo(c: Control, chiave: String, carta: String = "") -> void:
+	var opz = _opz_mappa.get(chiave) if chiave != "" else null
+	if opz != null or carta != "":
+		c.mouse_filter = Control.MOUSE_FILTER_STOP
+		c.gui_input.connect(_input_elemento.bind(c, chiave, carta))
+		if carta != "":
+			c.mouse_entered.connect(func(): if not _anteprima_bloccata: _mostra_anteprima(carta))
+			c.mouse_exited.connect(func(): if not _anteprima_bloccata: _nascondi_anteprima())
+	if opz != null:
+		c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var bordo := Panel.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 0.85, 0.3, 0.12)
+		sb.border_color = Stile.EVIDENZA
+		sb.set_border_width_all(max(3, int(c.size.x * 0.035)))
+		sb.set_corner_radius_all(int(c.size.x * 0.06))
+		bordo.add_theme_stylebox_override("panel", sb)
+		bordo.size = c.size + Vector2(8, 8)
+		bordo.position = Vector2(-4, -4)
+		bordo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(bordo)
+		c.tooltip_text = str(opz.get("testo", ""))
+
+func _input_elemento(ev: InputEvent, c: Control, chiave: String, carta: String) -> void:
+	var premuto := false
+	var rilasciato := false
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		premuto = ev.pressed
+		rilasciato = not ev.pressed
+	elif ev is InputEventScreenTouch:
+		premuto = ev.pressed
+		rilasciato = not ev.pressed
+	if premuto:
+		_ultimo_tocco = Time.get_ticks_msec()
+		if carta != "":
+			_tocco_lungo.start()
+			if not _tocco_lungo.timeout.is_connected(_tocco_lungo_scaduto):
+				_tocco_lungo.timeout.connect(_tocco_lungo_scaduto)
+			_tocco_lungo.set_meta("carta", carta)
+	elif rilasciato:
+		var durata := Time.get_ticks_msec() - _ultimo_tocco
+		_tocco_lungo.stop()
+		if _anteprima_bloccata:
+			_anteprima_bloccata = false
+			_nascondi_anteprima()
+			return
+		if durata < 450 and _opz_mappa.has(chiave):
+			_scegli(_opz_mappa[chiave])
+		c.accept_event()
+
+func _tocco_lungo_scaduto() -> void:
+	_anteprima_bloccata = true
+	_mostra_anteprima(str(_tocco_lungo.get_meta("carta", "")))
+
+# --------------------------------------------------------------------- tabellone
+func _pt(x: float, y: float) -> Vector2:
+	return Vector2(x * P, y * P)
+
+func _pos_fraz(f: Array) -> Vector2:
+	return Vector2(float(f[0]) * 2400.0, float(f[1]) * 3377.0)
+
+func _disegna_tabellone() -> void:
+	for ch in strato_tab.get_children():
+		ch.queue_free()
+	var s: Dictionary = m.s
+	var rnd: int = s["round"]
+	# fila delle carte: artefatti a sinistra del bastone, oggetti a destra
+	var art: Array = s["fila"]["artefatti"]
+	var ogg: Array = s["fila"]["oggetti"]
+	for i in art.size():
+		var slot: int = rnd - 1 - i
+		if slot >= 0:
+			_carta_sul_tabellone(art[i], _pt(SLOT_X[slot], 430))
+	for i in ogg.size():
+		var slot: int = rnd + i
+		if slot <= 5:
+			_carta_sul_tabellone(ogg[i], _pt(SLOT_X[slot], 430))
+	# bastone della luna
+	var luna := ColorRect.new()
+	luna.color = Color(0.55, 0.85, 1.0, 0.85)
+	luna.size = Vector2(26, 300)
+	luna.position = _pt(LUNA_X[rnd - 1], 270) - Vector2(13, 40)
+	luna.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strato_tab.add_child(luna)
+	# mazzi e pile
+	_contatore(_pt(MAZZI["artefatti"].x, MAZZI["artefatti"].y), str(s["pile"]["artefatti"].size()), 64)
+	_contatore(_pt(MAZZI["oggetti"].x, MAZZI["oggetti"].y), str(s["pile"]["oggetti"].size()), 64)
+	_contatore(_pt(MAZZI["paura"].x, MAZZI["paura"].y), str(s["pile"]["paura"]), 64)
+	_contatore(_pt(MAZZI["esilio_a"].x, MAZZI["esilio_a"].y), str(s["esilio"]["artefatti"].size()), 48)
+	_contatore(_pt(MAZZI["esilio_o"].x, MAZZI["esilio_o"].y), str(s["esilio"]["oggetti"].size()), 48)
+	# cima del mazzo (Bussola di Precisione, Canna da Pesca)
+	for t in ["artefatti", "oggetti"]:
+		if s["pile"][t].size() > 0 and _opz_mappa.has("carta:" + str(s["pile"][t][0])):
+			_carta_sul_tabellone(s["pile"][t][0], _pt(MAZZI[t].x, MAZZI[t].y))
+	# siti
+	var tabd := Dati.tabellone(s["lato"])
+	for c in tabd["campo"]:
+		_disegna_sito(c, true)
+	for c in tabd["livello1"] + tabd["livello2"]:
+		_disegna_sito(c, false)
+	# ricerca
+	for r in tabd["ricerca"]:
+		for ci in r["caselle"].size():
+			var p := _pos_fraz(r["caselle"][ci]["pos"])
+			var chiave_b := "%d_%d" % [r["riga"], ci]
+			if s["bonus"].has(chiave_b):
+				_immagine(strato_tab, Dati.per_id("bonus", s["bonus"][chiave_b])["img"], p + Vector2(0, 40), 110)
+			for seg in ["lente", "quaderno"]:
+				var k := "ricerca:%s:%d" % [seg, ci]
+				var o = _opz_mappa.get(k)
+				if o != null and int(m.s["giocatori"][int(m.richiesta()["giocatore"])][seg]["r"]) + 1 == int(r["riga"]):
+					var zona := Control.new()
+					zona.size = Vector2(250, 170)
+					zona.position = p - zona.size / 2.0 + Vector2(-60 if seg == "lente" else 60, 0)
+					strato_tab.add_child(zona)
+					_rendi_interattivo(zona, k)
+					var lb := Stile.etichetta("Lente" if seg == "lente" else "Quaderno", 30, Stile.INCHIOSTRO, "titolo")
+					lb.position = Vector2(20, 120)
+					zona.add_child(lb)
+	# tempio perduto
+	var spazi: Array = tabd["tempio"]["spazi"]
+	for k in ["lente", "quaderno"]:
+		var opz_t = _opz_mappa.get("ricerca:%s:-1" % k)
+		if opz_t != null:
+			var z := Control.new()
+			z.size = Vector2(560, 200)
+			z.position = _pos_fraz(spazi[1]["pos"]) - Vector2(80, 100)
+			strato_tab.add_child(z)
+			_rendi_interattivo(z, "ricerca:%s:-1" % k)
+	for pi in PILE_TEMPIO.size():
+		var n: int = s["tempio"]["pile"][pi]
+		var cen := _pt(PILE_TEMPIO[pi].x, PILE_TEMPIO[pi].y)
+		_contatore(cen, str(n), 40)
+		var kt := "tempio:%d" % pi
+		if _opz_mappa.has(kt):
+			var z := Control.new()
+			z.size = Vector2(190, 120)
+			z.position = cen - z.size / 2.0
+			strato_tab.add_child(z)
+			_rendi_interattivo(z, kt)
+	# segnalini di ricerca dei giocatori
+	for gi in s["n"]:
+		var g: Dictionary = s["giocatori"][gi]
+		for seg in ["lente", "quaderno"]:
+			var pos: Dictionary = g[seg]
+			var punto := Vector2.ZERO
+			var r: int = pos["r"]
+			if r == 0:
+				punto = Vector2(1584 + 160 * gi + 120, 3377 - 70 - (0 if seg == "lente" else 60))
+			elif r > tabd["ricerca"].size():
+				punto = _pos_fraz(spazi[min(int(g["tempio_pos"]), 3)]["pos"])
+			else:
+				punto = _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(pos["c"])]["pos"])
+			punto += Vector2((gi - 1.5) * 48.0, (0 if seg == "lente" else 46) - 30)
+			_immagine(strato_tab, "res://assets/gettoni/%s_%s.webp" % [seg, g["colore"]], punto, 70)
+	if s.get("solo", false):
+		var rv: Dictionary = s["rivale"]
+		var r: int = rv["lente"]["r"]
+		if r > 0:
+			var punto: Vector2 = _pos_fraz(spazi[min(int(rv["tempio_pos"]), 3)]["pos"]) if r > tabd["ricerca"].size() else _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(rv["lente"]["c"])]["pos"])
+			_meeple(punto + Vector2(70, -20), Color("#7a7a7a"), 0.8)
+
+func _carta_sul_tabellone(uid: String, centro: Vector2) -> void:
+	var c := Dati.carta(uid)
+	_immagine(strato_tab, c.get("img", ""), centro, 330, "carta:" + uid, uid)
+
+func _contatore(centro: Vector2, testo: String, dim: int) -> void:
+	var l := Stile.etichetta(testo, dim, Color.WHITE, "titolo")
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 10)
+	l.position = centro - Vector2(dim * 0.4 * testo.length(), dim * 0.7)
+	strato_tab.add_child(l)
+
+func _disegna_sito(c: Dictionary, campo: bool) -> void:
+	var s: Dictionary = m.s
+	var sid: String = c["id"]
+	var si: Dictionary = s["siti"][sid]
+	var p := _pos_fraz(c["pos"])
+	var chiave := "sito:" + sid
+	if campo:
+		# zona cliccabile sopra la tessera di campo
+		var z := Control.new()
+		z.size = Vector2(300, 330)
+		z.position = p - Vector2(150, 200)
+		strato_tab.add_child(z)
+		_rendi_interattivo(z, chiave)
+		for k in si["spazi"].size():
+			var pos_sp := p + Vector2(-58 + 116 * k, 200)
+			if si["bloccati"][k]:
+				var b := ColorRect.new()
+				b.color = Color(0.1, 0.05, 0.02, 0.75)
+				b.size = Vector2(90, 90)
+				b.position = pos_sp - Vector2(45, 45)
+				b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				strato_tab.add_child(b)
+			_meeple_spazio(si["spazi"][k], pos_sp)
+		return
+	if si["scoperto"]:
+		var t := Dati.per_id("siti1" if si["livello"] == 1 else "siti2", si["tessera"])
+		var nodo := _immagine(strato_tab, t.get("img", ""), p - Vector2(0, 150), 300, chiave)
+		if si["guardiano"] != "":
+			_immagine(strato_tab, Dati.per_id("guardiani", si["guardiano"])["img"], p - Vector2(0, 40), 230)
+	else:
+		var z := Control.new()
+		z.size = Vector2(260, 230)
+		z.position = p - Vector2(130, 180)
+		strato_tab.add_child(z)
+		_rendi_interattivo(z, chiave)
+		for k in si["idoli"].size():
+			if si["idoli"][k] == "":
+				continue
+			var dx: float = 0.0 if si["idoli"].size() == 1 else (-38.0 if k == 0 else 38.0)
+			var img: String = Dati.per_id("idoli", si["idoli"][k])["img"] if k == 0 else Dati.tessere()["retro_idolo"]
+			_immagine(strato_tab, img, p + Vector2(dx, -95), 90)
+	_meeple_spazio(si["spazi"][0], p + Vector2(0, 30))
+
+func _meeple_spazio(occ: int, pos: Vector2) -> void:
+	if occ < 0:
+		return
+	var col: Color = Color("#8a8a8a") if occ == 99 else Stile.COLORI_GIOCATORE.get(m.s["giocatori"][occ]["colore"], Color.WHITE)
+	_meeple(pos, col, 1.0)
+
+func _meeple(pos: Vector2, col: Color, sc: float) -> void:
+	var poly := Polygon2D.new()
+	var pts := PackedVector2Array()
+	# sagoma di archeologo con cappello
+	var forma := [Vector2(-34, 50), Vector2(-26, 8), Vector2(-40, -4), Vector2(-14, -12), Vector2(-14, -30), Vector2(-28, -34), Vector2(0, -52), Vector2(28, -34), Vector2(14, -30), Vector2(14, -12), Vector2(40, -4), Vector2(26, 8), Vector2(34, 50)]
+	for q in forma:
+		pts.append(q * sc)
+	poly.polygon = pts
+	poly.color = col
+	poly.position = pos
+	var bordo := Line2D.new()
+	var pb := pts.duplicate()
+	pb.append(pts[0])
+	bordo.points = pb
+	bordo.width = 5
+	bordo.default_color = Color(0.1, 0.06, 0.02)
+	poly.add_child(bordo)
+	var nodo := Control.new()
+	nodo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nodo.add_child(poly)
+	strato_tab.add_child(nodo)
+
+# --------------------------------------------------------------------- plancia rifornimento
+func _disegna_rifornimento() -> void:
+	for ch in strato_rif.get_children():
+		ch.queue_free()
+	var W := rif_box.size.x
+	var H := rif_box.size.y
+	var s: Dictionary = m.s
+	for k in 3:
+		var pila: Array = s["assistenti"][k]
+		if pila.is_empty():
+			continue
+		var a := Dati.per_id("assistenti", pila[0])
+		var c := _immagine(strato_rif, a["img"], Vector2(RIF_ASSISTENTI[k].x * W, RIF_ASSISTENTI[k].y * H), W * 0.085, "pila_ass:%d" % k)
+		var n := Stile.etichetta("x%d" % pila.size(), int(H * 0.07), Color.WHITE, "titolo")
+		n.add_theme_color_override("font_outline_color", Color.BLACK)
+		n.add_theme_constant_override("outline_size", 6)
+		n.position = Vector2(RIF_ASSISTENTI[k].x * W - W * 0.02, RIF_ASSISTENTI[k].y * H + H * 0.13)
+		strato_rif.add_child(n)
+	for nome in RIF_PILE:
+		var q: int = s["pile"][nome].size()
+		var lb := Stile.etichetta(str(q), int(H * 0.11), Color.WHITE, "titolo")
+		lb.add_theme_color_override("font_outline_color", Color.BLACK)
+		lb.add_theme_constant_override("outline_size", 8)
+		lb.position = Vector2(RIF_PILE[nome].x * W + W * 0.025, RIF_PILE[nome].y * H - H * 0.02)
+		strato_rif.add_child(lb)
+
+# --------------------------------------------------------------------- plancia del giocatore
+func giocatore_mostrato() -> int:
+	var r := m.richiesta()
+	if not r.is_empty() and _richiesta_mia(r):
+		return int(r["giocatore"])
+	if umani_locali.size() == 1:
+		return int(umani_locali[0])
+	return int(m.s["turno"])
+
+func _disegna_plancia() -> void:
+	for ch in plancia_box.get_children():
+		ch.queue_free()
+	var gi := giocatore_mostrato()
+	var g: Dictionary = m.s["giocatori"][gi]
+	var W := plancia_box.size.x
+	var H := plancia_box.size.y
+	var sfondo := Panel.new()
+	sfondo.add_theme_stylebox_override("panel", Stile.riquadro(Color("#24402f"), Stile.COLORI_GIOCATORE.get(g["colore"], Stile.ORO), 6, 4))
+	sfondo.size = plancia_box.size
+	sfondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plancia_box.add_child(sfondo)
+	# immagine della plancia (lato sinistro: mazzo, spazi idolo, tende, assistenti)
+	var lp: float = H * 768.0 / 328.0
+	var img := TextureRect.new()
+	img.texture = Stile.tex(Dati.tessere()["immagini"]["plancia"])
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.size = Vector2(H * 1270.0 / 328.0, H)
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var clip := Control.new()
+	clip.clip_contents = true
+	clip.size = Vector2(lp, H)
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(img)
+	plancia_box.add_child(clip)
+	var u := H / 328.0
+	# mazzo
+	var lbm := Stile.etichetta("Mazzo\n%d" % g["mazzo"].size(), int(26 * u * 1.6), Color.WHITE, "titolo")
+	lbm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbm.add_theme_color_override("font_outline_color", Color.BLACK)
+	lbm.add_theme_constant_override("outline_size", 6)
+	lbm.position = Vector2(30 * u, 110 * u)
+	lbm.size = Vector2(150 * u, 120 * u)
+	plancia_box.add_child(lbm)
+	# spazi idolo
+	var slot_x := [362, 430, 497, 564]
+	for k in 4:
+		if g["slot"][k] != null:
+			var dis: String = Dati.tessere()["retro_idolo"]
+			var cc := _immagine(plancia_box, dis, Vector2(slot_x[k] * u, 62 * u), 70 * u)
+	# idoli nelle casse
+	var zona_idoli := Control.new()
+	zona_idoli.size = Vector2(170 * u, 90 * u)
+	zona_idoli.position = Vector2(380 * u, 210 * u)
+	plancia_box.add_child(zona_idoli)
+	for k in g["idoli"].size():
+		var ii := TextureRect.new()
+		ii.texture = Stile.tex(Dati.tessere()["retro_idolo"])
+		ii.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ii.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ii.size = Vector2(60 * u, 60 * u)
+		ii.position = Vector2(k * 40 * u, 10 * u)
+		ii.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		zona_idoli.add_child(ii)
+	_rendi_interattivo(zona_idoli, "idoli")
+	# archeologi disponibili sulle tende
+	for k in g["archeologi"].size():
+		if g["archeologi"][k] == null:
+			var mp := Control.new()
+			plancia_box.add_child(mp)
+			var poly := Polygon2D.new()
+			var pts := PackedVector2Array()
+			for q in [Vector2(-34, 50), Vector2(-26, 8), Vector2(-40, -4), Vector2(-14, -12), Vector2(-14, -30), Vector2(-28, -34), Vector2(0, -52), Vector2(28, -34), Vector2(14, -30), Vector2(14, -12), Vector2(40, -4), Vector2(26, 8), Vector2(34, 50)]:
+				pts.append(q * u * 1.1)
+			poly.polygon = pts
+			poly.color = Stile.COLORI_GIOCATORE.get(g["colore"], Color.WHITE)
+			poly.position = Vector2((520 + 80 * k) * u, 190 * u)
+			mp.add_child(poly)
+	# assistenti
+	for k in g["assistenti"].size():
+		var a: Dictionary = g["assistenti"][k]
+		var da := Dati.per_id("assistenti", a["id"])
+		_immagine(plancia_box, da["img_oro"] if a["oro"] else da["img"], Vector2(685 * u, (82 + 165 * k) * u), 120 * u,
+			"assistente:%d" % k, "", PI / 2.0 if a["stanco"] else 0.0)
+	# colonna destra: risorse, guardiani, punti
+	var x := lp + 10
+	var lr: float = W - x - 8
+	var risorse := HBoxContainer.new()
+	risorse.position = Vector2(x, 8)
+	risorse.size = Vector2(lr, H * 0.42)
+	risorse.add_theme_constant_override("separation", 4)
+	plancia_box.add_child(risorse)
+	for r in Motore.RISORSE:
+		var box := VBoxContainer.new()
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		box.custom_minimum_size = Vector2(48, 0)
+		box.alignment = BoxContainer.ALIGNMENT_CENTER
+		var ic := TextureRect.new()
+		ic.texture = Stile.tex(Dati.tessere()["immagini"][r])
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.custom_minimum_size = Vector2(min(lr / 5.6, H * 0.26), min(lr / 5.6, H * 0.26))
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(ic)
+		var n := Stile.etichetta(str(g["risorse"][r]), int(H * 0.15), Color.WHITE, "titolo")
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		box.add_child(n)
+		risorse.add_child(box)
+	# viaggio generato in questo turno
+	if g["viaggio"].size() > 0:
+		var lv := Stile.etichetta("Viaggio disponibile: " + ", ".join(g["viaggio"]), int(H * 0.08), Stile.PERGAMENA, "medio")
+		lv.position = Vector2(x, H * 0.47)
+		plancia_box.add_child(lv)
+	# guardiani sconfitti (cliccabili per il dono)
+	for k in g["guardiani"].size():
+		var gg: Dictionary = g["guardiani"][k]
+		var img_g: String = Dati.tessere()["retro_guardiano"] if gg["usato"] else Dati.per_id("guardiani", gg["id"])["img"]
+		_immagine(plancia_box, img_g, Vector2(x + 50 + k * 82, H * 0.78), 78, "dono:%d" % k)
+	var pu := m.punteggio(g)
+	var lp_t := Stile.etichetta("%s  –  %d punti" % [g["nome"], pu["totale"]], int(H * 0.09), Stile.ORO, "titolo")
+	lp_t.position = Vector2(x, H * 0.56)
+	plancia_box.add_child(lp_t)
+
+# --------------------------------------------------------------------- mano
+func _disegna_mano() -> void:
+	for ch in mano_box.get_children():
+		ch.queue_free()
+	var gi := giocatore_mostrato()
+	var g: Dictionary = m.s["giocatori"][gi]
+	var nascosta: bool = modo_tv or (umani_locali.size() > 0 and not umani_locali.has(gi))
+	var W := mano_box.size.x
+	var H := mano_box.size.y
+	var carte: Array = g["mano"]
+	# carte proposte da una scelta (es. Orecchino, Kit di Pronto Soccorso): mostrate in mano
+	var extra := []
+	for k in _opz_mappa:
+		if k.begins_with("carta:"):
+			var uid: String = k.substr(6)
+			if not carte.has(uid) and not g["gioco"].has(uid) and not m.s["fila"]["oggetti"].has(uid) and not m.s["fila"]["artefatti"].has(uid) and not m.s["pile"]["oggetti"].slice(0, 1).has(uid) and not m.s["pile"]["artefatti"].slice(0, 1).has(uid):
+				extra.append(uid)
+	var tutte: Array = carte + extra
+	if tutte.is_empty():
+		var l := Stile.etichetta("Nessuna carta in mano", 24, Stile.PERGAMENA, "corsivo")
+		l.position = Vector2(20, 20)
+		mano_box.add_child(l)
+		return
+	var n: int = tutte.size()
+	# disposizione su una o due righe con carte il più grandi possibile
+	var righe: int = 1 if n <= 4 else 2
+	var per_riga: int = int(ceil(float(n) / righe))
+	var lc: float = min((W - 20) / per_riga - 8, (H - 10) / righe / 1.394 - 6)
+	lc = clamp(lc, 80.0, 260.0)
+	var hc: float = lc * 1.394
+	for i in n:
+		var uid: String = tutte[i]
+		var riga: int = i / per_riga
+		var col: int = i % per_riga
+		var centro := Vector2(14 + col * (lc + 8) + lc / 2.0, 6 + riga * (hc + 6) + hc / 2.0)
+		if nascosta and not extra.has(uid):
+			var dorso := Panel.new()
+			dorso.add_theme_stylebox_override("panel", Stile.riquadro(Color("#5a3d1e"), Stile.ORO, 10, 3))
+			dorso.size = Vector2(lc, hc)
+			dorso.position = centro - dorso.size / 2.0
+			mano_box.add_child(dorso)
+		else:
+			_immagine(mano_box, Dati.carta(uid).get("img", ""), centro, lc, "carta:" + uid, uid)
+	# area di gioco del giocatore (carte usate in questo round) come striscia compatta
+	if g["gioco"].size() > 0:
+		var lg := Stile.etichetta("In gioco: %d" % g["gioco"].size(), 18, Stile.PERGAMENA, "medio")
+		lg.position = Vector2(W - 140, H - 26)
+		mano_box.add_child(lg)
+
+# --------------------------------------------------------------------- colonna sinistra
+func _disegna_sinistra() -> void:
+	for ch in pannello_sx.get_children():
+		ch.queue_free()
+	var s: Dictionary = m.s
+	var tit := Stile.etichetta("Round %s di V" % ["I", "II", "III", "IV", "V"][s["round"] - 1], 30, Stile.ORO, "titolo")
+	pannello_sx.add_child(tit)
+	for gi in s["n"]:
+		var g: Dictionary = s["giocatori"][gi]
+		var pc := PanelContainer.new()
+		var attivo: bool = gi == int(s["turno"])
+		pc.add_theme_stylebox_override("panel", Stile.riquadro(Stile.PERGAMENA if attivo else Color("#cbb88f"), Stile.COLORI_GIOCATORE.get(g["colore"], Stile.ORO), 8, 4 if attivo else 2))
+		var vb := VBoxContainer.new()
+		vb.add_theme_constant_override("separation", 0)
+		pc.add_child(vb)
+		var nome := "%s%s%s" % [g["nome"], "  (IA)" if g["ia"] else "", "  – ha passato" if g["passato"] else ""]
+		var l1 := Stile.etichetta(nome, 20, Stile.COLORI_GIOCATORE.get(g["colore"], Stile.INCHIOSTRO).darkened(0.25), "grassetto")
+		l1.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l1.custom_minimum_size = Vector2(200, 0)
+		vb.add_child(l1)
+		var r: Dictionary = g["risorse"]
+		var l2 := Stile.etichetta("Punti %d · Monete %d · Bussole %d" % [m.punteggio(g)["totale"], r["moneta"], r["bussola"]], 17)
+		vb.add_child(l2)
+		var l3 := Stile.etichetta("Tavolette %d · Frecce %d · Gioielli %d" % [r["tavoletta"], r["freccia"], r["gioiello"]], 17)
+		vb.add_child(l3)
+		var l4 := Stile.etichetta("Mano %d · Mazzo %d · Archeologi %d/%d" % [g["mano"].size(), g["mazzo"].size(), m.archeologi_liberi(g), g["archeologi"].size()], 17)
+		vb.add_child(l4)
+		pannello_sx.add_child(pc)
+	if s.get("solo", false):
+		var rv: Dictionary = s["rivale"]
+		var pc := PanelContainer.new()
+		pc.add_theme_stylebox_override("panel", Stile.riquadro(Color("#bdb5a6"), Color("#6c6c6c"), 8, 2))
+		var l := Stile.etichetta("Spedizione rivale\nPunti %d · azioni rimaste %d" % [m.punteggio_rivale()["totale"], rv["pila"].size()], 18)
+		pc.add_child(l)
+		pannello_sx.add_child(pc)
+	# diario
+	var diario := Stile.etichetta("Diario", 24, Stile.ORO, "titolo")
+	pannello_sx.add_child(diario)
+	var log: Array = s["log"]
+	var testo := "\n".join(log.slice(max(0, log.size() - 9)))
+	var ld := Stile.etichetta(testo, 16, Stile.PERGAMENA)
+	ld.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ld.custom_minimum_size = Vector2(200, 0)
+	ld.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ld.clip_text = true
+	pannello_sx.add_child(ld)
+	var esci_b := Stile.pulsante("Menu principale", 18)
+	esci_b.pressed.connect(func(): esci.emit())
+	pannello_sx.add_child(esci_b)
+
+# --------------------------------------------------------------------- barra delle decisioni
+func _disegna_barra(r: Dictionary, mia: bool) -> void:
+	for ch in barra_pulsanti.get_children():
+		ch.queue_free()
+	if r.is_empty():
+		barra_testo.text = ""
+		return
+	var gi: int = r["giocatore"]
+	var g: Dictionary = m.s["giocatori"][gi]
+	if not mia:
+		barra_testo.text = "%s sta pensando..." % g["nome"] if ias.has(gi) else "In attesa di %s" % g["nome"]
+		return
+	var testo: String = r["testo"]
+	if r["gestore"] == "menu":
+		testo = "Tocca a te, %s. %s" % [g["nome"], "Scegli un'azione principale: tocca una carta, un sito, una casella di ricerca o una carta della fila." if not m.s["azione_fatta"] else "Azione principale fatta: puoi usare azioni gratuite o terminare il turno."]
+	barra_testo.text = testo
+	for o in r["opzioni"]:
+		if _chiave_opzione(o) != "":
+			continue
+		var b := Stile.pulsante(_testo_breve(o), 20)
+		b.pressed.connect(_scegli.bind(o))
+		barra_pulsanti.add_child(b)
+
+func _testo_breve(o: Dictionary) -> String:
+	var t: String = o.get("testo", str(o["id"]))
+	return t
+
+# --------------------------------------------------------------------- anteprima
+func _mostra_anteprima(uid: String) -> void:
+	if uid == "":
+		return
+	var c := Dati.carta(uid)
+	for ch in anteprima.get_children():
+		ch.queue_free()
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	anteprima.add_child(vb)
+	var img := TextureRect.new()
+	img.texture = Stile.tex(c.get("img", ""))
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var lw: float = min(400.0, size.y * 0.5 / 1.394)
+	img.custom_minimum_size = Vector2(lw, lw * 1.394)
+	vb.add_child(img)
+	var t := Stile.etichetta(c.get("nome", ""), 26, Stile.ORO, "titolo")
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(t)
+	var d := Stile.etichetta(c.get("testo", ""), 20, Stile.PERGAMENA)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.custom_minimum_size = Vector2(lw, 0)
+	vb.add_child(d)
+	anteprima.visible = true
+	anteprima.reset_size()
+	anteprima.position = Vector2(vista.position.x + 20, 20)
+
+func _nascondi_anteprima() -> void:
+	anteprima.visible = false
+
+# --------------------------------------------------------------------- fine partita
+func _mostra_finale() -> void:
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", Stile.riquadro(Stile.PERGAMENA, Stile.ORO, 16, 4))
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	pc.add_child(vb)
+	vb.add_child(Stile.etichetta("La spedizione è conclusa", 40, Stile.INCHIOSTRO, "titolo"))
+	var griglia := GridContainer.new()
+	griglia.columns = 8
+	griglia.add_theme_constant_override("h_separation", 18)
+	vb.add_child(griglia)
+	for h in ["Spedizione", "Ricerca", "Templi", "Idoli", "Guardiani", "Carte", "Paura", "Totale"]:
+		griglia.add_child(Stile.etichetta(h, 22, Stile.INCHIOSTRO, "grassetto"))
+	var righe := []
+	for x in m.classifica():
+		righe.append([x["nome"], x["dettaglio"]])
+	if m.s.get("solo", false):
+		righe.append(["Spedizione rivale", m.punteggio_rivale()])
+	for rg in righe:
+		var d: Dictionary = rg[1]
+		griglia.add_child(Stile.etichetta(rg[0], 22, Stile.INCHIOSTRO, "medio"))
+		for k in ["ricerca", "templi", "idoli", "guardiani", "carte", "paura", "totale"]:
+			griglia.add_child(Stile.etichetta(str(d.get(k, 0)), 22, Stile.INCHIOSTRO, "grassetto" if k == "totale" else "testo"))
+	var b := Stile.pulsante("Torna al menu", 24)
+	b.pressed.connect(func(): esci.emit())
+	vb.add_child(b)
+	add_child(pc)
+	pc.reset_size()
+	pc.position = (size - pc.size) / 2.0
