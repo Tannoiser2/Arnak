@@ -2389,6 +2389,2374 @@
       ]
      }
     ]
+   },
+   "nome": "Tempio dell'Uccello"
+  },
+  "serpente": {
+   "nome": "Tempio del Serpente",
+   "img": "res://assets/plance/tempio_serpente.webp",
+   "campo": [
+    {
+     "id": "c1",
+     "effetto": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.0743,
+      0.9168
+     ]
+    },
+    {
+     "id": "c2",
+     "effetto": [
+      {
+       "g": {
+        "bussola": 2
+       }
+      }
+     ],
+     "pos": [
+      0.2048,
+      0.9168
+     ]
+    },
+    {
+     "id": "c3",
+     "effetto": [
+      {
+       "g": {
+        "tavoletta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.3284,
+      0.9168
+     ]
+    },
+    {
+     "id": "c4",
+     "effetto": [
+      {
+       "g": {
+        "freccia": 1
+       }
+      }
+     ],
+     "pos": [
+      0.4597,
+      0.9168
+     ]
+    },
+    {
+     "id": "c5",
+     "effetto": [
+      {
+       "brucia": 1
+      },
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ],
+     "pos": [
+      0.588,
+      0.9168
+     ]
+    }
+   ],
+   "spazi_campo": [
+    [
+     "stivale"
+    ],
+    [
+     "stivale",
+     "stivale"
+    ]
+   ],
+   "livello1": [
+    {
+     "id": "l1a",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.0899,
+      0.8002
+     ]
+    },
+    {
+     "id": "l1b",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.258,
+      0.7696
+     ]
+    },
+    {
+     "id": "l1c",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.4222,
+      0.7918
+     ]
+    },
+    {
+     "id": "l1d",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5825,
+      0.7974
+     ]
+    },
+    {
+     "id": "l1e",
+     "riga": 2,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.6335
+     ]
+    },
+    {
+     "id": "l1f",
+     "riga": 2,
+     "costo": [
+      "stivale",
+      "stivale"
+     ],
+     "pos": [
+      0.2502,
+      0.6057
+     ]
+    },
+    {
+     "id": "l1g",
+     "riga": 2,
+     "costo": [
+      "aereo"
+     ],
+     "pos": [
+      0.4105,
+      0.6435
+     ]
+    },
+    {
+     "id": "l1h",
+     "riga": 2,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5864,
+      0.6457
+     ]
+    }
+   ],
+   "livello2": [
+    {
+     "id": "l2a",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.4584
+     ]
+    },
+    {
+     "id": "l2b",
+     "riga": 3,
+     "costo": [
+      "stivale",
+      "aereo"
+     ],
+     "pos": [
+      0.2502,
+      0.4501
+     ]
+    },
+    {
+     "id": "l2c",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "barca"
+     ],
+     "pos": [
+      0.4144,
+      0.4323
+     ]
+    },
+    {
+     "id": "l2d",
+     "riga": 3,
+     "costo": [
+      "barca",
+      "barca"
+     ],
+     "pos": [
+      0.577,
+      0.4601
+     ]
+    }
+   ],
+   "scoperta": {
+    "1": {
+     "bussola": 3
+    },
+    "2": {
+     "bussola": 6
+    }
+   },
+   "ricerca": [
+    {
+     "riga": 1,
+     "caselle": [
+      {
+       "costo": {
+        "bussola": 1,
+        "tavoletta": 2
+       },
+       "pos": [
+        0.7339,
+        0.955
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.873,
+        0.955
+       ],
+       "su": [
+        1,
+        2
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ],
+     "lente_punti": 1,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 0
+    },
+    {
+     "riga": 2,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "bussola": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.7119,
+        0.8988
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7119,
+          0.8883
+         ],
+         "gioc": 2
+        }
+       ]
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8083,
+        0.8988
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8083,
+          0.8883
+         ],
+         "gioc": 3
+        }
+       ]
+      },
+      {
+       "costo": {
+        "freccia": 2
+       },
+       "pos": [
+        0.8957,
+        0.8988
+       ],
+       "su": [
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8957,
+          0.8883
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "lente_punti": 2,
+     "quaderno": [
+      {
+       "esilia": 1
+      }
+     ],
+     "quaderno_punti": 3
+    },
+    {
+     "riga": 3,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 2,
+        "freccia": 1
+       },
+       "pos": [
+        0.7662,
+        0.817
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7119,
+          0.8173
+         ],
+         "gioc": 2
+        }
+       ]
+      },
+      {
+       "costo": {
+        "moneta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8418,
+        0.817
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8968,
+          0.8173
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "pesca": 1
+      }
+     ],
+     "lente_punti": 3,
+     "quaderno": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "quaderno_punti": 4
+    },
+    {
+     "riga": 4,
+     "caselle": [
+      {
+       "costo": {},
+       "pos": [
+        0.8957,
+        0.7411
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "costi": [
+        {
+         "costo": {},
+         "idolo": 1
+        }
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "speciale": "riscatta_assistente"
+      }
+     ],
+     "lente_punti": 4,
+     "quaderno": [
+      {
+       "ottieni": {
+        "tipo": "artefatto",
+        "dove": "gioco"
+       }
+      }
+     ],
+     "quaderno_punti": 5
+    },
+    {
+     "riga": 5,
+     "caselle": [
+      {
+       "costo": {
+        "freccia": 2
+       },
+       "pos": [
+        0.777,
+        0.667
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7119,
+          0.667
+         ],
+         "gioc": 4
+        }
+       ]
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8489,
+        0.667
+       ],
+       "su": [
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8968,
+          0.667
+         ],
+         "gioc": 4
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "lente_punti": 5,
+     "quaderno": [
+      {
+       "ricarica": 1
+      }
+     ],
+     "quaderno_punti": 8
+    },
+    {
+     "riga": 6,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.7119,
+        0.6095
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7119,
+          0.5987
+         ],
+         "gioc": 2
+        }
+       ]
+      },
+      {
+       "costo": {
+        "bussola": 1,
+        "tavoletta": 3
+       },
+       "pos": [
+        0.8058,
+        0.5987
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8594,
+          0.5987
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "paura": 1
+      }
+     ],
+     "lente_punti": 10,
+     "quaderno": [
+      {
+       "pesca": 1
+      }
+     ],
+     "quaderno_punti": 12
+    },
+    {
+     "riga": 7,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.8507,
+        0.5264
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7119,
+          0.5264
+         ],
+         "gioc": 2
+        },
+        {
+         "pos": [
+          0.8058,
+          0.5264
+         ],
+         "gioc": 3
+        },
+        {
+         "pos": [
+          0.8961,
+          0.5264
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "paura": 1
+      }
+     ],
+     "lente_punti": 15,
+     "quaderno": [
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ],
+     "quaderno_punti": 15
+    }
+   ],
+   "tempio": {
+    "costo": {
+     "bussola": 1,
+     "freccia": 1,
+     "gioiello": 1
+    },
+    "spazi": [
+     {
+      "punti": 23,
+      "pos": [
+       0.7421,
+       0.4643
+      ]
+     },
+     {
+      "punti": 21,
+      "pos": [
+       0.7928,
+       0.4643
+      ]
+     },
+     {
+      "punti": 20,
+      "pos": [
+       0.8454,
+       0.4643
+      ]
+     },
+     {
+      "punti": 19,
+      "pos": [
+       0.8979,
+       0.4643
+      ]
+     }
+    ],
+    "costi_tessere": [
+     {
+      "bussola": 1,
+      "tavoletta": 2
+     },
+     {
+      "gioiello": 1
+     },
+     {
+      "moneta": 1,
+      "freccia": 1
+     }
+    ],
+    "pile": [
+     {
+      "punti": 11,
+      "costi": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       0,
+       1
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       0
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       1
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       2
+      ]
+     }
+    ]
+   },
+   "soccorso": [
+    0.8011,
+    0.7411
+   ]
+  },
+  "scimmia": {
+   "nome": "Tempio della Scimmia",
+   "img": "res://assets/plance/tempio_scimmia.webp",
+   "campo": [
+    {
+     "id": "c1",
+     "effetto": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.0743,
+      0.9168
+     ]
+    },
+    {
+     "id": "c2",
+     "effetto": [
+      {
+       "g": {
+        "bussola": 2
+       }
+      }
+     ],
+     "pos": [
+      0.2048,
+      0.9168
+     ]
+    },
+    {
+     "id": "c3",
+     "effetto": [
+      {
+       "g": {
+        "tavoletta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.3284,
+      0.9168
+     ]
+    },
+    {
+     "id": "c4",
+     "effetto": [
+      {
+       "g": {
+        "freccia": 1
+       }
+      }
+     ],
+     "pos": [
+      0.4597,
+      0.9168
+     ]
+    },
+    {
+     "id": "c5",
+     "effetto": [
+      {
+       "brucia": 1
+      },
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ],
+     "pos": [
+      0.588,
+      0.9168
+     ]
+    }
+   ],
+   "spazi_campo": [
+    [
+     "stivale"
+    ],
+    [
+     "stivale",
+     "stivale"
+    ]
+   ],
+   "livello1": [
+    {
+     "id": "l1a",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.0899,
+      0.8002
+     ]
+    },
+    {
+     "id": "l1b",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.258,
+      0.7696
+     ]
+    },
+    {
+     "id": "l1c",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.4222,
+      0.7918
+     ]
+    },
+    {
+     "id": "l1d",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5825,
+      0.7974
+     ]
+    },
+    {
+     "id": "l1e",
+     "riga": 2,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.6335
+     ]
+    },
+    {
+     "id": "l1f",
+     "riga": 2,
+     "costo": [
+      "stivale",
+      "stivale"
+     ],
+     "pos": [
+      0.2502,
+      0.6057
+     ]
+    },
+    {
+     "id": "l1g",
+     "riga": 2,
+     "costo": [
+      "aereo"
+     ],
+     "pos": [
+      0.4105,
+      0.6435
+     ]
+    },
+    {
+     "id": "l1h",
+     "riga": 2,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5864,
+      0.6457
+     ]
+    }
+   ],
+   "livello2": [
+    {
+     "id": "l2a",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.4584
+     ]
+    },
+    {
+     "id": "l2b",
+     "riga": 3,
+     "costo": [
+      "stivale",
+      "aereo"
+     ],
+     "pos": [
+      0.2502,
+      0.4501
+     ]
+    },
+    {
+     "id": "l2c",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "barca"
+     ],
+     "pos": [
+      0.4144,
+      0.4323
+     ]
+    },
+    {
+     "id": "l2d",
+     "riga": 3,
+     "costo": [
+      "barca",
+      "barca"
+     ],
+     "pos": [
+      0.577,
+      0.4601
+     ]
+    }
+   ],
+   "scoperta": {
+    "1": {
+     "bussola": 3
+    },
+    "2": {
+     "bussola": 6
+    }
+   },
+   "ricerca": [
+    {
+     "riga": 1,
+     "caselle": [
+      {
+       "costo": {
+        "bussola": 1,
+        "tavoletta": 2
+       },
+       "pos": [
+        0.7069,
+        0.964
+       ],
+       "su": [
+        0
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.7878,
+        0.964
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "bussola": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.8885,
+        0.964
+       ],
+       "su": [
+        1,
+        2
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ],
+     "lente_punti": 1,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 0
+    },
+    {
+     "riga": 2,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.7231,
+        0.909
+       ],
+       "su": [
+        [
+         0,
+         [
+          0
+         ]
+        ]
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "bussola": 1,
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.822,
+        0.909
+       ],
+       "su": [
+        [
+         0,
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.9065,
+        0.909
+       ],
+       "su": [
+        [
+         0,
+         [
+          1
+         ]
+        ]
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "speciale": "assistente_della_riserva"
+      }
+     ],
+     "lente_punti": 3,
+     "quaderno": [
+      {
+       "speciale": "assistente_nuovo_o_oro"
+      }
+     ],
+     "quaderno_punti": 0
+    },
+    {
+     "riga": 3,
+     "caselle": [
+      {
+       "costo": {
+        "freccia": 1
+       },
+       "pos": [
+        0.7411,
+        0.8451
+       ],
+       "su": [
+        0
+       ],
+       "segrete": true,
+       "costi": [
+        {
+         "costo": {
+          "freccia": 1
+         },
+         "viaggio": [
+          "auto"
+         ],
+         "pos": [
+          0.7655,
+          0.8618
+         ]
+        },
+        {
+         "costo": {
+          "tavoletta": 2
+         },
+         "viaggio": [
+          "barca"
+         ],
+         "pos": [
+          0.868,
+          0.8618
+         ]
+        }
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8166,
+          0.8451
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 4,
+     "quaderno": [
+      {
+       "g": {
+        "moneta": 3
+       }
+      }
+     ],
+     "quaderno_punti": 1
+    },
+    {
+     "riga": 4,
+     "caselle": [
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.9029,
+        0.7749
+       ],
+       "su": [
+        1
+       ],
+       "solo": "quaderno",
+       "tessere": []
+      }
+     ],
+     "lente": [],
+     "lente_punti": 4,
+     "quaderno": [
+      {
+       "speciale": "assistente_nuovo_o_oro"
+      }
+     ],
+     "quaderno_punti": 2,
+     "solo": "quaderno"
+    },
+    {
+     "riga": 5,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 2,
+        "freccia": 1
+       },
+       "pos": [
+        0.7429,
+        0.7723
+       ],
+       "su": [
+        0
+       ],
+       "solo": "lente",
+       "artefatto": true,
+       "tessere": []
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.9029,
+        0.6994
+       ],
+       "su": [
+        0
+       ],
+       "solo": "quaderno",
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "speciale": "artefatto_ricerca"
+      }
+     ],
+     "lente_punti": 5,
+     "quaderno": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "quaderno_punti": 4
+    },
+    {
+     "riga": 6,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8741,
+        0.6325
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "segrete": true,
+       "tessere": [
+        {
+         "pos": [
+          0.7997,
+          0.6325
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 8,
+     "quaderno": [
+      {
+       "attiva": {
+        "livello": "1"
+       }
+      }
+     ],
+     "quaderno_punti": 7
+    },
+    {
+     "riga": 7,
+     "caselle": [
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.7231,
+        0.5775
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "gioiello": 1
+         },
+         "brucia": 1
+        }
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "bussola": 1,
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.8633,
+        0.5775
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "speciale": "assistente_nuovo_o_oro"
+      }
+     ],
+     "lente_punti": 9,
+     "quaderno": [
+      {
+       "ricarica": 2
+      }
+     ],
+     "quaderno_punti": 9
+    },
+    {
+     "riga": 8,
+     "caselle": [
+      {
+       "costo": {
+        "freccia": 2
+       },
+       "pos": [
+        0.75,
+        0.5187
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "freccia": 2
+         },
+         "viaggio": [
+          "aereo"
+         ]
+        }
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8939,
+        0.5187
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "tavoletta": 1,
+          "gioiello": 1
+         },
+         "viaggio": [
+          "aereo"
+         ]
+        }
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 15,
+     "quaderno": [
+      {
+       "pesca": 1
+      }
+     ],
+     "quaderno_punti": 16
+    }
+   ],
+   "tempio": {
+    "costo": {
+     "moneta": 2,
+     "tavoletta": 1,
+     "gioiello": 1
+    },
+    "spazi": [
+     {
+      "punti": 23,
+      "pos": [
+       0.7421,
+       0.4656
+      ]
+     },
+     {
+      "punti": 21,
+      "pos": [
+       0.7928,
+       0.4656
+      ]
+     },
+     {
+      "punti": 20,
+      "pos": [
+       0.8454,
+       0.4656
+      ]
+     },
+     {
+      "punti": 19,
+      "pos": [
+       0.8979,
+       0.4656
+      ]
+     }
+    ],
+    "costi_tessere": [
+     {
+      "moneta": 1,
+      "tavoletta": 2
+     },
+     {
+      "gioiello": 1
+     },
+     {
+      "moneta": 1,
+      "freccia": 1
+     }
+    ],
+    "pile": [
+     {
+      "punti": 11,
+      "costi": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       0,
+       1
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       0
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       1
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       2
+      ]
+     }
+    ]
+   },
+   "tempio_anticipato": true,
+   "artefatto": {
+    "pos": [
+     0.7429,
+     0.7391
+    ],
+    "costo": 3,
+    "riga": 5
+   }
+  },
+  "lucertola": {
+   "nome": "Tempio della Lucertola",
+   "img": "res://assets/plance/tempio_lucertola.webp",
+   "campo": [
+    {
+     "id": "c1",
+     "effetto": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.0743,
+      0.9168
+     ]
+    },
+    {
+     "id": "c2",
+     "effetto": [
+      {
+       "g": {
+        "bussola": 2
+       }
+      }
+     ],
+     "pos": [
+      0.2048,
+      0.9168
+     ]
+    },
+    {
+     "id": "c3",
+     "effetto": [
+      {
+       "g": {
+        "tavoletta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.3284,
+      0.9168
+     ]
+    },
+    {
+     "id": "c4",
+     "effetto": [
+      {
+       "g": {
+        "freccia": 1
+       }
+      }
+     ],
+     "pos": [
+      0.4597,
+      0.9168
+     ]
+    },
+    {
+     "id": "c5",
+     "effetto": [
+      {
+       "brucia": 1
+      },
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ],
+     "pos": [
+      0.588,
+      0.9168
+     ]
+    }
+   ],
+   "spazi_campo": [
+    [
+     "stivale"
+    ],
+    [
+     "stivale",
+     "stivale"
+    ]
+   ],
+   "livello1": [
+    {
+     "id": "l1a",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.0899,
+      0.8002
+     ]
+    },
+    {
+     "id": "l1b",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.258,
+      0.7696
+     ]
+    },
+    {
+     "id": "l1c",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.4222,
+      0.7918
+     ]
+    },
+    {
+     "id": "l1d",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5825,
+      0.7974
+     ]
+    },
+    {
+     "id": "l1e",
+     "riga": 2,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.6335
+     ]
+    },
+    {
+     "id": "l1f",
+     "riga": 2,
+     "costo": [
+      "stivale",
+      "stivale"
+     ],
+     "pos": [
+      0.2502,
+      0.6057
+     ]
+    },
+    {
+     "id": "l1g",
+     "riga": 2,
+     "costo": [
+      "aereo"
+     ],
+     "pos": [
+      0.4105,
+      0.6435
+     ]
+    },
+    {
+     "id": "l1h",
+     "riga": 2,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5864,
+      0.6457
+     ]
+    }
+   ],
+   "livello2": [
+    {
+     "id": "l2a",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.4584
+     ]
+    },
+    {
+     "id": "l2b",
+     "riga": 3,
+     "costo": [
+      "stivale",
+      "aereo"
+     ],
+     "pos": [
+      0.2502,
+      0.4501
+     ]
+    },
+    {
+     "id": "l2c",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "barca"
+     ],
+     "pos": [
+      0.4144,
+      0.4323
+     ]
+    },
+    {
+     "id": "l2d",
+     "riga": 3,
+     "costo": [
+      "barca",
+      "barca"
+     ],
+     "pos": [
+      0.577,
+      0.4601
+     ]
+    }
+   ],
+   "scoperta": {
+    "1": {
+     "bussola": 3
+    },
+    "2": {
+     "bussola": 6
+    }
+   },
+   "ricerca": [
+    {
+     "riga": 1,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 2
+       },
+       "pos": [
+        0.7123,
+        0.955
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "tavoletta": 2
+         },
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "freccia": 1
+       },
+       "pos": [
+        0.8065,
+        0.955
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "costi": [
+        {
+         "costo": {
+          "freccia": 1
+         },
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "bussola": 2
+       },
+       "pos": [
+        0.9011,
+        0.955
+       ],
+       "su": [
+        1
+       ],
+       "costi": [
+        {
+         "costo": {
+          "bussola": 2
+         },
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "o": [
+        [
+         {
+          "g": {
+           "moneta": 1
+          }
+         }
+        ],
+        [
+         {
+          "g": {
+           "bussola": 1
+          }
+         }
+        ]
+       ]
+      }
+     ],
+     "lente_punti": 1,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 0
+    },
+    {
+     "riga": 2,
+     "caselle": [
+      {
+       "costo": {
+        "bussola": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.7698,
+        0.897
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7137,
+          0.897
+         ],
+         "gioc": 2
+        }
+       ]
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8418,
+        0.897
+       ],
+       "su": [
+        1,
+        2
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8975,
+          0.897
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "o": [
+        [
+         {
+          "g": {
+           "moneta": 1
+          }
+         }
+        ],
+        [
+         {
+          "g": {
+           "bussola": 1
+          }
+         }
+        ]
+       ]
+      }
+     ],
+     "lente_punti": 2,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 1
+    },
+    {
+     "riga": 3,
+     "caselle": [
+      {
+       "costo": {
+        "freccia": 2
+       },
+       "pos": [
+        0.7137,
+        0.849
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7137,
+          0.837
+         ],
+         "gioc": 2
+        }
+       ]
+      },
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.8076,
+        0.8413
+       ],
+       "su": [
+        0
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "tavoletta": 2,
+        "freccia": 1
+       },
+       "pos": [
+        0.8975,
+        0.849
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.8975,
+          0.837
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "lente_punti": 3,
+     "quaderno": [
+      {
+       "compra": {
+        "tipo": "artefatto",
+        "sconto": {
+         "bussola": 2
+        }
+       }
+      }
+     ],
+     "quaderno_punti": 3
+    },
+    {
+     "riga": 4,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "bussola": 1,
+        "tavoletta": 1
+       },
+       "pos": [
+        0.7184,
+        0.7646
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7184,
+          0.7199
+         ],
+         "gioc": 2
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "pesca": 1
+      }
+     ],
+     "lente_punti": 4,
+     "quaderno": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "quaderno_punti": 3
+    },
+    {
+     "riga": 5,
+     "caselle": [
+      {
+       "costo": {
+        "freccia": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8076,
+        0.6529
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.718,
+          0.6435
+         ],
+         "gioc": 3
+        },
+        {
+         "pos": [
+          0.7777,
+          0.6435
+         ],
+         "gioc": 2
+        },
+        {
+         "pos": [
+          0.8374,
+          0.6435
+         ],
+         "gioc": 2
+        },
+        {
+         "pos": [
+          0.8971,
+          0.6435
+         ],
+         "gioc": 4
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 8,
+     "quaderno": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "quaderno_punti": 7
+    },
+    {
+     "riga": 6,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 2
+       },
+       "pos": [
+        0.7446,
+        0.5839
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "tavoletta": 2
+         },
+         "idolo": 1
+        }
+       ],
+       "tessere": []
+      },
+      {
+       "costo": {
+        "moneta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8957,
+        0.5839
+       ],
+       "su": [
+        0
+       ],
+       "costi": [
+        {
+         "costo": {
+          "moneta": 1,
+          "gioiello": 1
+         },
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "tessere": []
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 12,
+     "quaderno": [
+      {
+       "speciale": "eruzione"
+      }
+     ],
+     "quaderno_punti": 10
+    },
+    {
+     "riga": 7,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 1,
+        "freccia": 2
+       },
+       "pos": [
+        0.8094,
+        0.5264
+       ],
+       "su": [
+        0
+       ],
+       "tessere": [
+        {
+         "pos": [
+          0.7108,
+          0.5233
+         ],
+         "gioc": 3
+        },
+        {
+         "pos": [
+          0.7662,
+          0.5233
+         ],
+         "gioc": 2
+        },
+        {
+         "pos": [
+          0.8522,
+          0.5233
+         ],
+         "gioc": 2
+        },
+        {
+         "pos": [
+          0.9072,
+          0.5233
+         ],
+         "gioc": 4
+        }
+       ]
+      }
+     ],
+     "lente": [
+      {
+       "paura": 2
+      }
+     ],
+     "lente_punti": 20,
+     "quaderno": [
+      {
+       "sconfiggi": {
+        "gratis": true,
+        "solo_mio_sito": true
+       }
+      }
+     ],
+     "quaderno_punti": 13
+    }
+   ],
+   "tempio": {
+    "costo": {
+     "gioiello": 2
+    },
+    "spazi": [
+     {
+      "punti": 28,
+      "pos": [
+       0.745,
+       0.4651
+      ]
+     },
+     {
+      "punti": 26,
+      "pos": [
+       0.7957,
+       0.4651
+      ]
+     },
+     {
+      "punti": 25,
+      "pos": [
+       0.8482,
+       0.4651
+      ]
+     },
+     {
+      "punti": 24,
+      "pos": [
+       0.9007,
+       0.4651
+      ]
+     }
+    ],
+    "costi_tessere": [
+     {
+      "moneta": 1,
+      "bussola": 1,
+      "tavoletta": 1
+     },
+     {
+      "gioiello": 1
+     },
+     {
+      "tavoletta": 1,
+      "freccia": 1
+     }
+    ],
+    "pile": [
+     {
+      "punti": 11,
+      "costi": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       0,
+       1
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       0
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       1
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       2
+      ]
+     }
+    ]
+   },
+   "tempio_anticipato": true,
+   "guardiano": {
+    "pos": [
+     0.85,
+     0.7378
+    ],
+    "riga": 4
    }
   }
  },

@@ -18,6 +18,8 @@ func _ready() -> void:
 		return
 	_mostra_menu()
 
+var lato := "uccello"         # tempio scelto nel menu
+
 func _mostra_menu() -> void:
 	if tavolo:
 		tavolo.queue_free()
@@ -60,6 +62,7 @@ func _mostra_menu() -> void:
 	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nota.custom_minimum_size = Vector2(700, 0)
 	vb.add_child(nota)
+	vb.add_child(scelta_tempio(lato, func(k): lato = k))
 	var riga := HBoxContainer.new()
 	riga.add_theme_constant_override("separation", 10)
 	riga.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -84,6 +87,61 @@ func _mostra_menu() -> void:
 	var onl := Stile.pulsante("TV e telefoni / Online", 22)
 	onl.pressed.connect(_mostra_online)
 	riga2.add_child(onl)
+
+const LATI := ["uccello", "serpente", "scimmia", "lucertola"]
+const LATI_NOTE := {
+	"uccello": "Il percorso consigliato per la prima partita.",
+	"serpente": "Viaggi più insidiosi, un ponte che costa un idolo e assistenti da soccorrere.",
+	"scimmia": "Tessere segrete, un artefatto custodito e due strade per lente e quaderno.",
+	"lucertola": "Un guardiano sbarra la strada e un vulcano cancella i siti: per esperti."}
+
+## Quattro pulsanti con il disegno del tempio e il nome; sotto, una riga che spiega quello scelto.
+static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1.0) -> Control:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.add_child(Stile.etichetta("Tempio da raggiungere", int(28 * scala), Stile.INCHIOSTRO, "titolo_medio"))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	v.add_child(h)
+	var nota := Stile.etichetta(LATI_NOTE[attuale], int(18 * scala), Stile.INCHIOSTRO, "corsivo")
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.custom_minimum_size = Vector2(400, 0)
+	var gruppo := ButtonGroup.new()
+	for l in LATI:
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_group = gruppo
+		b.button_pressed = l == attuale
+		b.custom_minimum_size = Vector2(120, 118) * scala
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_contents = true
+		b.add_theme_stylebox_override("normal", Stile.riquadro(Color(0.2, 0.15, 0.1), Color(0.35, 0.26, 0.16), 8, 3))
+		b.add_theme_stylebox_override("hover", Stile.riquadro(Color(0.2, 0.15, 0.1), Stile.PERGAMENA, 8, 3))
+		b.add_theme_stylebox_override("pressed", Stile.riquadro(Color(0.2, 0.15, 0.1), Stile.ORO, 8, 6))
+		var im := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = Stile.tex(Dati.tabellone(l)["img"])
+		at.region = Rect2(1590, 1060, 780, 380)
+		im.texture = at
+		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		im.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+		im.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(im)
+		var t := Stile.etichetta(l.capitalize(), int(22 * scala), Color.WHITE, "titolo")
+		t.add_theme_color_override("font_outline_color", Color.BLACK)
+		t.add_theme_constant_override("outline_size", 8)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(t)
+		b.pressed.connect(func():
+			nota.text = LATI_NOTE[l]
+			al_cambio.call(l))
+		h.add_child(b)
+	v.add_child(nota)
+	return v
 
 func _riga_posto(i: int) -> Control:
 	var h := HBoxContainer.new()
@@ -143,7 +201,7 @@ func _inizia_locale() -> void:
 		gioc.append({"nome": p["nome"], "ia": p["tipo"] == "ia", "livello_ia": p["livello"], "colore": Motore.COLORI[posti.find(p)], "capo": capo})
 	if gioc.is_empty():
 		return
-	_avvia_partita({"giocatori": gioc})
+	_avvia_partita({"giocatori": gioc, "lato": lato})
 
 func _avvia_partita(opzioni: Dictionary, stato = null) -> void:
 	if menu:

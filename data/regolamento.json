@@ -61,6 +61,22 @@
    "testo": "Posso avere più di 5 carte in mano? Sì: il limite vale solo quando peschi a inizio round.\n\nPosso usare nello stesso round un oggetto appena comprato? Sì, se una pesca te lo porta in mano.\n\nCosa succede se il mazzo finisce? Non peschi più fino a fine round. Un oggetto comprato va nello spazio del mazzo.\n\nUna carta può spostare gli archeologi degli altri? No: nessun effetto agisce su carte, archeologi o segnalini degli altri giocatori.\n\nAttivare e ricollocare sono la stessa cosa? No: scavare o scoprire usa un archeologo dalla plancia e paga il viaggio; ricollocare sposta un archeologo già piazzato e non paga viaggio."
   },
   {
+   "titolo": "Scegliere il tempio",
+   "testo": "Nel menu scegli quale tempio cercare: Uccello, Serpente, Scimmia o Lucertola. Cambia il percorso di ricerca a destra del tabellone. Uccello è il più semplice, Lucertola il più difficile. I percorsi Scimmia e Lucertola vengono dall'espansione Capi Spedizione e si giocano con o senza capi.\n\nCon Serpente, Scimmia e Lucertola la mappa usa il lato Serpente: alcuni siti hanno un viaggio diverso, per esempio due stivali, un aereo, oppure auto e barca insieme.\n\nSu alcuni ponti il costo comprende anche un viaggio (da pagare con carte o piloti, come per i siti), una carta dalla mano oppure un idolo. L'idolo si prende dalle casse, mai dagli spazi della plancia, ed esce dal gioco.\n\nDove ci sono più tessere bonus, ne scegli una sola: le altre restano per chi arriva dopo."
+  },
+  {
+   "titolo": "Tempio del Serpente",
+   "testo": "SOCCORSO – A metà percorso ci sono tanti assistenti quanti sono i giocatori. Si vede solo il primo della pila. Per passare il ponte paghi 1 idolo. Quando ci arriva la lente guardi tutta la pila e soccorri un assistente: si unisce a te, ma è stanco fino al prossimo round. Se ne hai già due non puoi prenderne un altro.\n\nLa riserva degli assistenti ha due pile uguali e una terza con quelli che avanzano.\n\nRACCONTI SPAVENTOSI – Nelle ultime due righe la lente porta anche una carta Paura. In cambio valgono molti punti, sia per la lente sia per il quaderno."
+  },
+  {
+   "titolo": "Tempio della Scimmia",
+   "testo": "TESSERE SEGRETE – Le tessere bonus sono in due pile coperte, una tessera per giocatore. Chi arriva guarda la pila e ne prende una.\n\nL'ARTEFATTO – A metà percorso è custodito un artefatto da 3 bussole, scelto a caso. La lente passa da lì e può usarne subito l'effetto senza pagare la tavoletta. Il quaderno sale invece per le due caselle a destra. Nessuno può comprare o spostare l'artefatto.\n\nPREMI NUOVI – Puoi usare il lato argento di un assistente della riserva, che poi va in fondo alla sua pila. Puoi prendere un assistente nuovo oppure migliorarne uno. Il quaderno può attivare un sito di livello I già scoperto, anche occupato, o ricaricare due assistenti.\n\nVICINO AL TEMPIO – Se la lente è una riga sotto il tempio puoi già comprare le tessere da 6 e da 2 punti; se è due righe sotto, solo quelle da 2."
+  },
+  {
+   "titolo": "Tempio della Lucertola",
+   "testo": "IL GUARDIANO – Un guardiano coperto sbarra la quarta riga. Si rivela quando la prima lente ci arriva. Finché nessuno lo sconfigge, lente e quaderno non possono andare oltre. Per affrontarlo ti basta un segnalino su quella riga: paghi il suo costo e il guardiano è tuo, con i suoi 5 punti e il suo dono. A fine round, se è ancora lì, prendi 1 Paura per ogni tuo segnalino sulla sua riga.\n\nERUZIONE – Il quaderno alla sesta riga attiva un sito di livello I libero, poi la lava lo cancella insieme al suo guardiano. Al suo posto arriva un idolo nuovo e il sito si può scoprire di nuovo.\n\nALTRO – Una casella costa un idolo delle casse. L'ultima riga dà subito 2 Paure. Il tempio vale da 28 a 24 punti. Anche qui le tessere da 6 e da 2 punti si comprano già da una o due righe sotto il tempio."
+  },
+  {
    "titolo": "I capi spedizione",
    "testo": "Nel menu ogni posto può scegliere un capo spedizione, oppure «Capo a caso» o «Senza capo». Due giocatori non possono avere lo stesso capo.\n\nUn capo sostituisce la plancia base con la propria e le carte iniziali Finanziamento ed Esplorazione con le sue quattro carte (più le due Paure che ricevono tutti). Ogni plancia ha la stessa colonna di effetti degli spazi idolo del gioco base; alcune aggiungono spazi blu con un effetto diverso, che si possono riempire in qualsiasi ordine.\n\nSi gioca per il resto con le regole normali: le abilità dei capi valgono in aggiunta, mai al posto delle regole base."
   },
@@ -78,7 +94,7 @@
   },
   {
    "titolo": "Le espansioni in questa versione",
-   "testo": "Sono incluse le carte, i siti, gli idoli, i guardiani e gli assistenti dell'espansione Capi Spedizione (mescolati con quelli del gioco base, come prevede il regolamento), i sei capi spedizione con le loro plance e le loro carte iniziali, e le carte promo Sassofono, Rune dell'Indovino, Ratto e Corno di Unicorno.\n\nIl lato Tempio del Serpente, i nuovi percorsi di ricerca, Sentieri Tortuosi, Il Rifornimento Inaspettato e la campagna La Spedizione Scomparsa arriveranno nelle prossime versioni."
+   "testo": "Sono incluse le carte, i siti, gli idoli, i guardiani e gli assistenti dell'espansione Capi Spedizione (mescolati con quelli del gioco base, come prevede il regolamento), i sei capi spedizione con le loro plance e le loro carte iniziali, e le carte promo Sassofono, Rune dell'Indovino, Ratto e Corno di Unicorno. Ci sono anche i percorsi di ricerca Serpente, Scimmia e Lucertola.\n\nSentieri Tortuosi, Il Rifornimento Inaspettato e La Spedizione Scomparsa arriveranno nelle prossime versioni."
   }
  ]
 }

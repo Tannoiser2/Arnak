@@ -88,9 +88,12 @@ func _mostra(i: int) -> void:
 	_pulsanti_basso(h)
 
 func _adatta(l: Label) -> void:
-	if not is_instance_valid(l):
-		return
-	var dim := 32
+	# la misura della pagina è giusta solo dopo che la grafica si è disposta
+	for k in 2:
+		await get_tree().process_frame
+		if not is_instance_valid(l) or not is_inside_tree():
+			return
+	var dim := 34
 	while dim > 15:
 		l.add_theme_font_size_override("font_size", dim)
 		var f := Stile.font("testo")

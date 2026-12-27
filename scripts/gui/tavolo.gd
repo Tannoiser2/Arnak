@@ -34,6 +34,9 @@ var _timer_ia: Timer
 var _pensante: IA = null
 var _pensa_richiesta: Dictionary = {}
 var _opz_mappa := {}         # chiave elemento -> opzione
+var _opz_doppie := []        # opzioni in più sullo stesso elemento: diventano pulsanti
+var _disegnate := {}         # elementi cliccabili davvero presenti sullo schermo
+var _img_tab: TextureRect
 var _ultimo_tocco := 0
 var _tocco_lungo: Timer
 var _anteprima_bloccata := false
@@ -90,7 +93,9 @@ func _crea_layout() -> void:
 	add_child(vista)
 	tab = Control.new()
 	var img := TextureRect.new()
+	_img_tab = img
 	img.texture = Stile.tex(Dati.tabellone()["img"])
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.size = Vector2(2400, 3377)
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tab.add_child(img)
@@ -180,10 +185,19 @@ func aggiorna() -> void:
 		return
 	var r := m.richiesta()
 	_opz_mappa.clear()
+	_opz_doppie.clear()
+	_disegnate.clear()
+	var tav: Texture2D = Stile.tex(Dati.tabellone(m.s["lato"])["img"])
+	if _img_tab.texture != tav:
+		_img_tab.texture = tav
 	var visibile := _richiesta_mia(r)
 	if visibile:
 		for o in r["opzioni"]:
-			_opz_mappa[_chiave_opzione(o)] = o
+			var k := _chiave_opzione(o)
+			if k != "" and _opz_mappa.has(k):
+				_opz_doppie.append(o)
+			else:
+				_opz_mappa[k] = o
 	_disegna_tabellone()
 	_disegna_rifornimento()
 	_disegna_plancia()
@@ -220,7 +234,8 @@ func _chiave_opzione(o: Dictionary) -> String:
 	if o.get("tipo", "") == "ricerca":
 		if int(o["casella"]) >= 100:
 			return "tempio:%d" % (int(o["casella"]) - 100)
-		return "ricerca:%s:%d" % [o["segnalino"], int(o["casella"])]
+		var ponte: int = int(o.get("ponte", 0))
+		return "ricerca:%s:%d" % [o["segnalino"], int(o["casella"])] + (":%d" % ponte if ponte > 0 else "")
 	if o.get("tipo", "") == "assistente":
 		return "assistente:%d" % int(o["indice"])
 	if o.get("tipo", "") == "dono":
@@ -288,6 +303,7 @@ func _immagine(padre: Control, percorso: String, centro: Vector2, largh: float, 
 
 func _rendi_interattivo(c: Control, chiave: String, carta: String = "") -> void:
 	var opz = _opz_mappa.get(chiave) if chiave != "" else null
+	_disegnate[chiave] = true
 	if opz != null or carta != "":
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
 		c.gui_input.connect(_input_elemento.bind(c, chiave, carta))
@@ -391,20 +407,35 @@ func _disegna_tabellone() -> void:
 		for ci in r["caselle"].size():
 			var p := _pos_fraz(r["caselle"][ci]["pos"])
 			var chiave_b := "%d_%d" % [r["riga"], ci]
-			if s["bonus"].has(chiave_b):
-				_immagine(strato_tab, Dati.per_id("bonus", s["bonus"][chiave_b])["img"], p + Vector2(0, 40), 110)
+			var casella: Dictionary = r["caselle"][ci]
+			var bb = s["bonus"].get(chiave_b)
+			if bb is String:
+				_immagine(strato_tab, Dati.per_id("bonus", bb)["img"], p + Vector2(0, 40), 110)
+			elif bb is Array and casella.get("segrete", false):
+				# pila segreta: si vede solo quante tessere restano
+				var resta: int = bb.filter(func(x): return x != "").size()
+				_contatore(_pos_fraz(casella["tessere"][0]["pos"]), str(resta), 60)
+			elif bb is Array:
+				for k in bb.size():
+					if bb[k] != "":
+						_immagine(strato_tab, Dati.per_id("bonus", bb[k])["img"], _pos_fraz(casella["tessere"][k]["pos"]), 118)
 			for seg in ["lente", "quaderno"]:
-				var k := "ricerca:%s:%d" % [seg, ci]
-				var o = _opz_mappa.get(k)
-				if o != null and int(m.s["giocatori"][int(m.richiesta()["giocatore"])][seg]["r"]) + 1 == int(r["riga"]):
+				for v in casella["costi"].size() if casella.has("costi") else 1:
+					var k := "ricerca:%s:%d" % [seg, ci] + (":%d" % v if v > 0 else "")
+					var o = _opz_mappa.get(k)
+					if o == null or m.riga_dopo(m.s["giocatori"][int(m.richiesta()["giocatore"])], seg) != int(r["riga"]):
+						continue
+					var due_ponti: bool = casella.has("costi") and casella["costi"].size() > 1
+					var centro: Vector2 = _pos_fraz(casella["costi"][v]["pos"]) if due_ponti else p
 					var zona := Control.new()
-					zona.size = Vector2(250, 170)
-					zona.position = p - zona.size / 2.0 + Vector2(-60 if seg == "lente" else 60, 0)
+					zona.size = Vector2(190 if due_ponti else 250, 110 if due_ponti else 170)
+					zona.position = centro - zona.size / 2.0 + (Vector2(0, -30 if seg == "lente" else 85) if due_ponti else Vector2(-60 if seg == "lente" else 60, 0))
 					strato_tab.add_child(zona)
 					_rendi_interattivo(zona, k)
 					var lb := Stile.etichetta("Lente" if seg == "lente" else "Quaderno", 30, Stile.INCHIOSTRO, "titolo")
-					lb.position = Vector2(20, 120)
+					lb.position = Vector2(20, zona.size.y - 50)
 					zona.add_child(lb)
+	_disegna_percorso_speciale(tabd)
 	# tempio perduto
 	var spazi: Array = tabd["tempio"]["spazi"]
 	for k in ["lente", "quaderno"]:
@@ -447,6 +478,22 @@ func _disegna_tabellone() -> void:
 		if r > 0:
 			var punto: Vector2 = _pos_fraz(spazi[min(int(rv["tempio_pos"]), 3)]["pos"]) if r > tabd["ricerca"].size() else _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(rv["lente"]["c"])]["pos"])
 			_meeple(punto + Vector2(70, -20), Color("#7a7a7a"), 0.8)
+
+## Assistenti da soccorrere (Serpente), artefatto custodito (Scimmia), guardiano sul percorso (Lucertola).
+func _disegna_percorso_speciale(tabd: Dictionary) -> void:
+	var s: Dictionary = m.s
+	if tabd.has("soccorso") and s["soccorso"].size() > 0:
+		var p := _pos_fraz(tabd["soccorso"])
+		_immagine(strato_tab, Dati.per_id("assistenti", s["soccorso"][0])["img"], p, 150)
+		_contatore(p + Vector2(100, 60), "x%d" % s["soccorso"].size(), 44)
+	if tabd.has("artefatto") and s["artefatto_ricerca"] != "":
+		var uid: String = s["artefatto_ricerca"]
+		_immagine(strato_tab, Dati.carta(uid).get("img", ""), _pos_fraz(tabd["artefatto"]["pos"]), 290, "carta:" + uid, uid)
+	if tabd.has("guardiano"):
+		var gr: Dictionary = s["guardiano_ricerca"]
+		var p := _pos_fraz(tabd["guardiano"]["pos"])
+		if not gr["sconfitto"]:
+			_immagine(strato_tab, Dati.per_id("guardiani", gr["id"])["img"] if gr["rivelato"] else Dati.tessere()["retro_guardiano"], p, 345, "sito:ric")
 
 func _carta_sul_tabellone(uid: String, centro: Vector2) -> void:
 	var c := Dati.carta(uid)
@@ -730,12 +777,6 @@ func _disegna_plancia() -> void:
 		le.size = Vector2(lr, H * 0.3)
 		le.position = Vector2(x, H * 0.67)
 		plancia_box.add_child(le)
-	# archivio del Professore: artefatti cliccabili quando si può comprarli
-	if g["capo"] == "professore":
-		for k in g["archivio"].size():
-			var u2: String = g["archivio"][k]
-			if _opz_mappa.has("carta:" + u2):
-				_immagine(plancia_box, Dati.carta(u2).get("img", ""), Vector2(x + 40 + k * 70, H * 0.86), 60, "carta:" + u2, u2)
 
 # --------------------------------------------------------------------- mano
 func _disegna_mano() -> void:
@@ -846,6 +887,7 @@ func _disegna_barra(r: Dictionary, mia: bool) -> void:
 	var gi: int = r["giocatore"]
 	var g: Dictionary = m.s["giocatori"][gi]
 	if not mia:
+		_adatta_barra.call_deferred()
 		barra_testo.text = "%s sta pensando..." % g["nome"] if g["ia"] else ("Tocca a %s: scegli sul telefono." % g["nome"] if modo_tv else "In attesa di %s" % g["nome"])
 		return
 	var testo: String = r["testo"]
@@ -853,11 +895,33 @@ func _disegna_barra(r: Dictionary, mia: bool) -> void:
 		testo = "Tocca a te, %s. %s" % [g["nome"], "Scegli un'azione principale: tocca una carta, un sito, una casella di ricerca o una carta della fila." if not m.s["azione_fatta"] else "Azione principale fatta: puoi usare azioni gratuite o terminare il turno."]
 	barra_testo.text = testo
 	for o in r["opzioni"]:
-		if _chiave_opzione(o) != "":
+		# chi ha un elemento sul tavolo si sceglie lì; tutto il resto è un pulsante, così nessuna scelta resta nascosta
+		var ch := _chiave_opzione(o)
+		if ch != "" and _disegnate.has(ch) and not _opz_doppie.has(o):
 			continue
 		var b := Stile.pulsante(_testo_breve(o), 20)
+		var figura := ""
+		if o.has("bonus"):
+			figura = Dati.per_id("bonus", str(o["bonus"])).get("img", "")
+		elif o.has("soccorso"):
+			figura = Dati.per_id("assistenti", str(o["soccorso"])).get("img", "")
+		if figura != "":
+			b.icon = Stile.tex(figura)
+			b.add_theme_constant_override("icon_max_width", 46)
 		b.pressed.connect(_scegli.bind(o))
 		barra_pulsanti.add_child(b)
+	_adatta_barra.call_deferred()
+
+## La barra delle scelte cresce verso l'alto quanto serve: nessun pulsante finisce fuori dallo schermo.
+func _adatta_barra() -> void:
+	for giro in 2:
+		barra.size = Vector2(barra.size.x, 0)
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	var h: float = max(120.0, barra.size.y)
+	barra.size = Vector2(barra.size.x, h)
+	barra.position.y = size.y - h - 6
 
 func _testo_breve(o: Dictionary) -> String:
 	var t: String = o.get("testo", str(o["id"]))

@@ -7,6 +7,7 @@ signal avvia_partita(m: Motore, umani: Array, tv: bool)
 var rete: Rete
 var posti := {}          # indice -> {nome, uid}
 var tipo_posti := ["telefono", "ia", "vuoto", "vuoto"]
+var lato := "uccello"
 var capo_posti := ["", "", "", ""]
 const CAPI_CHIAVI := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
 const CAPI_NOMI := ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico"]
@@ -103,6 +104,7 @@ func _apri_tavolo() -> void:
 	v.add_child(info)
 	lista = VBoxContainer.new()
 	v.add_child(lista)
+	box.add_child(preload("res://scripts/gui/principale.gd").scelta_tempio(lato, func(k): lato = k, 0.85))
 	var b := Stile.pulsante("Inizia la spedizione", 26)
 	b.pressed.connect(_inizia_host)
 	box.add_child(b)
@@ -182,7 +184,7 @@ func _inizia_host() -> void:
 			c = liberi.pop_back() if liberi.size() > 0 else ""
 		g["capo"] = c
 	motore = Motore.new()
-	motore.nuova_partita({"giocatori": gioc})
+	motore.nuova_partita({"giocatori": gioc, "lato": lato})
 	motore.cambiato.connect(_pubblica)
 	rete.fase("gioco")
 	avvia_partita.emit(motore, [], true)
