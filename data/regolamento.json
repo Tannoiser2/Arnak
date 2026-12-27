@@ -61,8 +61,24 @@
    "testo": "Posso avere più di 5 carte in mano? Sì: il limite vale solo quando peschi a inizio round.\n\nPosso usare nello stesso round un oggetto appena comprato? Sì, se una pesca te lo porta in mano.\n\nCosa succede se il mazzo finisce? Non peschi più fino a fine round. Un oggetto comprato va nello spazio del mazzo.\n\nUna carta può spostare gli archeologi degli altri? No: nessun effetto agisce su carte, archeologi o segnalini degli altri giocatori.\n\nAttivare e ricollocare sono la stessa cosa? No: scavare o scoprire usa un archeologo dalla plancia e paga il viaggio; ricollocare sposta un archeologo già piazzato e non paga viaggio."
   },
   {
+   "titolo": "I capi spedizione",
+   "testo": "Nel menu ogni posto può scegliere un capo spedizione, oppure «Capo a caso» o «Senza capo». Due giocatori non possono avere lo stesso capo.\n\nUn capo sostituisce la plancia base con la propria e le carte iniziali Finanziamento ed Esplorazione con le sue quattro carte (più le due Paure che ricevono tutti). Ogni plancia ha la stessa colonna di effetti degli spazi idolo del gioco base; alcune aggiungono spazi blu con un effetto diverso, che si possono riempire in qualsiasi ordine.\n\nSi gioca per il resto con le regole normali: le abilità dei capi valgono in aggiunta, mai al posto delle regole base."
+  },
+  {
+   "titolo": "Capitano e Falconiera",
+   "testo": "CAPITANO – Ha tre archeologi. Una volta per partita, come azione principale, può chiamare lo Specialista: lo piazza su un sito qualunque senza pagare viaggio e ne usa l'effetto. Tra le sue carte c'è Paura Celata, che non si gioca per l'effetto: quando la esili prendi 1 Paura e guadagni 1 bussola. Pilotaggio trasforma 1 moneta in due icone aereo per pagare un viaggio.\n\nFALCONIERA – Ha un'aquila che avanza su un percorso di 5 caselle: una casella a inizio di ogni round e ogni volta che una carta o un dono lo dice. Raggiungere una casella dà subito il suo effetto (moneta, tavoletta, attivare un sito di livello I o II, scegliere una delle prime tre). Seguire le Tracce: se in quel turno scopri un sito, peschi 2 guardiani e scegli quale si sveglia."
+  },
+  {
+   "titolo": "Baronessa e Professore",
+   "testo": "BARONESSA – Dal secondo round riceve una rendita all'inizio di ogni round. Consegna Speciale inizia in mano e vi torna a ogni round: giocala quando compri un oggetto per metterlo direttamente in mano invece che sotto il mazzo. Conoscenze può esiliare l'oggetto più a sinistra della fila e rimpiazzarlo.\n\nPROFESSORE – Ha un archivio personale di 3 artefatti, da cui può comprare come dalla fila. Quando l'archivio si svuota lo puoi rifornire una volta. La sua valigetta riceve 1 bussola nei round pari e 1 tavoletta nei round dispari dal secondo round: queste risorse si usano solo per comprare artefatti e per pagare le tavolette che servono a giocarli."
+  },
+  {
+   "titolo": "Esploratrice e Mistico",
+   "testo": "ESPLORATRICE – Ha un solo archeologo, ma può usare uno spuntino per riportarlo in un altro sito nello stesso round: il sito che lascia resta segnato da uno spuntino. Il terzo spuntino del round costa 1 bussola. Ricognizione: se in quel turno scopri un sito, peschi 2 tessere sito e scegli quale usare. Escursione e Cartografia usano uno spuntino per attivare un sito a distanza o prendere l'effetto di un idolo.\n\nMISTICO – Pesca una Paura in più quando prende Paure dalla pila e ha cinque spazi idolo, due dei quali accolgono anche le Paure. Le Paure esiliate vanno nella pila dei rituali: con 2, 3 o 4 Paure puoi celebrare un rituale (2: moneta e bussola; 3: compri un artefatto scontato di 3 bussole; 4: sconfiggi un guardiano gratis). Vista Interiore: se scopri un sito puoi esiliare una carta invece di usare l'effetto dell'idolo."
+  },
+  {
    "titolo": "Le espansioni in questa versione",
-   "testo": "Sono incluse le carte, i siti, gli idoli, i guardiani e gli assistenti dell'espansione Capi Spedizione (mescolati con quelli del gioco base, come prevede il regolamento) e le carte promo Sassofono, Rune dell'Indovino, Ratto e Corno di Unicorno.\n\nI sei capi spedizione con le loro plance e abilità, i nuovi percorsi di ricerca, il lato Tempio del Serpente, Sentieri Tortuosi, Il Rifornimento Inaspettato e la campagna La Spedizione Scomparsa arriveranno nelle prossime versioni."
+   "testo": "Sono incluse le carte, i siti, gli idoli, i guardiani e gli assistenti dell'espansione Capi Spedizione (mescolati con quelli del gioco base, come prevede il regolamento), i sei capi spedizione con le loro plance e le loro carte iniziali, e le carte promo Sassofono, Rune dell'Indovino, Ratto e Corno di Unicorno.\n\nIl lato Tempio del Serpente, i nuovi percorsi di ricerca, Sentieri Tortuosi, Il Rifornimento Inaspettato e la campagna La Spedizione Scomparsa arriveranno nelle prossime versioni."
   }
  ]
 }

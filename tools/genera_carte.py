@@ -168,7 +168,7 @@ carta("9202",A,"Alicorn","Corno di Unicorno","Paga 1 moneta per sconfiggere un g
 # ---------------- CARTE INIZIALI DEI CAPI ----------------
 I = "iniziale"
 # Capitano
-carta("1021",I,"Piloting","Pilotaggio","Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: paga 1 moneta per ottenere 2 Aerei.",[{"o":[[G(bussola=1)],[{"scambio":{"paga":{"moneta":1},"poi":[{"viaggio":{"aereo":2}}]}}]]}],gratis=True,capo="capitano")
+carta("1021",I,"Piloting","Pilotaggio","Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: paga 1 moneta per ottenere 2 Aerei.",[{"o":[[G(bussola=1)],[{"scambio":{"paga":{"moneta":1},"poi":[{"viaggio":["aereo","aereo"]}]}}]]}],gratis=True,capo="capitano")
 carta("1022",I,"Transmission","Trasmissione","Azione gratuita in base agli archeologi piazzati: 1+ moneta; 2+ bussola; 3 tavoletta.",[{"speciale":"tabella","conta":"archeologi_piazzati","righe":[[1,[G(moneta=1)]],[2,[G(bussola=1)]],[3,[G(tavoletta=1)]]]}],gratis=True,capo="capitano")
 carta("1023",I,"Funding","Finanziamento","Azione gratuita: guadagna 1 moneta.",[G(moneta=1)],gratis=True,capo="capitano")
 carta("1024",I,"Hidden Fear","Paura Celata","Non si può giocare per l'effetto. Se viene esiliata, prendi 1 Paura e guadagna 1 bussola. -2 punti.",[],capo="capitano",paura_celata=True)

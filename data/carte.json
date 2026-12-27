@@ -1163,9 +1163,10 @@
          },
          "poi": [
           {
-           "viaggio": {
-            "aereo": 2
-           }
+           "viaggio": [
+            "aereo",
+            "aereo"
+           ]
           }
          ]
         }

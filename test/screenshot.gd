@@ -17,7 +17,7 @@ func _process(_d: float) -> bool:
 			"tutorial":
 				princ._avvia_tutorial()
 			"partita":
-				princ._avvia_partita({"giocatori": [{"nome": "Stefano"}, {"nome": "Prof. Kutil", "ia": true}, {"nome": "Ruby", "ia": true}], "seme": 42})
+				princ._avvia_partita({"giocatori": [{"nome": "Stefano", "capo": "professore"}, {"nome": "Prof. Kutil", "ia": true, "capo": "mistico"}, {"nome": "Ruby", "ia": true, "capo": "falconiera"}], "seme": 42})
 	if f == 5 and modo == "regole":
 		princ.get_child(princ.get_child_count() - 1)._mostra(8)
 	if f == 6 and modo == "partita" and mosse > 0:

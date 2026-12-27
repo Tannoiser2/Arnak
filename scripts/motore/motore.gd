@@ -146,8 +146,14 @@ func nuova_partita(opzioni: Dictionary) -> void:
 		var g: Dictionary = gioc[i]
 		var colore: String = g.get("colore", COLORI[i % 4])
 		var mazzo := []
-		for id in Dati.mazzo_iniziale(colore):
-			mazzo.append(_nuova_istanza(id))
+		var capo: String = g.get("capo", "")
+		if capo != "":
+			for id in Dati.tutte_le_carte():
+				if Dati.carta(id).get("capo", "") == capo:
+					mazzo.append(_nuova_istanza(id))
+		else:
+			for id in Dati.mazzo_iniziale(colore):
+				mazzo.append(_nuova_istanza(id))
 		mazzo.append(_nuova_istanza("0000"))
 		mazzo.append(_nuova_istanza("0000"))
 		s["pile"]["paura"] -= 2
@@ -162,12 +168,26 @@ func nuova_partita(opzioni: Dictionary) -> void:
 			"nome": g.get("nome", "Giocatore %d" % (i + 1)), "colore": colore, "ia": g.get("ia", false),
 			"livello_ia": g.get("livello_ia", 2), "capo": g.get("capo", ""),
 			"mazzo": mazzo, "mano": [], "gioco": [], "risorse": ris,
-			"archeologi": [null, null], "idoli": [], "slot": [null, null, null, null],
+			"archeologi": _lista_null(_dati_capo(g.get("capo", "")).get("archeologi", 2)), "idoli": [],
+			"slot": _lista_null(_dati_capo(g.get("capo", "")).get("slot_punti", [1, 2, 3, 4]).size()),
+			"aquila": 0, "valigetta": {"bussola": 0, "tavoletta": 0}, "archivio": [], "archivio_rifatto": false,
+			"spuntini": 0, "siti_spuntino": [], "rituali": 0, "specialista": false,
 			"guardiani": [], "assistenti": [], "lente": {"r": 0, "c": -1}, "quaderno": {"r": 0, "c": -1},
 			"tempio_pos": -1, "templi": [], "passato": false, "viaggio": [], "flag": {}, "tessere_paura": 0,
 			"esiliate": 0})
 	for g in s["giocatori"]:
-		_pesca(g, 5)
+		if g["capo"] == "baronessa":
+			for u in g["mazzo"]:
+				if Dati.carta(u).get("consegna", false):
+					g["mazzo"].erase(u)
+					g["mano"].append(u)
+					break
+		if g["capo"] == "professore":
+			for k in 3:
+				if s["pile"]["artefatti"].size() > 0:
+					g["archivio"].append(s["pile"]["artefatti"].pop_front())
+		_pesca_round(g)
+		_inizio_round(g)
 	# --- fila delle carte
 	_riempi_fila()
 	if solo:
@@ -262,7 +282,57 @@ func archeologi_liberi(g: Dictionary) -> int:
 	return k
 
 func archeologi_piazzati(g: Dictionary) -> int:
-	return g["archeologi"].size() - archeologi_liberi(g)
+	var k := 0
+	for a in g["archeologi"]:
+		if a != null and a != "specialista":
+			k += 1
+	return k
+
+func _lista_null(n: int) -> Array:
+	var a := []
+	for i in n:
+		a.append(null)
+	return a
+
+func _dati_capo(capo: String) -> Dictionary:
+	if capo == "":
+		return {}
+	return Dati.tessere().get("capi", {}).get(capo, {})
+
+## Pesca fino a 5 carte; il Mistico aggiunge una Paura alla mano (Sussurri dall'Aldilà).
+func _pesca_round(g: Dictionary) -> void:
+	_pesca(g, max(0, 5 - g["mano"].size()))
+	if g["capo"] == "mistico" and int(s["pile"]["paura"]) > 0:
+		s["pile"]["paura"] -= 1
+		g["mano"].append(_nuova_istanza("0000"))
+
+## Effetti dei capi all'inizio di ogni round.
+func _inizio_round(g: Dictionary) -> void:
+	var r: int = s["round"]
+	match g["capo"]:
+		"falconiera":
+			g["aquila"] = min(int(g["aquila"]) + 1, 5)
+		"baronessa":
+			if r >= 2:
+				g["risorse"]["moneta"] += 1
+		"professore":
+			if r >= 2:
+				g["valigetta"]["bussola" if r % 2 == 0 else "tavoletta"] += 1
+		"esploratrice":
+			g["spuntini"] = 0
+
+func spuntini_disponibili(g: Dictionary) -> int:
+	if g["capo"] != "esploratrice":
+		return 0
+	var tot: int = 3 if int(s["round"]) >= 3 else 2
+	return tot - int(g["spuntini"])
+
+## Costo del prossimo spuntino: i primi due sono gratis, il terzo costa una bussola.
+func costo_spuntino(g: Dictionary) -> Dictionary:
+	return {"bussola": 1} if int(g["spuntini"]) >= 2 else {}
+
+func punti_slot(g: Dictionary) -> Array:
+	return _dati_capo(g["capo"]).get("slot_punti", Dati.tessere()["slot_idolo"]["punti"])
 
 func siti_occupati_da(pi: int) -> Array:
 	var r := []
@@ -400,7 +470,9 @@ func _fine_round() -> void:
 		var g: Dictionary = s["giocatori"][pi]
 		for k in g["archeologi"].size():
 			var sid = g["archeologi"][k]
-			if sid != null:
+			if sid == "specialista":
+				g["archeologi"][k] = null
+			elif sid != null:
 				var si: Dictionary = s["siti"][sid]
 				if si["guardiano"] != "" and not g["flag"].get("maschera", false):
 					_prendi_paura(g)
@@ -421,6 +493,16 @@ func _fine_round() -> void:
 		# le carte rimaste in mano vanno nell'area di gioco
 		g["gioco"].append_array(g["mano"])
 		g["mano"] = []
+		var consegna := ""
+		for u in g["gioco"]:
+			if Dati.carta(u).get("consegna", false):
+				consegna = u
+		if consegna == "" and g.has("consegna_esiliata"):
+			consegna = g["consegna_esiliata"]
+			g.erase("consegna_esiliata")
+		if consegna != "":
+			g["gioco"].erase(consegna)
+			g["mano"].append(consegna)
 		var area: Array = g["gioco"]
 		_mescola(area)
 		g["mazzo"].append_array(area)
@@ -429,6 +511,8 @@ func _fine_round() -> void:
 			a["stanco"] = false
 		g["passato"] = false
 		g["flag"] = {}
+		g["siti_spuntino"] = []
+		g["specialista"] = false
 	# fila: esilia le due carte vicine al bastone della luna
 	if s["fila"]["artefatti"].size() > 0:
 		s["esilio"]["artefatti"].append(s["fila"]["artefatti"].pop_front())
@@ -439,7 +523,8 @@ func _fine_round() -> void:
 	if not s["solo"]:
 		s["primo"] = (int(s["primo"]) + 1) % int(s["n"])
 	for g in s["giocatori"]:
-		_pesca(g, 5)
+		_pesca_round(g)
+		_inizio_round(g)
 	if s["solo"]:
 		_rivale_nuovo_round()
 	_log("Inizia il round %s." % ["I", "II", "III", "IV", "V"][s["round"] - 1])
@@ -499,6 +584,8 @@ func _spingi(passi: Array, ctx: Dictionary = {}) -> void:
 	s["coda"].append({"passi": passi.duplicate(true), "i": 0, "ctx": c})
 
 func _chiedi(g: int, testo: String, opzioni: Array, gestore: String, dati: Dictionary = {}) -> void:
+	if opzioni.is_empty():
+		return
 	s["richiesta"] = {"giocatore": g, "testo": testo, "opzioni": opzioni, "gestore": gestore, "dati": dati}
 
 ## Risponde alla richiesta corrente con l'id di un'opzione.
@@ -651,6 +738,11 @@ func _menu() -> void:
 		var gg: Dictionary = g["guardiani"][k]
 		if not gg["usato"]:
 			opz.append({"id": "d:%d" % k, "testo": "Usa il dono del guardiano", "tipo": "dono", "indice": k, "gratis": true})
+	# capi spedizione
+	if g["capo"] == "capitano" and principale_ok and not g["specialista"] and archeologi_liberi(g) > 0:
+		opz.append({"id": "specialista", "testo": "Chiama uno specialista (lato argento di un assistente della plancia rifornimento)", "tipo": "capo"})
+	if g["capo"] == "falconiera" and int(g["aquila"]) > 0:
+		opz.append({"id": "aquila", "testo": "Richiama l'aquila (casella %d)" % g["aquila"], "tipo": "capo", "gratis": true})
 	if principale_ok:
 		opz.append_array(opzioni_scava(g, []))
 		opz.append_array(opzioni_scopri(g, [], {}))
@@ -677,7 +769,7 @@ func puo_giocare_carta(g: Dictionary, uid: String, principale_ok: bool) -> bool:
 	if c["tipo"] == "artefatto":
 		if not principale_ok:
 			return false
-		if int(g["risorse"]["tavoletta"]) < 1:
+		if int(g["risorse"]["tavoletta"]) + int(g["valigetta"].get("tavoletta", 0)) < 1:
 			return false
 		return true
 	if c.get("gratis", false):
@@ -736,6 +828,14 @@ func _r_menu(_d: Dictionary, o: Dictionary) -> void:
 		"ricerca":
 			s["azione_fatta"] = true
 			_azione_ricerca(gi, o["segnalino"], int(o["casella"]), {}, false, [])
+		"capo":
+			if id == "specialista":
+				s["azione_fatta"] = true
+				g["specialista"] = true
+				g["archeologi"][g["archeologi"].find(null)] = "specialista"
+				_chiedi_assistente_rifornimento(gi, "argento", 1, [])
+			elif id == "aquila":
+				_chiedi_aquila(gi)
 		"passa":
 			s["azione_fatta"] = true
 			g["passato"] = true
@@ -745,9 +845,14 @@ func _r_menu(_d: Dictionary, o: Dictionary) -> void:
 			termina_turno_dopo()
 
 # --------------------------------------------------------------------- opzioni delle azioni principali
+func _puo_mandare(g: Dictionary) -> bool:
+	if archeologi_liberi(g) > 0:
+		return true
+	return spuntini_disponibili(g) > 0 and ha_risorse(g, costo_spuntino(g))
+
 func opzioni_scava(g: Dictionary, sconto: Array, livello: String = "qualsiasi", gratis: bool = false) -> Array:
 	var r := []
-	if archeologi_liberi(g) == 0:
+	if not _puo_mandare(g):
 		return r
 	for sid in s["siti"]:
 		var si: Dictionary = s["siti"][sid]
@@ -756,7 +861,7 @@ func opzioni_scava(g: Dictionary, sconto: Array, livello: String = "qualsiasi", 
 		if livello != "qualsiasi" and str(si["livello"]) != livello.replace("campo", "0"):
 			continue
 		var k := spazio_libero(sid)
-		if k < 0:
+		if k < 0 or g["siti_spuntino"].has(sid) or si["spazi"].has(indice(g)) and archeologi_liberi(g) == 0:
 			continue
 		var costo := [] if gratis else _sconta_icone(costo_spazio(sid, k), sconto)
 		if puo_pagare_viaggio(g, costo):
@@ -766,7 +871,7 @@ func opzioni_scava(g: Dictionary, sconto: Array, livello: String = "qualsiasi", 
 
 func opzioni_scopri(g: Dictionary, sconto: Array, sconto_scop: Dictionary) -> Array:
 	var r := []
-	if archeologi_liberi(g) == 0:
+	if not _puo_mandare(g):
 		return r
 	var tab := Dati.tabellone(s["lato"])
 	for sid in s["siti"]:
@@ -827,11 +932,12 @@ func opzioni_compra(g: Dictionary, tipo: String, sconto: Dictionary, cima: bool 
 			lista.append(s["pile"]["oggetti"][0])
 	if tipo != "oggetto":
 		lista.append_array(s["fila"]["artefatti"])
+		lista.append_array(g.get("archivio", []))
 		if cima and tipo == "artefatto" and s["pile"]["artefatti"].size() > 0:
 			lista.append(s["pile"]["artefatti"][0])
 	for uid in lista:
 		var costo := {} if gratis else costo_carta(uid, sconto)
-		if ha_risorse(g, costo):
+		if ha_risorse(g, _togli_valigetta(g, costo, "bussola")):
 			r.append({"id": "compra:" + uid, "testo": "%s %s (%s)" % ["Prendi" if gratis else "Compra", nome_carta(uid), testo_ris(costo)],
 				"tipo": "compra", "carta": uid, "sconto": sconto, "gratis_c": gratis})
 	return r
@@ -937,8 +1043,16 @@ func _azione_sconfiggi(gi: int, sid: String, gratis: bool, dono_usato: bool = fa
 func _azione_compra(gi: int, uid: String, sconto: Dictionary, opts: Dictionary) -> void:
 	var g: Dictionary = s["giocatori"][gi]
 	if not opts.get("gratis", false):
-		_paga(g, costo_carta(uid, sconto))
+		_paga(g, _usa_valigetta(g, costo_carta(uid, sconto), "bussola"))
 	_togli_dalla_fila(uid)
+	if g.get("archivio", []).has(uid):
+		g["archivio"].erase(uid)
+		if g["archivio"].is_empty() and not g["archivio_rifatto"]:
+			g["archivio_rifatto"] = true
+			g["valigetta"]["bussola"] += 1
+			for k in 3:
+				if s["pile"]["artefatti"].size() > 0:
+					g["archivio"].append(s["pile"]["artefatti"].pop_front())
 	for t in ["artefatti", "oggetti"]:
 		s["pile"][t].erase(uid)
 	var c := Dati.carta(uid)
@@ -1050,7 +1164,10 @@ func _gioca_carta(gi: int, uid: String) -> void:
 	else:
 		g["gioco"].append(uid)
 	if c["tipo"] == "artefatto":
-		g["risorse"]["tavoletta"] -= 1
+		if int(g["valigetta"].get("tavoletta", 0)) > 0:
+			g["valigetta"]["tavoletta"] -= 1
+		else:
+			g["risorse"]["tavoletta"] -= 1
 	var top_o: bool = c["effetto"].size() > 0 and c["effetto"][0].has("o") and not c.get("gratis", false)
 	if not c.get("gratis", false) and not top_o:
 		s["azione_fatta"] = true
@@ -1070,25 +1187,44 @@ func _usa_assistente(gi: int, k: int) -> void:
 func _chiedi_slot_idolo(gi: int) -> void:
 	var g: Dictionary = s["giocatori"][gi]
 	var opz := []
-	var slot_idx: int = g["slot"].find(null)
+	var dc := _dati_capo(g["capo"])
+	var liberi := []
+	for k in g["slot"].size():
+		if g["slot"][k] == null:
+			liberi.append(k)
+	if dc.is_empty():
+		liberi = liberi.slice(0, 1)
 	var opzioni: Array = Dati.tessere()["slot_idolo"]["opzioni"]
-	for i in opzioni.size():
-		opz.append({"id": "%d" % i, "testo": testo_effetto(opzioni[i]), "slot": slot_idx})
+	for k in liberi:
+		var blu: bool = dc.get("blu", []).has(k)
+		var paura: bool = dc.get("paura_slot", []).has(k)
+		var tutte: Array = opzioni + (dc.get("opzioni_blu", []) if blu else [])
+		for i in tutte.size():
+			opz.append({"id": "%d:%d" % [k, i], "testo": "Spazio %d%s%s: %s" % [k + 1, " (blu)" if blu else "", " (prendi una Paura)" if paura else "", testo_effetto(tutte[i])], "slot": k})
 	opz.append({"id": "annulla", "testo": "Annulla"})
-	_chiedi(gi, "Metti un idolo nello spazio %d: scegli l'effetto" % (slot_idx + 1), opz, "slot_idolo", {"slot": slot_idx})
+	_chiedi(gi, "Metti un idolo in uno spazio della plancia e scegli l'effetto", opz, "slot_idolo", {})
 
 func _r_slot_idolo(d: Dictionary, o: Dictionary) -> void:
 	if o["id"] == "annulla":
 		return
 	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var k := int(str(o["id"]).get_slice(":", 0))
+	var i := int(str(o["id"]).get_slice(":", 1))
+	var dc := _dati_capo(g["capo"])
+	var tutte: Array = Dati.tessere()["slot_idolo"]["opzioni"] + (dc.get("opzioni_blu", []) if dc.get("blu", []).has(k) else [])
 	var id: String = g["idoli"].pop_back()
-	g["slot"][int(d["slot"])] = id
-	_spingi(Dati.tessere()["slot_idolo"]["opzioni"][int(o["id"])], {"g": s["turno"]})
+	g["slot"][k] = id
+	if dc.get("paura_slot", []).has(k):
+		_prendi_paura(g)
+	_spingi(tutte[i], {"g": _ultimo_g})
 
 func _usa_dono(gi: int, k: int) -> void:
 	var g: Dictionary = s["giocatori"][gi]
 	var gg: Dictionary = g["guardiani"][k]
 	gg["usato"] = true
+	if g["capo"] == "falconiera":
+		_chiedi(gi, "Dono del guardiano", [{"id": "dono", "testo": "Usa il dono"}, {"id": "aquila", "testo": "Fai avanzare l'aquila"}], "dono_falconiera", {"k": k})
+		return
 	if g["flag"].get("cavalieri", false):
 		_spingi([{"migliora": 1}], {"g": gi})
 		return
@@ -1123,6 +1259,8 @@ func _esilia(g: Dictionary, uid: String) -> void:
 			s["esilio"]["oggetti"].append(uid)
 		"artefatto":
 			s["esilio"]["artefatti"].append(uid)
+	if c.get("consegna", false):
+		g["consegna_esiliata"] = uid
 	if c.get("paura_celata", false):
 		_prendi_paura(g)
 		_guadagna(g, {"bussola": 1})
@@ -1209,7 +1347,7 @@ func _passo(p: Dictionary, ctx: Dictionary) -> String:
 		var opz := []
 		for k in g["archeologi"].size():
 			var sid = g["archeologi"][k]
-			if sid != null and (p["ritira"].get("da", "qualsiasi") == "qualsiasi" or s["siti"][sid]["livello"] == 0):
+			if sid != null and sid != "specialista" and (p["ritira"].get("da", "qualsiasi") == "qualsiasi" or s["siti"][sid]["livello"] == 0):
 				opz.append({"id": "%d" % k, "testo": "Riporta l'archeologo dal sito %s" % nome_sito(sid), "sito": sid})
 		if opz.size() > 0:
 			opz.append({"id": "no", "testo": "Nessuno"})
@@ -1259,7 +1397,7 @@ func _passo(p: Dictionary, ctx: Dictionary) -> String:
 		if opz.size() > 0:
 			opz.append({"id": "no", "testo": "Rinuncia"})
 			_chiedi(gi, "Sconfiggi un guardiano gratis", opz, "sconfiggi_effetto", {"q": q})
-	elif p.has("conta"):
+	elif p.has("conta") and not p.has("speciale"):
 		var q: Dictionary = p["conta"]
 		var n := 0
 		match q["per"]:
@@ -1283,6 +1421,18 @@ func _passo(p: Dictionary, ctx: Dictionary) -> String:
 	elif p.has("_piazza"):
 		var q: Dictionary = p["_piazza"]
 		var k: int = g["archeologi"].find(null)
+		if k < 0 and g["capo"] == "esploratrice":
+			# riuso dell'archeologo con uno spuntino: lascia il sito (senza Paura) e lo segna
+			k = 0
+			var vecchio = g["archeologi"][0]
+			if vecchio != null and vecchio != "specialista":
+				var j: int = s["siti"][vecchio]["spazi"].find(gi)
+				if j >= 0:
+					s["siti"][vecchio]["spazi"][j] = -1
+				g["siti_spuntino"].append(vecchio)
+			_paga(g, costo_spuntino(g))
+			g["spuntini"] += 1
+			_log("%s usa uno spuntino per riusare l'archeologo." % g["nome"])
 		g["archeologi"][k] = q["sito"]
 		s["siti"][q["sito"]]["spazi"][int(q["spazio"])] = gi
 		_log("%s manda un archeologo al sito %s." % [g["nome"], nome_sito(q["sito"])])
@@ -1292,9 +1442,28 @@ func _passo(p: Dictionary, ctx: Dictionary) -> String:
 			_spingi(effetto_sito(q["sito"]), {"g": gi})
 	elif p.has("_scopri"):
 		_scopri_sito(gi, p["_scopri"]["sito"])
+	elif p.has("_tessera_sito"):
+		var sid: String = p["_tessera_sito"]
+		var si: Dictionary = s["siti"][sid]
+		var pila: String = "siti1" if si["livello"] == 1 else "siti2"
+		if g["flag"].get("ricognizione", false) and s["pile"][pila].size() >= 2:
+			var a: String = s["pile"][pila].pop_front()
+			var b: String = s["pile"][pila].pop_front()
+			_chiedi(gi, "Ricognizione: scegli quale sito scoprire", [
+				{"id": a, "testo": testo_effetto(Dati.per_id(pila, a)["effetto"])},
+				{"id": b, "testo": testo_effetto(Dati.per_id(pila, b)["effetto"])}], "scelta_sito", {"sito": sid, "primo": a, "altro": b})
+		elif s["pile"][pila].size() > 0:
+			si["tessera"] = s["pile"][pila].pop_front()
+			_spingi(effetto_sito(sid), {"g": gi})
 	elif p.has("_metti_guardiano"):
 		var sid: String = p["_metti_guardiano"]
-		if s["pile"]["guardiani"].size() > 0:
+		if g["flag"].get("tracce", false) and s["pile"]["guardiani"].size() >= 2:
+			var a: String = s["pile"]["guardiani"].pop_front()
+			var b: String = s["pile"]["guardiani"].pop_front()
+			var ta := "Guardiano con costo %s" % testo_ris(costo_guardiano(a))
+			var tb := "Guardiano con costo %s" % testo_ris(costo_guardiano(b))
+			_chiedi(gi, "Seguire le Tracce: scegli il guardiano che si risveglia", [{"id": a, "testo": ta}, {"id": b, "testo": tb}], "scelta_guardiano", {"sito": sid, "primo": a, "altro": b})
+		elif s["pile"]["guardiani"].size() > 0:
 			s["siti"][sid]["guardiano"] = s["pile"]["guardiani"].pop_front()
 			_log("Un guardiano si risveglia al sito %s!" % nome_sito(sid))
 	elif p.has("_paga_viaggio"):
@@ -1455,7 +1624,7 @@ func _chiedi_ricolloca(gi: int, q: Dictionary) -> void:
 	var opz := []
 	for k in g["archeologi"].size():
 		var da = g["archeologi"][k]
-		if da == null:
+		if da == null or da == "specialista":
 			continue
 		var liv_da: String = q.get("da", "qualsiasi")
 		if liv_da != "qualsiasi" and str(s["siti"][da]["livello"]) != liv_da.replace("campo", "0"):
@@ -1526,8 +1695,6 @@ func _scopri_sito(gi: int, sid: String) -> void:
 	var g: Dictionary = s["giocatori"][gi]
 	var si: Dictionary = s["siti"][sid]
 	si["scoperto"] = true
-	var pila: String = "siti1" if si["livello"] == 1 else "siti2"
-	si["tessera"] = s["pile"][pila].pop_front()
 	var effetto_idolo := []
 	for k in si["idoli"].size():
 		var iid: String = si["idoli"][k]
@@ -1540,8 +1707,12 @@ func _scopri_sito(gi: int, sid: String) -> void:
 	_log("%s scopre un nuovo sito!" % g["nome"])
 	# ordine: idolo, sito, guardiano (la coda è una pila: si spinge al contrario)
 	_spingi([{"_metti_guardiano": sid}], {"g": gi})
-	_spingi(effetto_sito(sid), {"g": gi})
-	_spingi(effetto_idolo, {"g": gi})
+	_spingi([{"_tessera_sito": sid}], {"g": gi})
+	if g["flag"].get("vista_interiore", false) and effetto_idolo.size() > 0:
+		_chiedi(gi, "Vista Interiore: esili una carta invece dell'effetto dell'idolo?",
+			[{"id": "esilia", "testo": "Esilia una carta"}, {"id": "idolo", "testo": "Usa l'effetto dell'idolo: " + testo_effetto(effetto_idolo)}], "vista", {"effetto": effetto_idolo})
+	else:
+		_spingi(effetto_idolo, {"g": gi})
 
 func _chiedi_assistente_rifornimento(gi: int, lato: String, quanti: int, usati: Array) -> void:
 	var opz := []
@@ -1780,8 +1951,49 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 				_chiedi(gi, "Cassetta degli Attrezzi: usa l'effetto di un oggetto della fila", opz, "cassetta", {"ctx": ctx})
 		"avanza_aquila":
 			g["aquila"] = min(int(g.get("aquila", 0)) + 1, 5)
+			_log("L'aquila di %s avanza." % g["nome"])
 		"valigetta":
-			_guadagna(g, p["ris"])
+			for r in p["ris"]:
+				g["valigetta"][r] = int(g["valigetta"].get(r, 0)) + int(p["ris"][r])
+		"tracce":
+			g["flag"]["tracce"] = true
+		"ricognizione":
+			g["flag"]["ricognizione"] = true
+		"vista_interiore":
+			g["flag"]["vista_interiore"] = true
+		"rituale_esiliando":
+			if ctx.has("carta") and g["gioco"].has(ctx["carta"]):
+				g["gioco"].erase(ctx["carta"])
+			_chiedi_rituale(gi, true)
+		"rituale":
+			_chiedi_rituale(gi, true)
+		"spuntino_attiva_campo":
+			if spuntini_disponibili(g) > 0 and ha_risorse(g, costo_spuntino(g)):
+				_paga(g, costo_spuntino(g))
+				g["spuntini"] += 1
+				_spingi([{"attiva": {"livello": "campo"}}], ctx)
+		"spuntino_idolo":
+			if spuntini_disponibili(g) > 0 and ha_risorse(g, costo_spuntino(g)):
+				_paga(g, costo_spuntino(g))
+				g["spuntini"] += 1
+				var opz := []
+				for sid in s["siti"]:
+					var si: Dictionary = s["siti"][sid]
+					if not si["scoperto"] and si["idoli"].size() > 0 and si["idoli"][0] != "":
+						opz.append({"id": "sito:" + sid, "testo": "Idolo del sito %s: %s" % [nome_sito(sid), testo_effetto(Dati.per_id("idoli", si["idoli"][0])["effetto"])], "sito": sid})
+				_guadagna(g, {"tavoletta": 1})
+				if opz.size() > 0:
+					_chiedi(gi, "Cartografia: attiva l'idolo di un sito non scoperto", opz, "idolo_remoto")
+		"scambia_archivio":
+			var opz := []
+			for a in g["archivio"]:
+				for f in s["fila"]["artefatti"]:
+					opz.append({"id": a + ">" + f, "testo": "Scambia %s (archivio) con %s (fila)" % [nome_carta(a), nome_carta(f)]})
+			if opz.size() > 0:
+				opz.append({"id": "no", "testo": "Nessuno scambio"})
+				_chiedi(gi, "Arnakologia: scambia un artefatto dell'archivio", opz, "scambia_archivio")
+		"consegna_speciale":
+			pass
 		_:
 			_log("(Effetto speciale \"%s\" non ancora disponibile)" % p["speciale"])
 	return "ok"
@@ -2016,10 +2228,10 @@ func punteggio(g: Dictionary) -> Dictionary:
 	for t in g["templi"]:
 		d["templi"] += int(t)
 	d["idoli"] = idoli_tot(g) * 3
-	var punti_slot: Array = Dati.tessere()["slot_idolo"]["punti"]
+	var ps: Array = punti_slot(g)
 	for k in g["slot"].size():
 		if g["slot"][k] == null:
-			d["idoli"] += int(punti_slot[k])
+			d["idoli"] += int(ps[k])
 	d["guardiani"] = g["guardiani"].size() * 5
 	for zona in ["mazzo", "mano", "gioco"]:
 		for u in g[zona]:
@@ -2251,3 +2463,115 @@ func punteggio_rivale() -> Dictionary:
 
 func Dati_righe(_m = null) -> int:
 	return Dati.tabellone(s["lato"])["ricerca"].size()
+
+
+# --------------------------------------------------------------------- capi spedizione
+func _togli_valigetta(g: Dictionary, costo: Dictionary, ris: String) -> Dictionary:
+	var c := costo.duplicate()
+	if c.has(ris):
+		c[ris] = max(0, int(c[ris]) - int(g.get("valigetta", {}).get(ris, 0)))
+	return c
+
+func _usa_valigetta(g: Dictionary, costo: Dictionary, ris: String) -> Dictionary:
+	var c := costo.duplicate()
+	if c.has(ris) and g.has("valigetta"):
+		var dalla: int = min(int(c[ris]), int(g["valigetta"].get(ris, 0)))
+		g["valigetta"][ris] -= dalla
+		c[ris] = int(c[ris]) - dalla
+	return c
+
+func _chiedi_aquila(gi: int) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var caselle: Array = _dati_capo("falconiera")["aquila"]
+	var opz := []
+	var a: int = g["aquila"]
+	var lim: int = 3 if a >= 5 else a
+	for i in lim:
+		var c: Dictionary = caselle[i]
+		if not c["gratis"] and s["azione_fatta"]:
+			continue
+		opz.append({"id": "%d" % i, "testo": c["t"] + ("" if c["gratis"] else " (azione principale)")})
+	opz.append({"id": "annulla", "testo": "Annulla"})
+	_chiedi(gi, "Richiama l'aquila: scegli l'effetto", opz, "aquila")
+
+func _r_aquila(_d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "annulla":
+		return
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var c: Dictionary = _dati_capo("falconiera")["aquila"][int(o["id"])]
+	g["aquila"] = 0
+	if not c["gratis"]:
+		s["azione_fatta"] = true
+	_log("%s richiama l'aquila." % g["nome"])
+	_spingi(c["e"], {"g": _ultimo_g})
+
+func _r_dono_falconiera(d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	if o["id"] == "aquila":
+		g["aquila"] = min(int(g["aquila"]) + 1, 5)
+		return
+	var gg: Dictionary = g["guardiani"][int(d["k"])]
+	var dono: Dictionary = Dati.per_id("guardiani", gg["id"])["dono"]
+	if dono.has("viaggio"):
+		g["viaggio"].append_array(dono["viaggio"])
+	else:
+		_spingi([dono], {"g": _ultimo_g})
+
+func _chiedi_rituale(gi: int, principale: bool) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var opz := []
+	for i in Dati.tessere()["rituali"].size():
+		var r: Dictionary = Dati.tessere()["rituali"][i]
+		if int(g.get("rituali", 0)) >= int(r["paure"]):
+			opz.append({"id": "%d" % i, "testo": r["t"]})
+	if opz.size() > 0:
+		opz.append({"id": "no", "testo": "Nessun rituale"})
+		_chiedi(gi, "Rituale: restituisci Paure dalla pila dei rituali", opz, "rituale")
+
+func _r_rituale(_d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "no":
+		return
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var r: Dictionary = Dati.tessere()["rituali"][int(o["id"])]
+	g["rituali"] = int(g["rituali"]) - int(r["paure"])
+	s["pile"]["paura"] += int(r["paure"])
+	s["azione_fatta"] = true
+	_log("%s compie un rituale." % g["nome"])
+	_spingi(r["e"], {"g": _ultimo_g})
+
+func _r_idolo_remoto(_d: Dictionary, o: Dictionary) -> void:
+	var si: Dictionary = s["siti"][o["sito"]]
+	_spingi(Dati.per_id("idoli", si["idoli"][0])["effetto"], {"g": _ultimo_g})
+
+func _r_scambia_archivio(_d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "no":
+		return
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var a: String = str(o["id"]).get_slice(">", 0)
+	var f: String = str(o["id"]).get_slice(">", 1)
+	var i: int = s["fila"]["artefatti"].find(f)
+	s["fila"]["artefatti"][i] = a
+	g["archivio"].erase(a)
+	g["archivio"].append(f)
+
+func _r_scelta_guardiano(d: Dictionary, o: Dictionary) -> void:
+	var sid: String = d["sito"]
+	var altro: String = d["altro"] if o["id"] == d["primo"] else d["primo"]
+	s["siti"][sid]["guardiano"] = o["id"]
+	s["pile"]["guardiani"].append(altro)
+	_log("Un guardiano si risveglia al sito %s!" % nome_sito(sid))
+
+func _r_scelta_sito(d: Dictionary, o: Dictionary) -> void:
+	var sid: String = d["sito"]
+	var si: Dictionary = s["siti"][sid]
+	var pila: String = "siti1" if si["livello"] == 1 else "siti2"
+	var altro: String = d["altro"] if o["id"] == d["primo"] else d["primo"]
+	s["pile"][pila].append(altro)
+	si["tessera"] = o["id"]
+	_spingi(effetto_sito(sid), {"g": _ultimo_g})
+
+func _r_vista(d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "esilia":
+		_spingi([{"esilia": 1}], {"g": _ultimo_g})
+	else:
+		_spingi(d["effetto"], {"g": _ultimo_g})

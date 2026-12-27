@@ -564,39 +564,50 @@ func _disegna_plancia() -> void:
 	sfondo.size = plancia_box.size
 	sfondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plancia_box.add_child(sfondo)
-	# immagine della plancia (lato sinistro: mazzo, spazi idolo, tende, assistenti)
-	var lp: float = H * 768.0 / 328.0
+	# immagine della plancia (base o del capo spedizione)
+	var dc: Dictionary = Dati.tessere().get("capi", {}).get(g["capo"], {})
+	var largh_img: float = 768.0
+	if not dc.is_empty():
+		largh_img = 1270.0 if g["capo"] == "mistico" else 984.0
+	var lp: float = min(W * 0.66, H * largh_img / 328.0)
+	var u: float = lp / largh_img
+	var hp: float = 328.0 * u
+	var oy: float = (H - hp) / 2.0
 	var img := TextureRect.new()
-	img.texture = Stile.tex(Dati.tessere()["immagini"]["plancia"])
+	img.texture = Stile.tex(dc.get("img", Dati.tessere()["immagini"]["plancia"]))
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	img.size = Vector2(H * 1270.0 / 328.0, H)
+	img.stretch_mode = TextureRect.STRETCH_SCALE
+	img.size = Vector2(1270.0 * u, hp)
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var clip := Control.new()
 	clip.clip_contents = true
-	clip.size = Vector2(lp, H)
+	clip.position = Vector2(0, oy)
+	clip.size = Vector2(lp, hp)
 	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip.add_child(img)
 	plancia_box.add_child(clip)
-	var u := H / 328.0
+	var base_y := oy
 	# mazzo
-	var lbm := Stile.etichetta("Mazzo\n%d" % g["mazzo"].size(), int(26 * u * 1.6), Color.WHITE, "titolo")
+	var lbm := Stile.etichetta("Mazzo\n%d" % g["mazzo"].size(), max(14, int(42 * u)), Color.WHITE, "titolo")
 	lbm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbm.add_theme_color_override("font_outline_color", Color.BLACK)
 	lbm.add_theme_constant_override("outline_size", 6)
-	lbm.position = Vector2(30 * u, 110 * u)
+	lbm.position = Vector2(30 * u, base_y + 110 * u)
 	lbm.size = Vector2(150 * u, 120 * u)
 	plancia_box.add_child(lbm)
 	# spazi idolo
-	var slot_x := [362, 430, 497, 564]
-	for k in 4:
-		if g["slot"][k] != null:
-			var dis: String = Dati.tessere()["retro_idolo"]
-			var cc := _immagine(plancia_box, dis, Vector2(slot_x[k] * u, 62 * u), 70 * u)
+	var slot_x: Array = [362, 430, 497, 564]
+	if g["capo"] == "mistico":
+		slot_x = [652, 722, 802, 872, 942]
+	elif not dc.is_empty():
+		slot_x = [372, 440, 520, 590]
+	for k in g["slot"].size():
+		if g["slot"][k] != null and k < slot_x.size():
+			_immagine(plancia_box, Dati.tessere()["retro_idolo"], Vector2(slot_x[k] * u, base_y + 62 * u), 66 * u)
 	# idoli nelle casse
 	var zona_idoli := Control.new()
-	zona_idoli.size = Vector2(170 * u, 90 * u)
-	zona_idoli.position = Vector2(380 * u, 210 * u)
+	zona_idoli.size = Vector2(190 * u, 90 * u)
+	zona_idoli.position = Vector2(230 * u, base_y + 230 * u)
 	plancia_box.add_child(zona_idoli)
 	for k in g["idoli"].size():
 		var ii := TextureRect.new()
@@ -608,7 +619,7 @@ func _disegna_plancia() -> void:
 		ii.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		zona_idoli.add_child(ii)
 	_rendi_interattivo(zona_idoli, "idoli")
-	# archeologi disponibili sulle tende
+	# archeologi disponibili
 	for k in g["archeologi"].size():
 		if g["archeologi"][k] == null:
 			var mp := Control.new()
@@ -619,13 +630,14 @@ func _disegna_plancia() -> void:
 				pts.append(q * u * 1.1)
 			poly.polygon = pts
 			poly.color = Stile.COLORI_GIOCATORE.get(g["colore"], Color.WHITE)
-			poly.position = Vector2((520 + 80 * k) * u, 190 * u)
+			poly.position = Vector2((470 + 75 * k) * u, base_y + 200 * u)
 			mp.add_child(poly)
-	# assistenti
+	# assistenti (riquadri a destra della plancia)
+	var ass_x: float = largh_img - 85.0
 	for k in g["assistenti"].size():
 		var a: Dictionary = g["assistenti"][k]
 		var da := Dati.per_id("assistenti", a["id"])
-		_immagine(plancia_box, da["img_oro"] if a["oro"] else da["img"], Vector2(685 * u, (82 + 165 * k) * u), 120 * u,
+		_immagine(plancia_box, da["img_oro"] if a["oro"] else da["img"], Vector2(ass_x * u, base_y + (82 + 165 * k) * u), 120 * u,
 			"assistente:%d" % k, "", PI / 2.0 if a["stanco"] else 0.0)
 	# colonna destra: risorse, guardiani, punti
 	var x := lp + 10
@@ -662,9 +674,27 @@ func _disegna_plancia() -> void:
 		var img_g: String = Dati.tessere()["retro_guardiano"] if gg["usato"] else Dati.per_id("guardiani", gg["id"])["img"]
 		_immagine(plancia_box, img_g, Vector2(x + 50 + k * 82, H * 0.78), 78, "dono:%d" % k)
 	var pu := m.punteggio(g)
-	var lp_t := Stile.etichetta("%s  –  %d punti" % [g["nome"], pu["totale"]], int(H * 0.09), Stile.ORO, "titolo")
+	var titolo_g := "%s  –  %d punti" % [g["nome"], pu["totale"]]
+	var extra := []
+	match g["capo"]:
+		"falconiera": extra.append("Aquila: casella %d di 5" % g["aquila"])
+		"professore": extra.append("Valigetta: %d bussole, %d tavolette · Archivio: %d" % [g["valigetta"]["bussola"], g["valigetta"]["tavoletta"], g["archivio"].size()])
+		"esploratrice": extra.append("Spuntini rimasti: %d" % m.spuntini_disponibili(g))
+		"mistico": extra.append("Pila dei rituali: %d Paure" % g["rituali"])
+		"capitano": extra.append("Specialista: %s" % ("già chiamato" if g["specialista"] else "disponibile"))
+	var lp_t := Stile.etichetta(titolo_g, int(H * 0.09), Stile.ORO, "titolo")
 	lp_t.position = Vector2(x, H * 0.56)
 	plancia_box.add_child(lp_t)
+	if extra.size() > 0:
+		var le := Stile.etichetta(" · ".join(extra), int(H * 0.07), Stile.PERGAMENA, "medio")
+		le.position = Vector2(x, H * 0.66)
+		plancia_box.add_child(le)
+	# archivio del Professore: artefatti cliccabili quando si può comprarli
+	if g["capo"] == "professore":
+		for k in g["archivio"].size():
+			var u2: String = g["archivio"][k]
+			if _opz_mappa.has("carta:" + u2):
+				_immagine(plancia_box, Dati.carta(u2).get("img", ""), Vector2(x + 40 + k * 70, H * 0.86), 60, "carta:" + u2, u2)
 
 # --------------------------------------------------------------------- mano
 func _disegna_mano() -> void:

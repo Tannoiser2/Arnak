@@ -2456,5 +2456,291 @@
   "freccia": "res://assets/gettoni/freccia.webp",
   "gioiello": "res://assets/gettoni/gioiello.webp",
   "paura_tessera": "res://assets/gettoni/paura_tessera.webp"
- }
+ },
+ "capi": {
+  "capitano": {
+   "nome": "Capitano",
+   "archeologi": 3,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "bussola": 1
+      }
+     },
+     {
+      "viaggio": [
+       "aereo"
+      ]
+     }
+    ]
+   ],
+   "img": "res://assets/plance/capitano.webp",
+   "descrizione": "Ha 3 archeologi. Una volta per round può mandarne uno a chiamare uno specialista: usa il lato argento di un assistente della plancia rifornimento."
+  },
+  "falconiera": {
+   "nome": "Falconiera",
+   "archeologi": 2,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "bussola": 1
+      }
+     },
+     {
+      "speciale": "avanza_aquila"
+     }
+    ]
+   ],
+   "img": "res://assets/plance/falconiera.webp",
+   "descrizione": "La sua aquila avanza ogni round: richiamandola ottiene l'effetto di una casella raggiunta. Può usare il dono di un guardiano per far avanzare l'aquila.",
+   "aquila": [
+    {
+     "t": "Monete",
+     "e": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ],
+     "gratis": true
+    },
+    {
+     "t": "Tavoletta",
+     "e": [
+      {
+       "g": {
+        "tavoletta": 1
+       }
+      }
+     ],
+     "gratis": true
+    },
+    {
+     "t": "Attiva un sito di livello I",
+     "e": [
+      {
+       "attiva": {
+        "livello": "1"
+       }
+      }
+     ],
+     "gratis": false
+    },
+    {
+     "t": "Attiva un sito di livello II",
+     "e": [
+      {
+       "attiva": {
+        "livello": "2"
+       }
+      }
+     ],
+     "gratis": false
+    },
+    {
+     "t": "Una a scelta delle prime tre",
+     "e": [],
+     "gratis": true,
+     "scegli": true
+    }
+   ]
+  },
+  "baronessa": {
+   "nome": "Baronessa",
+   "archeologi": 2,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "moneta": 1
+      }
+     },
+     {
+      "pesca": 1
+     }
+    ]
+   ],
+   "img": "res://assets/plance/baronessa.webp",
+   "descrizione": "Inizia con Consegna Speciale in mano, che torna in mano ogni round. Dal round II riceve una moneta di rendita a ogni round."
+  },
+  "professore": {
+   "nome": "Professore",
+   "archeologi": 2,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "moneta": 1
+      }
+     },
+     {
+      "speciale": "valigetta",
+      "ris": {
+       "bussola": 1
+      }
+     }
+    ]
+   ],
+   "img": "res://assets/plance/professore.webp",
+   "descrizione": "Ha un archivio personale di 3 artefatti da cui può comprare. La valigetta riceve bussole e tavolette dal round II, usabili solo per gli artefatti."
+  },
+  "esploratrice": {
+   "nome": "Esploratrice",
+   "archeologi": 1,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "bussola": 1,
+       "moneta": 1
+      }
+     },
+     {
+      "viaggio": [
+       "stivale"
+      ]
+     }
+    ]
+   ],
+   "img": "res://assets/plance/esploratrice.webp",
+   "descrizione": "Ha un solo archeologo ma può riusarlo più volte per round spendendo gli spuntini (2, il terzo dal round III, che costa una bussola)."
+  },
+  "mistico": {
+   "nome": "Mistico",
+   "archeologi": 2,
+   "slot_punti": [
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3,
+    4
+   ],
+   "paura_slot": [
+    1,
+    2
+   ],
+   "opzioni_blu": [
+    [
+     {
+      "esilia": 1
+     },
+     {
+      "g": {
+       "freccia": 1
+      }
+     }
+    ],
+    [
+     {
+      "speciale": "rituale"
+     }
+    ]
+   ],
+   "img": "res://assets/plance/mistico.webp",
+   "descrizione": "Le Paure esiliate vanno nella sua pila dei rituali e non tolgono punti. Ogni round pesca una Paura in più. Con 2, 3 o 4 Paure compie potenti rituali."
+  }
+ },
+ "rituali": [
+  {
+   "paure": 2,
+   "t": "Restituisci 2 Paure: guadagna una moneta e una bussola",
+   "e": [
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1
+     }
+    }
+   ]
+  },
+  {
+   "paure": 3,
+   "t": "Restituisci 3 Paure: compra un artefatto con 3 bussole di sconto",
+   "e": [
+    {
+     "compra": {
+      "tipo": "artefatto",
+      "sconto": {
+       "bussola": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "paure": 4,
+   "t": "Restituisci 4 Paure: sconfiggi gratis un guardiano dove hai un archeologo",
+   "e": [
+    {
+     "sconfiggi": {
+      "gratis": true,
+      "solo_mio_sito": true
+     }
+    }
+   ]
+  }
+ ]
 }

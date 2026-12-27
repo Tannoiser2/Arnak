@@ -10,8 +10,8 @@ func _ready() -> void:
 	theme = Stile.tema()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Dati.carica()
-	posti = [{"tipo": "umano", "nome": "Stefano", "livello": 2}, {"tipo": "ia", "nome": "Prof. Kutil", "livello": 2},
-		{"tipo": "vuoto", "nome": "Ruby", "livello": 2}, {"tipo": "vuoto", "nome": "Dr. Ara", "livello": 2}]
+	posti = [{"tipo": "umano", "nome": "Stefano", "livello": 2, "capo": ""}, {"tipo": "ia", "nome": "Prof. Kutil", "livello": 2, "capo": ""},
+		{"tipo": "vuoto", "nome": "Ruby", "livello": 2, "capo": ""}, {"tipo": "vuoto", "nome": "Dr. Ara", "livello": 2, "capo": ""}]
 	var args := OS.get_cmdline_user_args()
 	if args.has("--prova"):
 		_avvia_partita({"giocatori": [{"nome": "Stefano"}, {"nome": "Prof. Kutil", "ia": true}], "seme": 42})
@@ -42,7 +42,7 @@ func _mostra_menu() -> void:
 	centro.add_child(pc)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
-	vb.custom_minimum_size = Vector2(760, 0)
+	vb.custom_minimum_size = Vector2(960, 0)
 	pc.add_child(vb)
 	var t1 := Stile.etichetta("Le Rovine Perdute di Arnak", 56, Stile.INCHIOSTRO, "titolo")
 	t1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -113,14 +113,32 @@ func _riga_posto(i: int) -> Control:
 	nome.add_theme_font_size_override("font_size", 20)
 	nome.text_changed.connect(func(t): posti[i]["nome"] = t)
 	h.add_child(nome)
+	var capo := OptionButton.new()
+	var chiavi := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	for t in ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico"]:
+		capo.add_item(t)
+	capo.selected = max(0, chiavi.find(p.get("capo", "")))
+	capo.custom_minimum_size = Vector2(190, 0)
+	capo.add_theme_font_override("font", Stile.font("medio"))
+	capo.add_theme_font_size_override("font_size", 20)
+	capo.item_selected.connect(func(k): posti[i]["capo"] = chiavi[k])
+	h.add_child(capo)
 	return h
 
 func _inizia_locale() -> void:
 	var gioc := []
+	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	for p in posti:
+		if p["capo"] in liberi:
+			liberi.erase(p["capo"])
+	liberi.shuffle()
 	for p in posti:
 		if p["tipo"] == "vuoto":
 			continue
-		gioc.append({"nome": p["nome"], "ia": p["tipo"] == "ia", "livello_ia": p["livello"], "colore": Motore.COLORI[posti.find(p)]})
+		var capo: String = p.get("capo", "")
+		if capo == "casuale":
+			capo = liberi.pop_back() if liberi.size() > 0 else ""
+		gioc.append({"nome": p["nome"], "ia": p["tipo"] == "ia", "livello_ia": p["livello"], "colore": Motore.COLORI[posti.find(p)], "capo": capo})
 	if gioc.is_empty():
 		return
 	_avvia_partita({"giocatori": gioc})
