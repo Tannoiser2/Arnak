@@ -1,0 +1,150 @@
+0229 Artifact Stone Key {'plane': 1, 'cost': 3, 'points': 2} Replaced Cards/fronte/Stone Key.webp
+9201 Artifact Soothsayer's Runes {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Soothsayers Runes.webp
+9101 Item Saxophone {'boat': 1, 'car': 1, 'cost': 4, 'points': 2} All Cards/fronte/Saxophone.webp
+1207 Artifact Divine Riders {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Divine Riders.webp
+1210 Artifact One-Eyed Statue {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/One-Eyed Statue.webp
+1203 Artifact Guardian's Lute {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Guardians Lute.webp
+1211 Artifact Pathfinder's Hat {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Pathfinders Hat.webp
+1205 Artifact Guardian's Fang {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Guardians Fang.webp
+1204 Artifact Cursed Idol {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Cursed Idol.webp
+1206 Artifact Rod of Division {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Rod of Division.webp
+1209 Artifact Pedestal {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Pedestal.webp
+1201 Artifact Cape of Dawn {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Cape of Dawn.webp
+1202 Artifact Friendship Medallion {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Friendship Medallion.webp
+1212 Artifact Ruby Candleholder {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Ruby Candleholder.webp
+1208 Artifact Stone Key {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Stone Key.webp
+1117 Item Army Belt {'boat': 1, 'car': 1, 'cost': 4, 'points': 1} All Cards/fronte/Army Belt.webp
+1105 Item Parachute {'plane': 1, 'cost': 1, 'points': 1} All Cards/fronte/Parachute.webp
+1114 Item Cat {'car': 1, 'cost': 3, 'points': 2} All Cards/fronte/Cat.webp
+1102 Item Goat {'boot': 2, 'cost': 1, 'points': 1} All Cards/fronte/Goat.webp
+1101 Item Little Monkey {'boot': 2, 'cost': 1, 'points': 1} All Cards/fronte/Little Monkey.webp
+1107 Item Landing Net {'boat': 2, 'cost': 2, 'points': 1} All Cards/fronte/Landing Net.webp
+1103 Item Sieve {'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Sieve.webp
+1111 Item Fountain Pen {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Fountain Pen.webp
+1112 Item Coffee {'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Coffee.webp
+1116 Item Hammock {'boat': 1, 'cost': 3, 'points': 2} All Cards/fronte/Hammock.webp
+1118 Item Camera {'boat': 2, 'cost': 4, 'points': 2} All Cards/fronte/Camera.webp
+1106 Item Iron Rations {'car': 2, 'cost': 2, 'points': 1} All Cards/fronte/Iron Rations.webp
+1104 Item Shovel {'car': 2, 'cost': 1, 'points': 1} All Cards/fronte/Shovel.webp
+1110 Item First Aid Kit {'boat': 1, 'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/First Aid Kit.webp
+1115 Item Airship {'plane': 2, 'cost': 3, 'points': 2} All Cards/fronte/Airship.webp
+1108 Item Hand Lens {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Hand Lens.webp
+1109 Item Crowbar {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Crowbar.webp
+1113 Item Tool Box {'boat': 1, 'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Tool Box.webp
+1014 Starter Blindsight {'boat': 1} All Cards/fronte/Blindsight.webp
+1013 Starter Divine Guidance {'car': 1} All Cards/fronte/Divine Guidance.webp
+1016 Starter Meditation {'boat': 1} All Cards/fronte/Meditation.webp
+1015 Starter Wordly Goods {'car': 1} All Cards/fronte/Wordly Goods.webp
+1019 Starter Special Delivery {'plane': 1} All Cards/fronte/Special Delivery.webp
+1018 Starter Resourcefulness {'plane': 1} All Cards/fronte/Resourcefulness.webp
+1017 Starter Research Notes {'car': 1} All Cards/fronte/Research Notes.webp
+1020 Starter Connections {'boat': 1} All Cards/fronte/Connections.webp
+1024 Starter Hidden Fear {'boat': 1, 'points': -2} All Cards/fronte/Hidden Fear.webp
+1023 Starter Funding {'car': 1} All Cards/fronte/Funding.webp
+1021 Starter Piloting {'plane': 1} All Cards/fronte/Piloting.webp
+1022 Starter Transmission {'boat': 1} All Cards/fronte/Transmission.webp
+1008 Starter Funding {'boat': 1} All Cards/fronte/Funding_2.webp
+1007 Starter Cartography {'car': 1} All Cards/fronte/Cartography.webp
+1006 Starter Hike {'boat': 1} All Cards/fronte/Hike.webp
+1005 Starter Scouting {'car': 1} All Cards/fronte/Scouting.webp
+1002 Starter Tracking {'boat': 1} All Cards/fronte/Tracking.webp
+1004 Starter Animal Bond {'boat': 1} All Cards/fronte/Animal Bond.webp
+1001 Starter Falconry {'car': 1} All Cards/fronte/Falconry.webp
+1003 Starter Funding {'car': 1} All Cards/fronte/Funding_3.webp
+1011 Starter Linguistics {'car': 1} All Cards/fronte/Linguistics.webp
+1009 Starter Arnakology {'car': 1} All Cards/fronte/Arnakology.webp
+1012 Starter Funding {'boat': 1} All Cards/fronte/Funding_4.webp
+1010 Starter Preservation {'boat': 1} All Cards/fronte/Preservation.webp
+0218 Artifact Serpent's Gold {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Serpents Gold.webp
+0201 Artifact Treasure Chest {'plane': 1, 'cost': 4, 'points': 3} All Cards/fronte/Treasure Chest.webp
+0213 Artifact Ornate Hammer {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Ornate Hammer.webp
+0216 Artifact Star Charts {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Star Charts.webp
+0214 Artifact Crystal Earring {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Crystal Earring.webp
+0206 Artifact Ritual Dagger {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Ritual Dagger.webp
+0205 Artifact Pathfinder's Staff {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Pathfinders Staff.webp
+0204 Artifact Runes of the Dead {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Runes of the Dead.webp
+0225 Artifact Pathfinder's Sandals {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Pathfinders Sandals.webp
+0210 Artifact War Club {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/War Club.webp
+0208 Artifact Tigerclaw Hairpin {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Tigerclaw Hairpin.webp
+0217 Artifact Guardian's Ocarina {'plane': 2, 'cost': 4, 'points': 2} All Cards/fronte/Guardians Ocarina.webp
+0223 Artifact Passage Shell {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Passage Shell.webp
+0212 Artifact Trader's Scales {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Traders Scales.webp
+0235 Artifact Sundial {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Sundial.webp
+0234 Artifact Decorated Horn {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Decorated Horn.webp
+0228 Artifact Guiding Stone {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Guiding Stone.webp
+0220 Artifact Cleansing Cauldron {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Cleansing Cauldron.webp
+0219 Artifact Trader's Coins {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Traders Coins.webp
+0215 Artifact Guardian's Crown {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Guardians Crown.webp
+0211 Artifact Obsidian Earring {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Obsidian Earring.webp
+0231 Artifact Serpent Idol {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Serpent Idol.webp
+0207 Artifact Monkey Medallion {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Monkey Medallion.webp
+0226 Artifact War Mask {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/War Mask.webp
+0203 Artifact Hunting Arrows {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Hunting Arrows.webp
+0233 Artifact Inscribed Blade {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Inscribed Blade.webp
+0202 Artifact Guiding Skull {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Guiding Skull.webp
+0221 Artifact Mortar {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Mortar.webp
+0222 Artifact Ancient Wine {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Ancient Wine.webp
+0232 Artifact Stone Jar {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Stone Jar.webp
+0227 Artifact Coconut Flask {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Coconut Flask.webp
+0224 Artifact Idol of Ara-Anu {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Idol of Ara-Anu.webp
+0209 Artifact Sacred Drum {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Sacred Drum.webp
+0230 Artifact Ceremonial Rattle {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Ceremonial Rattle.webp
+0109 Item Rope {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Rope.webp
+0110 Item Ostrich {'car': 2, 'cost': 3, 'points': 1} All Cards/fronte/Ostrich.webp
+0108 Item Watch {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Watch.webp
+0107 Item Trowel {'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Trowel.webp
+0132 Item Chronometer {'boat': 2, 'cost': 3, 'points': 2} All Cards/fronte/Chronometer.webp
+0106 Item Carrier Pigeon {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Carrier Pigeon.webp
+0105 Item Horse {'car': 2, 'cost': 4, 'points': 1} All Cards/fronte/Horse.webp
+0104 Item Binoculars {'boat': 1, 'cost': 4, 'points': 1} All Cards/fronte/Binoculars.webp
+0103 Item Flask {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Flask.webp
+0101 Item Journal {'boat': 1, 'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Journal.webp
+0102 Item Dog {'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Dog.webp
+0119 Item Pickaxe {'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Pickaxe.webp
+0120 Item Precision Compass {'boat': 1, 'cost': 4, 'points': 1} All Cards/fronte/Precision Compass.webp
+0118 Item Torch {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Torch.webp
+0117 Item Pack Donkey {'car': 2, 'cost': 4, 'points': 1} All Cards/fronte/Pack Donkey.webp
+0116 Item Rough Map {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Rough Map.webp
+0111 Item Sturdy Boots {'car': 2, 'cost': 1, 'points': 1} All Cards/fronte/Sturdy Boots.webp
+0112 Item Airdrop {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Airdrop.webp
+0130 Item Gold Pan {'boat': 2, 'cost': 1, 'points': 1} All Cards/fronte/Gold Pan.webp
+0129 Item Grappling Hook {'car': 1, 'cost': 2, 'points': 2} All Cards/fronte/Grappling Hook.webp
+0115 Item Large Backpack {'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Large Backpack.webp
+0127 Item Sea Turtle {'boat': 2, 'cost': 3, 'points': 1} All Cards/fronte/Sea Turtle.webp
+0123 Item Bow and Arrows {'car': 1, 'cost': 2, 'points': 2} All Cards/fronte/Bow and Arrows.webp
+0122 Item Lantern {'car': 1, 'cost': 3, 'points': 2} All Cards/fronte/Lantern.webp
+0121 Item Axe {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Axe.webp
+0114 Item Brush {'car': 1, 'cost': 3, 'points': 3} All Cards/fronte/Brush.webp
+0126 Item Army Knife {'boat': 1, 'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Army Knife.webp
+0139 Item Theodolite {'boat': 1, 'cost': 3, 'points': 1} All Cards/fronte/Theodolite.webp
+0137 Item Whip {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Whip.webp
+0136 Item Hat {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Hat.webp
+9102 Item Rat {'boat': 1, 'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Rat.webp
+9202 Artifact Alicorn {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Alicorn.webp
+0113 Item Revolver {'boat': 2, 'cost': 4, 'points': 1} All Cards/fronte/Revolver.webp
+0125 Item Automobile {'car': 2, 'cost': 3, 'points': 3} All Cards/fronte/Automobile.webp
+0140 Item Steam Boat {'boat': 2, 'cost': 3, 'points': 3} All Cards/fronte/Steam Boat.webp
+0135 Item Fishing Rod {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Fishing Rod.webp
+0133 Item Bear Trap {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Bear Trap.webp
+0128 Item Tent {'car': 1, 'cost': 4, 'points': 2} All Cards/fronte/Tent.webp
+0124 Item Hot Air Balloon {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Hot Air Balloon.webp
+0138 Item Parrot {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Parrot.webp
+0134 Item Machete {'car': 1, 'cost': 4, 'points': 1} All Cards/fronte/Machete.webp
+0131 Item Aeroplane {'plane': 2, 'cost': 4, 'points': 3} All Cards/fronte/Aeroplane.webp
+0014 Starter Exploration {'boat': 1, 'color': 'Red'} All Cards/fronte/Exploration_2.webp
+0016 Starter Funding {'boat': 1, 'color': 'Red'} All Cards/fronte/Funding_5.webp
+0015 Starter Funding {'car': 1, 'color': 'Red'} All Cards/fronte/Funding_6.webp
+0013 Starter Exploration {'car': 1, 'color': 'Red'} All Cards/fronte/Exploration_3.webp
+0012 Starter Funding {'boat': 1, 'color': 'Blue'} All Cards/fronte/Funding_7.webp
+0011 Starter Funding {'car': 1, 'color': 'Blue'} All Cards/fronte/Funding_8.webp
+0010 Starter Exploration {'boat': 1, 'color': 'Blue'} All Cards/fronte/Exploration_4.webp
+0009 Starter Exploration {'car': 1, 'color': 'Blue'} All Cards/fronte/Exploration_5.webp
+0008 Starter Funding {'boat': 1, 'color': 'Green'} All Cards/fronte/Funding_9.webp
+0007 Starter Funding {'car': 1, 'color': 'Green'} All Cards/fronte/Funding_10.webp
+0006 Starter Exploration {'boat': 1, 'color': 'Green'} All Cards/fronte/Exploration_6.webp
+0005 Starter Exploration {'car': 1, 'color': 'Green'} All Cards/fronte/Exploration_7.webp
+0003 Starter Funding {'car': 1, 'color': 'Yellow'} All Cards/fronte/Funding_11.webp
+0004 Starter Funding {'boat': 1, 'color': 'Yellow'} All Cards/fronte/Funding_12.webp
+0001 Starter Exploration {'car': 1, 'color': 'Yellow'} All Cards/fronte/Exploration_8.webp
+0002 Starter Exploration {'boat': 1, 'color': 'Yellow'} All Cards/fronte/Exploration_9.webp
+0000 Fear Fear {'boot': 1, 'points': -1} All Cards/fronte/Fear.webp

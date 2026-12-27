@@ -1,0 +1,2450 @@
+{
+ "guardiani": [
+  {
+   "id": "g01",
+   "costo": {
+    "moneta": 2,
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "auto"
+    ]
+   },
+   "img": "Guardians/fronte/carta.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g02",
+   "costo": {
+    "bussola": 2,
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "barca"
+    ]
+   },
+   "img": "Guardians/fronte/carta_2.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g03",
+   "costo": {
+    "viaggio": [
+     "stivale"
+    ],
+    "moneta": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "auto"
+    ]
+   },
+   "img": "Guardians/fronte/carta_3.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g04",
+   "costo": {
+    "viaggio": [
+     "stivale"
+    ],
+    "gioiello": 1
+   },
+   "dono": {
+    "viaggio": [
+     "aereo"
+    ]
+   },
+   "img": "Guardians/fronte/carta_4.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g05",
+   "costo": {
+    "viaggio": [
+     "aereo"
+    ],
+    "freccia": 1
+   },
+   "dono": {
+    "esilia": 1
+   },
+   "img": "Guardians/fronte/carta_5.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g06",
+   "costo": {
+    "brucia": 1,
+    "moneta": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "esilia": 1
+   },
+   "img": "Guardians/fronte/carta_6.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g07",
+   "costo": {
+    "viaggio": [
+     "stivale",
+     "stivale"
+    ],
+    "bussola": 1
+   },
+   "dono": {
+    "esilia": 1
+   },
+   "img": "Guardians/fronte/carta_7.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g08",
+   "costo": {
+    "viaggio": [
+     "stivale"
+    ],
+    "tavoletta": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "esilia": 1
+   },
+   "img": "Guardians/fronte/carta_8.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g09",
+   "costo": {
+    "tavoletta": 3
+   },
+   "dono": {
+    "viaggio": [
+     "aereo"
+    ]
+   },
+   "img": "Guardians/fronte/carta_9.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g10",
+   "costo": {
+    "bussola": 1,
+    "moneta": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "barca"
+    ]
+   },
+   "img": "Guardians/fronte/carta_10.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g11",
+   "costo": {
+    "brucia": 1,
+    "bussola": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "pesca": 1
+   },
+   "img": "Guardians/fronte/carta_11.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g12",
+   "costo": {
+    "moneta": 4
+   },
+   "dono": {
+    "migliora": 1
+   },
+   "img": "Guardians/fronte/carta_12.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g13",
+   "costo": {
+    "viaggio": [
+     "aereo"
+    ],
+    "freccia": 1
+   },
+   "dono": {
+    "esilia": 1
+   },
+   "img": "Guardians/fronte/carta_13.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g14",
+   "costo": {
+    "viaggio": [
+     "auto"
+    ],
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "barca"
+    ]
+   },
+   "img": "Guardians/fronte/carta_14.webp",
+   "esp": "base"
+  },
+  {
+   "id": "g15",
+   "costo": {
+    "viaggio": [
+     "barca"
+    ],
+    "freccia": 1
+   },
+   "dono": {
+    "viaggio": [
+     "auto"
+    ]
+   },
+   "img": "Guardians/fronte/carta_15.webp",
+   "esp": "base"
+  },
+  {
+   "id": "gc1",
+   "costo": {
+    "moneta": 1,
+    "gioiello": 1
+   },
+   "dono": {
+    "migliora": 1
+   },
+   "img": "Guardians Expedition Leaders/fronte/carta.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "gc2",
+   "costo": {
+    "viaggio": [
+     "auto"
+    ],
+    "tavoletta": 2
+   },
+   "dono": {
+    "brucia_per": [
+     {
+      "g": {
+       "freccia": 1
+      }
+     }
+    ]
+   },
+   "img": "Guardians Expedition Leaders/fronte/carta_2.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "gc3",
+   "costo": {
+    "viaggio": [
+     "barca"
+    ],
+    "freccia": 1
+   },
+   "dono": {
+    "brucia_per": [
+     {
+      "g": {
+       "tavoletta": 2
+      }
+     }
+    ]
+   },
+   "img": "Guardians Expedition Leaders/fronte/carta_3.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "gc4",
+   "costo": {
+    "bussola": 1,
+    "tavoletta": 1,
+    "freccia": 1
+   },
+   "dono": {
+    "g_viaggio": {
+     "g": {
+      "moneta": 1
+     },
+     "viaggio": [
+      "stivale"
+     ]
+    }
+   },
+   "img": "Guardians Expedition Leaders/fronte/carta_4.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "gc5",
+   "costo": {
+    "viaggio": [
+     "aereo"
+    ],
+    "moneta": 1,
+    "bussola": 1
+   },
+   "dono": {
+    "paga_viaggio": {
+     "paga": [
+      "stivale"
+     ],
+     "viaggio": [
+      "aereo",
+      "aereo"
+     ]
+    }
+   },
+   "img": "Guardians Expedition Leaders/fronte/carta_5.webp",
+   "esp": "capi"
+  }
+ ],
+ "idoli": [
+  {
+   "id": "i01",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i02",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_2.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i03",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_3.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i04",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_4.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i05",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_5.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i06",
+   "effetto": [
+    {
+     "ricarica": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_6.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i07",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_7.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i08",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_8.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i09",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_9.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i10",
+   "effetto": [
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_10.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i11",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_11.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i12",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_12.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i13",
+   "effetto": [
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_13.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i14",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_14.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i15",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Idols/fronte/carta_15.webp",
+   "esp": "base"
+  },
+  {
+   "id": "i16",
+   "effetto": [
+    {
+     "ricarica": 1
+    }
+   ],
+   "img": "Idols/fronte/carta_16.webp",
+   "esp": "base"
+  },
+  {
+   "id": "ic1",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Idols Expedition Leaders/fronte/carta.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "ic2",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Idols Expedition Leaders/fronte/carta_2.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "ic3",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Idols Expedition Leaders/fronte/carta_3.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "ic4",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Idols Expedition Leaders/fronte/carta_4.webp",
+   "esp": "capi"
+  }
+ ],
+ "assistenti": [
+  {
+   "id": "a01",
+   "nome": "Aviatrice",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "auto"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1,
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "auto",
+         "auto"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Assistants/fronte/carta.webp",
+   "img_oro": "Assistants/retro/carta.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a02",
+   "nome": "Infermiera",
+   "argento": [
+    {
+     "esilia": 1
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Assistants/fronte/carta_2.webp",
+   "img_oro": "Assistants/retro/carta_2.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a03",
+   "nome": "Gioielliera",
+   "argento": [
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "freccia": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "oro": [
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "o": [
+         [
+          {
+           "g": {
+            "freccia": 1
+           }
+          }
+         ],
+         [
+          {
+           "g": {
+            "gioiello": 1
+           }
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_3.webp",
+   "img_oro": "Assistants/retro/carta_3.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a04",
+   "nome": "Facchino",
+   "argento": [
+    {
+     "pesca": 1
+    },
+    {
+     "brucia": 1
+    }
+   ],
+   "oro": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "Assistants/fronte/carta_4.webp",
+   "img_oro": "Assistants/retro/carta_4.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a05",
+   "nome": "Studioso",
+   "argento": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_5.webp",
+   "img_oro": "Assistants/retro/carta_5.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a06",
+   "nome": "Mercante",
+   "argento": [
+    {
+     "compra_assistente": {
+      "oggetto": {
+       "moneta": 1
+      },
+      "artefatto": {
+       "bussola": 1
+      }
+     }
+    }
+   ],
+   "oro": [
+    {
+     "compra_assistente": {
+      "oggetto": {
+       "moneta": 2
+      },
+      "artefatto": {
+       "bussola": 2
+      }
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_6.webp",
+   "img_oro": "Assistants/retro/carta_6.webp",
+   "esp": "base",
+   "principale": true
+  },
+  {
+   "id": "a07",
+   "nome": "Capitano di Mare",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "barca"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1,
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "barca",
+         "barca"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Assistants/fronte/carta_7.webp",
+   "img_oro": "Assistants/retro/carta_7.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a08",
+   "nome": "Guida",
+   "argento": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_8.webp",
+   "img_oro": "Assistants/retro/carta_8.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a09",
+   "nome": "Minatore",
+   "argento": [
+    {
+     "paga_viaggio_per": {
+      "paga": [
+       "stivale"
+      ],
+      "poi": [
+       {
+        "g": {
+         "freccia": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_9.webp",
+   "img_oro": "Assistants/retro/carta_9.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a10",
+   "nome": "Pilota",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "aereo"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 2
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "aereo",
+         "aereo"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Assistants/fronte/carta_10.webp",
+   "img_oro": "Assistants/retro/carta_10.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a11",
+   "nome": "Esperta",
+   "argento": [
+    {
+     "migliora": 1
+    }
+   ],
+   "oro": [
+    {
+     "migliora": 1
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_11.webp",
+   "img_oro": "Assistants/retro/carta_11.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a12",
+   "nome": "Cercatore",
+   "argento": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "viaggio": [
+      "stivale"
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "moneta": 3
+     }
+    }
+   ],
+   "img": "Assistants/fronte/carta_12.webp",
+   "img_oro": "Assistants/retro/carta_12.webp",
+   "esp": "base",
+   "principale": false
+  },
+  {
+   "id": "a13",
+   "nome": "Avventuriera",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "stivale",
+         "stivale"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Assistants Expedition Leaders/fronte/carta.webp",
+   "img_oro": "Assistants Expedition Leaders/retro/carta.webp",
+   "esp": "capi",
+   "principale": false
+  },
+  {
+   "id": "a14",
+   "nome": "Esploratore",
+   "argento": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Assistants Expedition Leaders/fronte/carta_2.webp",
+   "img_oro": "Assistants Expedition Leaders/retro/carta_2.webp",
+   "esp": "capi",
+   "principale": false
+  },
+  {
+   "id": "a15",
+   "nome": "Archivista",
+   "argento": [
+    {
+     "paga_viaggio_per": {
+      "paga": [
+       "stivale"
+      ],
+      "poi": [
+       {
+        "g": {
+         "moneta": 1,
+         "tavoletta": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Assistants Expedition Leaders/fronte/carta_3.webp",
+   "img_oro": "Assistants Expedition Leaders/retro/carta_3.webp",
+   "esp": "capi",
+   "principale": false
+  }
+ ],
+ "siti1": [
+  {
+   "id": "s1_01",
+   "livello": 1,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_02",
+   "livello": 1,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "bussola": 1,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_2.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_03",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1,
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_3.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_04",
+   "livello": 1,
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_4.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_05",
+   "livello": 1,
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1,
+         "bussola": 2
+        }
+       }
+      ],
+      [
+       {
+        "ottieni": {
+         "tipo": "oggetto",
+         "dove": "fondo"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_5.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_06",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 2
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_6.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_07",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_7.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_08",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1,
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_8.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_09",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_9.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_10",
+   "livello": 1,
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites/fronte/carta_10.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s1_11",
+   "livello": 1,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 1,
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites Expedition Leaders/fronte/carta.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s1_12",
+   "livello": 1,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites Expedition Leaders/fronte/carta_2.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s1_13",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "bussola": 2,
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Level 1 Sites Expedition Leaders/fronte/carta_3.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s1_14",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 2
+     }
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Level 1 Sites Expedition Leaders/fronte/carta_4.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s1_15",
+   "livello": 1,
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Level 1 Sites Expedition Leaders/fronte/carta_5.webp",
+   "esp": "capi"
+  }
+ ],
+ "siti2": [
+  {
+   "id": "s2_01",
+   "livello": 2,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "tavoletta": 2,
+      "freccia": 2
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_02",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1,
+      "tavoletta": 1,
+      "freccia": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta_2.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_03",
+   "livello": 2,
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta_3.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_04",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 2,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta_4.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_05",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta_5.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_06",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "bussola": 2,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites/fronte/carta_6.webp",
+   "esp": "base"
+  },
+  {
+   "id": "s2_07",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 2
+     }
+    },
+    {
+     "attiva": {
+      "livello": "campo"
+     }
+    }
+   ],
+   "img": "Level 2 Sites Expedition Leaders/fronte/carta.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s2_08",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "freccia": 1
+     }
+    },
+    {
+     "migliora": 1
+    },
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "Level 2 Sites Expedition Leaders/fronte/carta_2.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "s2_09",
+   "livello": 2,
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "bussola": 1,
+      "freccia": 1,
+      "gioiello": 1
+     }
+    }
+   ],
+   "img": "Level 2 Sites Expedition Leaders/fronte/carta_3.webp",
+   "esp": "capi"
+  }
+ ],
+ "bonus": [
+  {
+   "id": "bc1",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "bc2",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_2.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "bc3",
+   "effetto": [
+    {
+     "assistente_nuovo": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_3.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "bc4",
+   "effetto": [
+    {
+     "assistente_nuovo": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_4.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "bc5",
+   "effetto": [
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_5.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "bc6",
+   "effetto": [
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_6.webp",
+   "esp": "capi"
+  },
+  {
+   "id": "b01",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_7.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b02",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_8.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b03",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_9.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b04",
+   "effetto": [
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_10.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b05",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_11.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b06",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_12.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b07",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_13.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b08",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_14.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b09",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_15.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b10",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_16.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b11",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_17.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b12",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_18.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b13",
+   "effetto": [
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_19.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b14",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_20.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b15",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_21.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b16",
+   "effetto": [
+    {
+     "migliora": 1
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_22.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b17",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_23.webp",
+   "esp": "base"
+  },
+  {
+   "id": "b18",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "Research Bonus Tiles/fronte/Custom_Tile_24.webp",
+   "esp": "base"
+  }
+ ],
+ "tabellone": {
+  "uccello": {
+   "img": "tessere/fronte/Bird Temple.webp",
+   "campo": [
+    {
+     "id": "c1",
+     "effetto": [
+      {
+       "g": {
+        "moneta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.0743,
+      0.9168
+     ]
+    },
+    {
+     "id": "c2",
+     "effetto": [
+      {
+       "g": {
+        "bussola": 2
+       }
+      }
+     ],
+     "pos": [
+      0.2048,
+      0.9168
+     ]
+    },
+    {
+     "id": "c3",
+     "effetto": [
+      {
+       "g": {
+        "tavoletta": 2
+       }
+      }
+     ],
+     "pos": [
+      0.3284,
+      0.9168
+     ]
+    },
+    {
+     "id": "c4",
+     "effetto": [
+      {
+       "g": {
+        "freccia": 1
+       }
+      }
+     ],
+     "pos": [
+      0.4597,
+      0.9168
+     ]
+    },
+    {
+     "id": "c5",
+     "effetto": [
+      {
+       "brucia": 1
+      },
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ],
+     "pos": [
+      0.588,
+      0.9168
+     ]
+    }
+   ],
+   "spazi_campo": [
+    [
+     "stivale"
+    ],
+    [
+     "stivale",
+     "stivale"
+    ]
+   ],
+   "livello1": [
+    {
+     "id": "l1a",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.0899,
+      0.8002
+     ]
+    },
+    {
+     "id": "l1b",
+     "riga": 1,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.258,
+      0.7696
+     ]
+    },
+    {
+     "id": "l1c",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.4222,
+      0.7918
+     ]
+    },
+    {
+     "id": "l1d",
+     "riga": 1,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5825,
+      0.7974
+     ]
+    },
+    {
+     "id": "l1e",
+     "riga": 2,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.6335
+     ]
+    },
+    {
+     "id": "l1f",
+     "riga": 2,
+     "costo": [
+      "auto"
+     ],
+     "pos": [
+      0.2502,
+      0.6057
+     ]
+    },
+    {
+     "id": "l1g",
+     "riga": 2,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.4105,
+      0.6435
+     ]
+    },
+    {
+     "id": "l1h",
+     "riga": 2,
+     "costo": [
+      "barca"
+     ],
+     "pos": [
+      0.5864,
+      0.6457
+     ]
+    }
+   ],
+   "livello2": [
+    {
+     "id": "l2a",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "auto"
+     ],
+     "pos": [
+      0.086,
+      0.4584
+     ]
+    },
+    {
+     "id": "l2b",
+     "riga": 3,
+     "costo": [
+      "auto",
+      "auto"
+     ],
+     "pos": [
+      0.2502,
+      0.4501
+     ]
+    },
+    {
+     "id": "l2c",
+     "riga": 3,
+     "costo": [
+      "barca",
+      "barca"
+     ],
+     "pos": [
+      0.4144,
+      0.4323
+     ]
+    },
+    {
+     "id": "l2d",
+     "riga": 3,
+     "costo": [
+      "barca",
+      "barca"
+     ],
+     "pos": [
+      0.577,
+      0.4601
+     ]
+    }
+   ],
+   "scoperta": {
+    "1": {
+     "bussola": 3
+    },
+    "2": {
+     "bussola": 6
+    }
+   },
+   "ricerca": [
+    {
+     "riga": 1,
+     "caselle": [
+      {
+       "costo": {
+        "bussola": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.7433,
+        0.9517
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "bonus": "2"
+      },
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.8892,
+        0.9517
+       ],
+       "su": [
+        1
+       ],
+       "bonus": "2"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ],
+     "lente_punti": 1,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 0
+    },
+    {
+     "riga": 2,
+     "caselle": [
+      {
+       "costo": {
+        "gioiello": 1
+       },
+       "pos": [
+        0.7225,
+        0.8777
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.86,
+        0.8777
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 2,
+     "quaderno": [
+      {
+       "assistente_nuovo": 1
+      }
+     ],
+     "quaderno_punti": 1
+    },
+    {
+     "riga": 3,
+     "caselle": [
+      {
+       "costo": {
+        "tavoletta": 2,
+        "freccia": 1
+       },
+       "pos": [
+        0.8058,
+        0.8007
+       ],
+       "su": [
+        0,
+        1,
+        2
+       ],
+       "bonus": "4"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 4,
+     "quaderno": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "quaderno_punti": 2
+    },
+    {
+     "riga": 4,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.7142,
+        0.7326
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.81,
+        0.7326
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      },
+      {
+       "costo": {
+        "freccia": 2
+       },
+       "pos": [
+        0.9017,
+        0.7326
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 6,
+     "quaderno": [
+      {
+       "migliora_assistente": 1
+      }
+     ],
+     "quaderno_punti": 4
+    },
+    {
+     "riga": 5,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.8058,
+        0.6606
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "bonus": "4"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 9,
+     "quaderno": [
+      {
+       "g": {
+        "bussola": 3
+       }
+      }
+     ],
+     "quaderno_punti": 6
+    },
+    {
+     "riga": 6,
+     "caselle": [
+      {
+       "costo": {
+        "bussola": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.7267,
+        0.5925
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "2"
+      },
+      {
+       "costo": {
+        "tavoletta": 2,
+        "freccia": 1
+       },
+       "pos": [
+        0.8683,
+        0.5925
+       ],
+       "su": [
+        0,
+        1
+       ],
+       "bonus": "2"
+      }
+     ],
+     "lente": [
+      {
+       "pesca": 1
+      }
+     ],
+     "lente_punti": 12,
+     "quaderno": [
+      {
+       "ottieni": {
+        "tipo": "artefatto",
+        "dove": "gioco"
+       }
+      }
+     ],
+     "quaderno_punti": 8
+    },
+    {
+     "riga": 7,
+     "caselle": [
+      {
+       "costo": {
+        "moneta": 1,
+        "tavoletta": 1,
+        "freccia": 1
+       },
+       "pos": [
+        0.7517,
+        0.5274
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "3"
+      },
+      {
+       "costo": {
+        "tavoletta": 1,
+        "gioiello": 1
+       },
+       "pos": [
+        0.885,
+        0.5274
+       ],
+       "su": [
+        0
+       ],
+       "bonus": "3"
+      }
+     ],
+     "lente": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ],
+     "lente_punti": 16,
+     "quaderno": [
+      {
+       "sconfiggi": {
+        "gratis": true,
+        "solo_mio_sito": true
+       }
+      }
+     ],
+     "quaderno_punti": 10
+    }
+   ],
+   "tempio": {
+    "costo": {
+     "moneta": 1,
+     "bussola": 1,
+     "gioiello": 1
+    },
+    "spazi": [
+     {
+      "punti": 23,
+      "pos": [
+       0.7433,
+       0.4637
+      ]
+     },
+     {
+      "punti": 21,
+      "pos": [
+       0.7933,
+       0.4637
+      ]
+     },
+     {
+      "punti": 20,
+      "pos": [
+       0.8454,
+       0.4637
+      ]
+     },
+     {
+      "punti": 19,
+      "pos": [
+       0.8975,
+       0.4637
+      ]
+     }
+    ],
+    "costi_tessere": [
+     {
+      "moneta": 1,
+      "tavoletta": 2
+     },
+     {
+      "gioiello": 1
+     },
+     {
+      "bussola": 1,
+      "freccia": 1
+     }
+    ],
+    "pile": [
+     {
+      "punti": 11,
+      "costi": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       0,
+       1
+      ]
+     },
+     {
+      "punti": 6,
+      "costi": [
+       1,
+       2
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       0
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       1
+      ]
+     },
+     {
+      "punti": 2,
+      "costi": [
+       2
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "retro_guardiano": "Guardians/retro/carta.webp",
+ "retro_idolo": "Idols/retro/carta.webp",
+ "slot_idolo": {
+  "punti": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "opzioni": [
+   [
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "gioiello": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   [
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   [
+    {
+     "g": {
+      "tavoletta": 2
+     }
+    }
+   ],
+   [
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1
+     }
+    }
+   ],
+   [
+    {
+     "pesca": 1
+    }
+   ]
+  ]
+ }
+}

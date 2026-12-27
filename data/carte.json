@@ -1,0 +1,3943 @@
+{
+ "carte": {
+  "9201": {
+   "id": "9201",
+   "tipo": "artefatto",
+   "en": "Soothsayer's Runes",
+   "nome": "Rune dell'Indovino",
+   "testo": "Scegli il mazzo di un avversario, prendi una carta qualsiasi e copiane l'effetto. Poi rimettila in cima al suo mazzo.",
+   "effetto": [
+    {
+     "speciale": "rune_indovino"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Soothsayers Runes.webp",
+   "espansione": "promo"
+  },
+  "9101": {
+   "id": "9101",
+   "tipo": "oggetto",
+   "en": "Saxophone",
+   "nome": "Sassofono",
+   "testo": "Usa l'effetto del lato argento di fino a tre assistenti disponibili sulla plancia rifornimento.",
+   "effetto": [
+    {
+     "assistente_rifornimento": {
+      "lato": "argento",
+      "quanti": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Saxophone.webp",
+   "espansione": "promo"
+  },
+  "1207": {
+   "id": "1207",
+   "tipo": "artefatto",
+   "en": "Divine Riders",
+   "nome": "Cavalieri Divini",
+   "testo": "Guadagna 2 tavolette. Per questo round puoi usare il dono di qualsiasi guardiano come uno scambio gratuito.",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 2
+     }
+    },
+    {
+     "speciale": "cavalieri_divini"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Divine Riders.webp",
+   "espansione": "capi"
+  },
+  "1210": {
+   "id": "1210",
+   "tipo": "artefatto",
+   "en": "One-Eyed Statue",
+   "nome": "Statua Orba",
+   "testo": "Paga 1 gioiello per guadagnare 2 tavolette e 2 punte di freccia.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "gioiello": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "tavoletta": 2,
+         "freccia": 2
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/One-Eyed Statue.webp",
+   "espansione": "capi"
+  },
+  "1203": {
+   "id": "1203",
+   "tipo": "artefatto",
+   "en": "Guardian's Lute",
+   "nome": "Liuto del Guardiano",
+   "testo": "Pesca 1 carta e rendi di nuovo usabile il dono di un guardiano.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Guardians Lute.webp",
+   "espansione": "capi"
+  },
+  "1211": {
+   "id": "1211",
+   "tipo": "artefatto",
+   "en": "Pathfinder's Hat",
+   "nome": "Cappello del Pioniere",
+   "testo": "Ricolloca un tuo archeologo da un sito di campo a un altro sito di campo e attivalo.",
+   "effetto": [
+    {
+     "ricolloca": {
+      "da": "campo",
+      "a": [
+       "campo"
+      ],
+      "attiva": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Pathfinders Hat.webp",
+   "espansione": "capi"
+  },
+  "1205": {
+   "id": "1205",
+   "tipo": "artefatto",
+   "en": "Guardian's Fang",
+   "nome": "Zanna del Guardiano",
+   "testo": "Gira a faccia in giù un tuo guardiano col dono ancora disponibile per guadagnare 1 moneta e 1 gioiello.",
+   "effetto": [
+    {
+     "speciale": "zanna_guardiano"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Guardians Fang.webp",
+   "espansione": "capi"
+  },
+  "1204": {
+   "id": "1204",
+   "tipo": "artefatto",
+   "en": "Cursed Idol",
+   "nome": "Idolo Maledetto",
+   "testo": "Prendi 1 Paura. Usa uno qualsiasi degli effetti degli spazi idolo della tua plancia.",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "speciale": "effetto_slot_idolo"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Cursed Idol.webp",
+   "espansione": "capi"
+  },
+  "1206": {
+   "id": "1206",
+   "tipo": "artefatto",
+   "en": "Rod of Division",
+   "nome": "Verga della Separazione",
+   "testo": "Pesca 2 carte. Puoi metterne in gioco una senza effetto per esiliare una carta e guadagnare 1 moneta.",
+   "effetto": [
+    {
+     "pesca": 2
+    },
+    {
+     "speciale": "verga_separazione"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Rod of Division.webp",
+   "espansione": "capi"
+  },
+  "1209": {
+   "id": "1209",
+   "tipo": "artefatto",
+   "en": "Pedestal",
+   "nome": "Piedistallo",
+   "testo": "Rimuovi dal gioco un tuo idolo in uno spazio della plancia per guadagnare 3 monete.",
+   "effetto": [
+    {
+     "speciale": "piedistallo"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Pedestal.webp",
+   "espansione": "capi"
+  },
+  "1201": {
+   "id": "1201",
+   "tipo": "artefatto",
+   "en": "Cape of Dawn",
+   "nome": "Mantello dell'Alba",
+   "testo": "Se nella tua area di gioco non c'è nessun'altra carta, pesca 2 carte. Altrimenti guadagna 3 monete.",
+   "effetto": [
+    {
+     "speciale": "mantello_alba"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Cape of Dawn.webp",
+   "espansione": "capi"
+  },
+  "1202": {
+   "id": "1202",
+   "tipo": "artefatto",
+   "en": "Friendship Medallion",
+   "nome": "Medaglione dell'Amicizia",
+   "testo": "Prendi un nuovo assistente e migliorane uno, in qualsiasi ordine. Devono essere due assistenti diversi.",
+   "effetto": [
+    {
+     "speciale": "medaglione_amicizia"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Friendship Medallion.webp",
+   "espansione": "capi"
+  },
+  "1212": {
+   "id": "1212",
+   "tipo": "artefatto",
+   "en": "Ruby Candleholder",
+   "nome": "Candeliere di Rubino",
+   "testo": "Puoi esiliare una carta e guadagni 1 moneta. OPPURE, se la giochi dalla mano, puoi esiliarla per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "speciale": "candeliere_rubino"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Ruby Candleholder.webp",
+   "espansione": "capi"
+  },
+  "1208": {
+   "id": "1208",
+   "tipo": "artefatto",
+   "en": "Stone Key",
+   "nome": "Chiave di Pietra",
+   "testo": "Riporta un idolo da uno spazio della tua plancia alle casse dei rifornimenti.",
+   "effetto": [
+    {
+     "speciale": "libera_slot_idolo"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Stone Key.webp",
+   "espansione": "base"
+  },
+  "1117": {
+   "id": "1117",
+   "tipo": "oggetto",
+   "en": "Army Belt",
+   "nome": "Cinturone Militare",
+   "testo": "Scegli due opzioni diverse: compra un oggetto con uno sconto di 2 monete, pesca 1 carta, ricarica un assistente.",
+   "effetto": [
+    {
+     "speciale": "due_diverse",
+     "opzioni": [
+      [
+       {
+        "compra": {
+         "tipo": "oggetto",
+         "sconto": {
+          "moneta": 2
+         }
+        }
+       }
+      ],
+      [
+       {
+        "pesca": 1
+       }
+      ],
+      [
+       {
+        "ricarica": 1
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Army Belt.webp",
+   "espansione": "capi"
+  },
+  "1105": {
+   "id": "1105",
+   "tipo": "oggetto",
+   "en": "Parachute",
+   "nome": "Paracadute",
+   "testo": "Guadagna 1 bussola. Puoi esiliare questa carta per scavare o scoprire con uno sconto di 2 Aerei.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "paracadute"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Parachute.webp",
+   "espansione": "capi"
+  },
+  "1114": {
+   "id": "1114",
+   "tipo": "oggetto",
+   "en": "Cat",
+   "nome": "Gatto",
+   "testo": "Guadagna 1 moneta. Puoi attivare un sito di campo occupato.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "attiva": {
+      "livello": "campo",
+      "occupato": true,
+      "facoltativo": true
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Cat.webp",
+   "espansione": "capi"
+  },
+  "1102": {
+   "id": "1102",
+   "tipo": "oggetto",
+   "en": "Goat",
+   "nome": "Capra",
+   "testo": "Pesca 1 carta. Poi scava o scopri con uno sconto di 1 Stivale.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "scava": {
+      "sconto": [
+       "stivale"
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "stivale",
+    "stivale"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Goat.webp",
+   "espansione": "capi"
+  },
+  "1101": {
+   "id": "1101",
+   "tipo": "oggetto",
+   "en": "Little Monkey",
+   "nome": "Scimmietta",
+   "testo": "Azione gratuita: guadagna 2 monete. Puoi esiliare un oggetto dalla fila e rimpiazzarlo.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 2
+     }
+    },
+    {
+     "speciale": "esilia_dalla_fila",
+     "tipo": "oggetto"
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "stivale",
+    "stivale"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Little Monkey.webp",
+   "espansione": "capi"
+  },
+  "1107": {
+   "id": "1107",
+   "tipo": "oggetto",
+   "en": "Landing Net",
+   "nome": "Guadino",
+   "testo": "Azione gratuita: guadagna 2 monete. Per il resto del round, gli oggetti che compri puoi metterli in cima al mazzo.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 2
+     }
+    },
+    {
+     "speciale": "guadino"
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Landing Net.webp",
+   "espansione": "capi"
+  },
+  "1103": {
+   "id": "1103",
+   "tipo": "oggetto",
+   "en": "Sieve",
+   "nome": "Setaccio",
+   "testo": "Guadagna 1 moneta. Fino a due volte puoi pescare 1 carta e poi metterne in gioco una dalla mano senza effetto.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "speciale": "setaccio"
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Sieve.webp",
+   "espansione": "capi"
+  },
+  "1111": {
+   "id": "1111",
+   "tipo": "oggetto",
+   "en": "Fountain Pen",
+   "nome": "Penna Stilografica",
+   "testo": "Azione gratuita: guadagna 1 moneta e 1 tavoletta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Fountain Pen.webp",
+   "espansione": "capi"
+  },
+  "1112": {
+   "id": "1112",
+   "tipo": "oggetto",
+   "en": "Coffee",
+   "nome": "Caffè",
+   "testo": "Guadagna 1 bussola e ricarica un assistente.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "ricarica": 1
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Coffee.webp",
+   "espansione": "capi"
+  },
+  "1116": {
+   "id": "1116",
+   "tipo": "oggetto",
+   "en": "Hammock",
+   "nome": "Amaca",
+   "testo": "Ricolloca un tuo archeologo da un sito di livello I a un sito di campo e attivalo.",
+   "effetto": [
+    {
+     "ricolloca": {
+      "da": "1",
+      "a": [
+       "campo"
+      ],
+      "attiva": true
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Hammock.webp",
+   "espansione": "capi"
+  },
+  "1118": {
+   "id": "1118",
+   "tipo": "oggetto",
+   "en": "Camera",
+   "nome": "Macchina Fotografica",
+   "testo": "Attiva un qualsiasi sito di livello I in una fila dove hai un archeologo piazzato.",
+   "effetto": [
+    {
+     "speciale": "macchina_fotografica"
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Camera.webp",
+   "espansione": "capi"
+  },
+  "1106": {
+   "id": "1106",
+   "tipo": "oggetto",
+   "en": "Iron Rations",
+   "nome": "Razioni di Ferro",
+   "testo": "Ricarica un assistente. OPPURE guadagna 1 moneta e rendi di nuovo usabile il dono di un guardiano.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "ricarica": 1
+       }
+      ],
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       },
+       {
+        "speciale": "ricarica_dono"
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Iron Rations.webp",
+   "espansione": "capi"
+  },
+  "1104": {
+   "id": "1104",
+   "tipo": "oggetto",
+   "en": "Shovel",
+   "nome": "Pala",
+   "testo": "Compra un artefatto con uno sconto di 2 bussole ed esilialo dopo averne risolto l'effetto.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "artefatto",
+      "sconto": {
+       "bussola": 2
+      },
+      "esilia_dopo": true
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Shovel.webp",
+   "espansione": "capi"
+  },
+  "1110": {
+   "id": "1110",
+   "tipo": "oggetto",
+   "en": "First Aid Kit",
+   "nome": "Kit di Pronto Soccorso",
+   "testo": "Guarda le prime 4 carte del mazzo: esiliane fino a 2 oppure tienine 1. Rimetti le altre nell'ordine che vuoi.",
+   "effetto": [
+    {
+     "speciale": "pronto_soccorso"
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/First Aid Kit.webp",
+   "espansione": "capi"
+  },
+  "1115": {
+   "id": "1115",
+   "tipo": "oggetto",
+   "en": "Airship",
+   "nome": "Dirigibile",
+   "testo": "Azione gratuita: guadagna 2 bussole.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "aereo",
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Airship.webp",
+   "espansione": "capi"
+  },
+  "1108": {
+   "id": "1108",
+   "tipo": "oggetto",
+   "en": "Hand Lens",
+   "nome": "Lente Portatile",
+   "testo": "Scegli 1, 2 o tutte e 3 fra: pesca 1 carta, 1 moneta, 1 tavoletta, a seconda che la tua lente sia avanzata di 2, 4 o 7 righe.",
+   "effetto": [
+    {
+     "speciale": "lente_portatile"
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Hand Lens.webp",
+   "espansione": "capi"
+  },
+  "1109": {
+   "id": "1109",
+   "tipo": "oggetto",
+   "en": "Crowbar",
+   "nome": "Piede di Porco",
+   "testo": "Esilia una carta dalla fila e rimpiazzala. Poi puoi comprare un oggetto con 2 monete di sconto o un artefatto con 2 bussole di sconto.",
+   "effetto": [
+    {
+     "speciale": "esilia_dalla_fila",
+     "tipo": "qualsiasi"
+    },
+    {
+     "o": [
+      [
+       {
+        "compra": {
+         "tipo": "oggetto",
+         "sconto": {
+          "moneta": 2
+         }
+        }
+       }
+      ],
+      [
+       {
+        "compra": {
+         "tipo": "artefatto",
+         "sconto": {
+          "bussola": 2
+         }
+        }
+       }
+      ],
+      []
+     ]
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Crowbar.webp",
+   "espansione": "capi"
+  },
+  "1113": {
+   "id": "1113",
+   "tipo": "oggetto",
+   "en": "Tool Box",
+   "nome": "Cassetta degli Attrezzi",
+   "testo": "Usa l'effetto di un oggetto della fila. (Se quell'oggetto dice di esiliarsi, esilia invece la Cassetta.)",
+   "effetto": [
+    {
+     "speciale": "cassetta_attrezzi"
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Tool Box.webp",
+   "espansione": "capi"
+  },
+  "1014": {
+   "id": "1014",
+   "tipo": "iniziale",
+   "en": "Blindsight",
+   "nome": "Vista Interiore",
+   "testo": "Azione gratuita: guadagna 1 bussola; se in questo turno scopri un sito puoi esiliare una carta invece dell'effetto dell'idolo. OPPURE esilia questa carta per compiere un rituale.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "bussola": 1
+        }
+       },
+       {
+        "speciale": "vista_interiore"
+       }
+      ],
+      [
+       {
+        "speciale": "rituale_esiliando"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "mistico",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Blindsight.webp",
+   "espansione": "capi"
+  },
+  "1013": {
+   "id": "1013",
+   "tipo": "iniziale",
+   "en": "Divine Guidance",
+   "nome": "Guida Divina",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: esilia una carta. OPPURE esilia questa carta per compiere un rituale.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "gratis": true
+       },
+       {
+        "esilia": 1
+       }
+      ],
+      [
+       {
+        "speciale": "rituale_esiliando"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "mistico",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Divine Guidance.webp",
+   "espansione": "capi"
+  },
+  "1016": {
+   "id": "1016",
+   "tipo": "iniziale",
+   "en": "Meditation",
+   "nome": "Meditazione",
+   "testo": "Azione gratuita: guadagna 1 moneta. OPPURE azione gratuita: esilia una carta. OPPURE esilia questa carta per compiere un rituale.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "gratis": true
+       },
+       {
+        "esilia": 1
+       }
+      ],
+      [
+       {
+        "speciale": "rituale_esiliando"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "mistico",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Meditation.webp",
+   "espansione": "capi"
+  },
+  "1015": {
+   "id": "1015",
+   "tipo": "iniziale",
+   "en": "Worldly Goods",
+   "nome": "Beni Terreni",
+   "testo": "Azione gratuita: guadagna 1 moneta. OPPURE azione gratuita: pesca 1 carta. OPPURE esilia questa carta per compiere un rituale.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "gratis": true
+       },
+       {
+        "pesca": 1
+       }
+      ],
+      [
+       {
+        "speciale": "rituale_esiliando"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "mistico",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Wordly Goods.webp",
+   "espansione": "capi"
+  },
+  "1019": {
+   "id": "1019",
+   "tipo": "iniziale",
+   "en": "Special Delivery",
+   "nome": "Consegna Speciale",
+   "testo": "Gioca questo effetto quando compri un oggetto per metterlo direttamente in mano. Torna in mano all'inizio di ogni round.",
+   "effetto": [
+    {
+     "speciale": "consegna_speciale"
+    }
+   ],
+   "gratis": true,
+   "capo": "baronessa",
+   "consegna": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Special Delivery.webp",
+   "espansione": "capi"
+  },
+  "1018": {
+   "id": "1018",
+   "tipo": "iniziale",
+   "en": "Resourcefulness",
+   "nome": "Intraprendenza",
+   "testo": "Azione gratuita in base agli oggetti nella tua area di gioco: 0+ moneta; 1+ bussola; 3+ ricarica un assistente.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "oggetti_in_gioco",
+     "righe": [
+      [
+       0,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       1,
+       [
+        {
+         "g": {
+          "bussola": 1
+         }
+        }
+       ]
+      ],
+      [
+       3,
+       [
+        {
+         "ricarica": 1
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "baronessa",
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Resourcefulness.webp",
+   "espansione": "capi"
+  },
+  "1017": {
+   "id": "1017",
+   "tipo": "iniziale",
+   "en": "Research Notes",
+   "nome": "Appunti di Ricerca",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE paga 2 monete per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "scambio": {
+         "paga": {
+          "moneta": 2
+         },
+         "poi": [
+          {
+           "g": {
+            "gioiello": 1
+           }
+          }
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "baronessa",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Research Notes.webp",
+   "espansione": "capi"
+  },
+  "1020": {
+   "id": "1020",
+   "tipo": "iniziale",
+   "en": "Connections",
+   "nome": "Conoscenze",
+   "testo": "Azione gratuita: guadagna 1 moneta. E puoi esiliare l'oggetto più a sinistra della fila e rimpiazzarlo.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "speciale": "esilia_sinistra_fila"
+    }
+   ],
+   "gratis": true,
+   "capo": "baronessa",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Connections.webp",
+   "espansione": "capi"
+  },
+  "1024": {
+   "id": "1024",
+   "tipo": "iniziale",
+   "en": "Hidden Fear",
+   "nome": "Paura Celata",
+   "testo": "Non si può giocare per l'effetto. Se viene esiliata, prendi 1 Paura e guadagna 1 bussola. -2 punti.",
+   "effetto": [],
+   "capo": "capitano",
+   "paura_celata": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": -2,
+   "img": "carte/Hidden Fear.webp",
+   "espansione": "capi"
+  },
+  "1023": {
+   "id": "1023",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "capo": "capitano",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Funding.webp",
+   "espansione": "capi"
+  },
+  "1021": {
+   "id": "1021",
+   "tipo": "iniziale",
+   "en": "Piloting",
+   "nome": "Pilotaggio",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: paga 1 moneta per ottenere 2 Aerei.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "scambio": {
+         "paga": {
+          "moneta": 1
+         },
+         "poi": [
+          {
+           "viaggio": {
+            "aereo": 2
+           }
+          }
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "capitano",
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Piloting.webp",
+   "espansione": "capi"
+  },
+  "1022": {
+   "id": "1022",
+   "tipo": "iniziale",
+   "en": "Transmission",
+   "nome": "Trasmissione",
+   "testo": "Azione gratuita in base agli archeologi piazzati: 1+ moneta; 2+ bussola; 3 tavoletta.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "archeologi_piazzati",
+     "righe": [
+      [
+       1,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       2,
+       [
+        {
+         "g": {
+          "bussola": 1
+         }
+        }
+       ]
+      ],
+      [
+       3,
+       [
+        {
+         "g": {
+          "tavoletta": 1
+         }
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "capitano",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Transmission.webp",
+   "espansione": "capi"
+  },
+  "1008": {
+   "id": "1008",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "capo": "esploratrice",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Funding_2.webp",
+   "espansione": "capi"
+  },
+  "1007": {
+   "id": "1007",
+   "tipo": "iniziale",
+   "en": "Cartography",
+   "nome": "Cartografia",
+   "testo": "Azione gratuita: guadagna 1 moneta. OPPURE usa uno spuntino per guadagnare 1 tavoletta e attivare l'idolo scoperto di un sito non ancora scoperto.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "spuntino_idolo"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "esploratrice",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Cartography.webp",
+   "espansione": "capi"
+  },
+  "1006": {
+   "id": "1006",
+   "tipo": "iniziale",
+   "en": "Hike",
+   "nome": "Escursione",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE usa uno spuntino per attivare un qualsiasi sito di campo.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "spuntino_attiva_campo"
+       }
+      ]
+     ]
+    }
+   ],
+   "capo": "esploratrice",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Hike.webp",
+   "espansione": "capi"
+  },
+  "1005": {
+   "id": "1005",
+   "tipo": "iniziale",
+   "en": "Scouting",
+   "nome": "Ricognizione",
+   "testo": "Azione gratuita: guadagna 1 bussola. E se in questo turno scopri un nuovo sito, puoi pescare 2 siti e sceglierne 1.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "ricognizione"
+    }
+   ],
+   "gratis": true,
+   "capo": "esploratrice",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Scouting.webp",
+   "espansione": "capi"
+  },
+  "1002": {
+   "id": "1002",
+   "tipo": "iniziale",
+   "en": "Tracking",
+   "nome": "Seguire le Tracce",
+   "testo": "Azione gratuita: guadagna 1 bussola. E se in questo turno scopri un nuovo sito, puoi pescare 2 guardiani e sceglierne 1.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "tracce"
+    }
+   ],
+   "gratis": true,
+   "capo": "falconiera",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Tracking.webp",
+   "espansione": "capi"
+  },
+  "1004": {
+   "id": "1004",
+   "tipo": "iniziale",
+   "en": "Animal Bond",
+   "nome": "Legame Animale",
+   "testo": "Azione gratuita in base ai guardiani sconfitti: 0+ moneta; 1+ esilia una carta; 3+ moneta e avanza l'aquila.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "guardiani_sconfitti",
+     "righe": [
+      [
+       0,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       1,
+       [
+        {
+         "esilia": 1
+        }
+       ]
+      ],
+      [
+       3,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        },
+        {
+         "speciale": "avanza_aquila"
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "falconiera",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Animal Bond.webp",
+   "espansione": "capi"
+  },
+  "1001": {
+   "id": "1001",
+   "tipo": "iniziale",
+   "en": "Falconry",
+   "nome": "Falconeria",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: fai avanzare l'aquila.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "avanza_aquila"
+       }
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "falconiera",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Falconry.webp",
+   "espansione": "capi"
+  },
+  "1003": {
+   "id": "1003",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "capo": "falconiera",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Funding_3.webp",
+   "espansione": "capi"
+  },
+  "1011": {
+   "id": "1011",
+   "tipo": "iniziale",
+   "en": "Linguistics",
+   "nome": "Linguistica",
+   "testo": "Azione gratuita in base agli artefatti nella tua area di gioco: 0+ moneta; 1+ bussola nella valigetta; 2+ bussola e tavoletta nella valigetta.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "artefatti_in_gioco",
+     "righe": [
+      [
+       0,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       1,
+       [
+        {
+         "speciale": "valigetta",
+         "ris": {
+          "bussola": 1
+         }
+        }
+       ]
+      ],
+      [
+       2,
+       [
+        {
+         "speciale": "valigetta",
+         "ris": {
+          "bussola": 1,
+          "tavoletta": 1
+         }
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "professore",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Linguistics.webp",
+   "espansione": "capi"
+  },
+  "1009": {
+   "id": "1009",
+   "tipo": "iniziale",
+   "en": "Arnakology",
+   "nome": "Arnakologia",
+   "testo": "Azione gratuita: guadagna 1 bussola. E puoi scambiare un artefatto del tuo archivio con uno della fila.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "scambia_archivio"
+    }
+   ],
+   "gratis": true,
+   "capo": "professore",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Arnakology.webp",
+   "espansione": "capi"
+  },
+  "1012": {
+   "id": "1012",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "capo": "professore",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Funding_4.webp",
+   "espansione": "capi"
+  },
+  "1010": {
+   "id": "1010",
+   "tipo": "iniziale",
+   "en": "Preservation",
+   "nome": "Conservazione",
+   "testo": "Azione gratuita: guadagna 1 bussola. OPPURE azione gratuita: fai uno scambio (tavoletta→freccia o freccia→gioiello).",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "migliora": 1
+       }
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "professore",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "carte/Preservation.webp",
+   "espansione": "capi"
+  },
+  "0218": {
+   "id": "0218",
+   "tipo": "artefatto",
+   "en": "Serpent's Gold",
+   "nome": "Oro del Serpente",
+   "testo": "Prendi 1 Paura e guadagna 4 monete.",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "moneta": 4
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Serpents Gold.webp",
+   "espansione": "base"
+  },
+  "0201": {
+   "id": "0201",
+   "tipo": "artefatto",
+   "en": "Treasure Chest",
+   "nome": "Forziere",
+   "testo": "Pesca 1 carta e guadagna 1 moneta.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 3,
+   "img": "carte/Treasure Chest.webp",
+   "espansione": "base"
+  },
+  "0213": {
+   "id": "0213",
+   "tipo": "artefatto",
+   "en": "Ornate Hammer",
+   "nome": "Martello Decorato",
+   "testo": "Esilia l'oggetto più a destra della fila. Prendi un oggetto qualsiasi dall'esilio e mettilo in fondo al tuo mazzo.",
+   "effetto": [
+    {
+     "speciale": "martello_decorato"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Ornate Hammer.webp",
+   "espansione": "base"
+  },
+  "0216": {
+   "id": "0216",
+   "tipo": "artefatto",
+   "en": "Star Charts",
+   "nome": "Mappe Stellari",
+   "testo": "Paga 1 moneta per attivare 2 diversi siti di campo.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "attiva": {
+         "livello": "campo",
+         "quanti": 2,
+         "diversi": true
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Star Charts.webp",
+   "espansione": "base"
+  },
+  "0214": {
+   "id": "0214",
+   "tipo": "artefatto",
+   "en": "Crystal Earring",
+   "nome": "Orecchino di Cristallo",
+   "testo": "Pesca fino a 3 carte e tienine 1. Puoi rimetterne 1 in cima al mazzo; le altre vanno in gioco senza effetto.",
+   "effetto": [
+    {
+     "speciale": "orecchino_cristallo"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Crystal Earring.webp",
+   "espansione": "base"
+  },
+  "0206": {
+   "id": "0206",
+   "tipo": "artefatto",
+   "en": "Ritual Dagger",
+   "nome": "Pugnale Rituale",
+   "testo": "Puoi esiliare una carta. Guadagna 1 punta di freccia.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Ritual Dagger.webp",
+   "espansione": "base"
+  },
+  "0205": {
+   "id": "0205",
+   "tipo": "artefatto",
+   "en": "Pathfinder's Staff",
+   "nome": "Bastone del Pioniere",
+   "testo": "Ricolloca un tuo archeologo piazzato su un sito di campo o di livello I e attiva quel sito.",
+   "effetto": [
+    {
+     "ricolloca": {
+      "da": "qualsiasi",
+      "a": [
+       "campo",
+       "1"
+      ],
+      "attiva": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Pathfinders Staff.webp",
+   "espansione": "base"
+  },
+  "0204": {
+   "id": "0204",
+   "tipo": "artefatto",
+   "en": "Runes of the Dead",
+   "nome": "Rune dei Morti",
+   "testo": "Prendi 1 Paura, guadagna 1 moneta e 3 tavolette.",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "moneta": 1,
+      "tavoletta": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Runes of the Dead.webp",
+   "espansione": "base"
+  },
+  "0225": {
+   "id": "0225",
+   "tipo": "artefatto",
+   "en": "Pathfinder's Sandals",
+   "nome": "Sandali del Pioniere",
+   "testo": "Ricolloca un tuo archeologo piazzato su un sito di campo e attiva quel sito.",
+   "effetto": [
+    {
+     "ricolloca": {
+      "da": "qualsiasi",
+      "a": [
+       "campo"
+      ],
+      "attiva": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Pathfinders Sandals.webp",
+   "espansione": "base"
+  },
+  "0210": {
+   "id": "0210",
+   "tipo": "artefatto",
+   "en": "War Club",
+   "nome": "Mazza da Guerra",
+   "testo": "Sconfiggi un guardiano su un sito che occupi senza pagarne il costo.",
+   "effetto": [
+    {
+     "sconfiggi": {
+      "gratis": true,
+      "solo_mio_sito": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/War Club.webp",
+   "espansione": "base"
+  },
+  "0208": {
+   "id": "0208",
+   "tipo": "artefatto",
+   "en": "Tigerclaw Hairpin",
+   "nome": "Fermaglio Artiglio di Tigre",
+   "testo": "Puoi esiliare una carta. Attiva un sito di campo non occupato.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "attiva": {
+      "livello": "campo",
+      "libero": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Tigerclaw Hairpin.webp",
+   "espansione": "base"
+  },
+  "0217": {
+   "id": "0217",
+   "tipo": "artefatto",
+   "en": "Guardian's Ocarina",
+   "nome": "Ocarina del Guardiano",
+   "testo": "Riporta sulla plancia un archeologo piazzato. Per questo round ogni tuo simbolo viaggio vale come Aereo.",
+   "effetto": [
+    {
+     "ritira": {
+      "da": "qualsiasi",
+      "facoltativo": true
+     }
+    },
+    {
+     "speciale": "tutto_aereo"
+    }
+   ],
+   "viaggio": [
+    "aereo",
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Guardians Ocarina.webp",
+   "espansione": "base"
+  },
+  "0223": {
+   "id": "0223",
+   "tipo": "artefatto",
+   "en": "Passage Shell",
+   "nome": "Conchiglia del Passaggio",
+   "testo": "Manda gratis un archeologo su un sito di campo. Puoi attivarlo due volte invece di una.",
+   "effetto": [
+    {
+     "scava": {
+      "livello": "campo",
+      "gratis": true,
+      "attiva_due": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Passage Shell.webp",
+   "espansione": "base"
+  },
+  "0212": {
+   "id": "0212",
+   "tipo": "artefatto",
+   "en": "Trader's Scales",
+   "nome": "Bilancia del Mercante",
+   "testo": "Puoi fare uno scambio (tavoletta→freccia o freccia→gioiello). Guadagna 3 monete.",
+   "effetto": [
+    {
+     "migliora": 1
+    },
+    {
+     "g": {
+      "moneta": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Traders Scales.webp",
+   "espansione": "base"
+  },
+  "0235": {
+   "id": "0235",
+   "tipo": "artefatto",
+   "en": "Sundial",
+   "nome": "Meridiana",
+   "testo": "Guadagna 2 tavolette. OPPURE passa per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "tavoletta": 2
+        }
+       }
+      ],
+      [
+       {
+        "passa": true
+       },
+       {
+        "g": {
+         "gioiello": 1
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Sundial.webp",
+   "espansione": "base"
+  },
+  "0234": {
+   "id": "0234",
+   "tipo": "artefatto",
+   "en": "Decorated Horn",
+   "nome": "Corno Decorato",
+   "testo": "Scambia un tuo assistente con uno disponibile sulla plancia rifornimento: il nuovo è dello stesso livello e pronto.",
+   "effetto": [
+    {
+     "speciale": "scambia_assistente"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Decorated Horn.webp",
+   "espansione": "base"
+  },
+  "0228": {
+   "id": "0228",
+   "tipo": "artefatto",
+   "en": "Guiding Stone",
+   "nome": "Pietra Guida",
+   "testo": "Rivela la prima tessera della pila dei siti di livello I, attivala e mettila in fondo.",
+   "effetto": [
+    {
+     "speciale": "attiva_pila",
+     "livello": "1"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Guiding Stone.webp",
+   "espansione": "base"
+  },
+  "0220": {
+   "id": "0220",
+   "tipo": "artefatto",
+   "en": "Cleansing Cauldron",
+   "nome": "Calderone Purificatore",
+   "testo": "Pesca 1 carta. Poi puoi esiliare una carta.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "esilia": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Cleansing Cauldron.webp",
+   "espansione": "base"
+  },
+  "0219": {
+   "id": "0219",
+   "tipo": "artefatto",
+   "en": "Trader's Coins",
+   "nome": "Monete del Mercante",
+   "testo": "Puoi fare uno scambio (tavoletta→freccia o freccia→gioiello). Guadagna 2 monete.",
+   "effetto": [
+    {
+     "migliora": 1
+    },
+    {
+     "g": {
+      "moneta": 2
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Traders Coins.webp",
+   "espansione": "base"
+  },
+  "0215": {
+   "id": "0215",
+   "tipo": "artefatto",
+   "en": "Guardian's Crown",
+   "nome": "Corona del Guardiano",
+   "testo": "Sposta un guardiano da un sito che occupi a un sito di campo o di livello I non occupato e senza guardiano. Attiva quel sito.",
+   "effetto": [
+    {
+     "speciale": "corona_guardiano"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Guardians Crown.webp",
+   "espansione": "base"
+  },
+  "0211": {
+   "id": "0211",
+   "tipo": "artefatto",
+   "en": "Obsidian Earring",
+   "nome": "Orecchino di Ossidiana",
+   "testo": "Pesca fino a 2 carte dal fondo del mazzo. Tienine 1, l'altra va in gioco senza effetto.",
+   "effetto": [
+    {
+     "speciale": "orecchino_ossidiana"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Obsidian Earring.webp",
+   "espansione": "base"
+  },
+  "0231": {
+   "id": "0231",
+   "tipo": "artefatto",
+   "en": "Serpent Idol",
+   "nome": "Idolo del Serpente",
+   "testo": "Prendi 1 Paura e guadagna 1 gioiello.",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Serpent Idol.webp",
+   "espansione": "base"
+  },
+  "0207": {
+   "id": "0207",
+   "tipo": "artefatto",
+   "en": "Monkey Medallion",
+   "nome": "Medaglione della Scimmia",
+   "testo": "Ottieni gratis un oggetto della fila e mettilo in cima al tuo mazzo.",
+   "effetto": [
+    {
+     "ottieni": {
+      "tipo": "oggetto",
+      "dove": "cima"
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Monkey Medallion.webp",
+   "espansione": "base"
+  },
+  "0226": {
+   "id": "0226",
+   "tipo": "artefatto",
+   "en": "War Mask",
+   "nome": "Maschera da Guerra",
+   "testo": "Guadagna 1 punta di freccia. In questo round non prendi Paura dai guardiani.",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    },
+    {
+     "speciale": "niente_paura_guardiani"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/War Mask.webp",
+   "espansione": "base"
+  },
+  "0203": {
+   "id": "0203",
+   "tipo": "artefatto",
+   "en": "Hunting Arrows",
+   "nome": "Frecce da Caccia",
+   "testo": "Prendi 1 Paura e guadagna 2 punte di freccia.",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "freccia": 2
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Hunting Arrows.webp",
+   "espansione": "base"
+  },
+  "0233": {
+   "id": "0233",
+   "tipo": "artefatto",
+   "en": "Inscribed Blade",
+   "nome": "Lama Incisa",
+   "testo": "Fai avanzare la ricerca con uno sconto di 1 freccia oppure di 2 tavolette.",
+   "effetto": [
+    {
+     "ricerca": {
+      "segnalino": "qualsiasi",
+      "sconto_alt": [
+       {
+        "freccia": 1
+       },
+       {
+        "tavoletta": 2
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Inscribed Blade.webp",
+   "espansione": "base"
+  },
+  "0202": {
+   "id": "0202",
+   "tipo": "artefatto",
+   "en": "Guiding Skull",
+   "nome": "Teschio Guida",
+   "testo": "Paga 1 bussola per rivelare la prima tessera della pila dei siti di livello II, attivarla e metterla in fondo.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "bussola": 1
+      },
+      "poi": [
+       {
+        "speciale": "attiva_pila",
+        "livello": "2"
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Guiding Skull.webp",
+   "espansione": "base"
+  },
+  "0221": {
+   "id": "0221",
+   "tipo": "artefatto",
+   "en": "Mortar",
+   "nome": "Mortaio",
+   "testo": "Puoi esiliare una carta. Guadagna 2 monete.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "moneta": 2
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Mortar.webp",
+   "espansione": "base"
+  },
+  "0222": {
+   "id": "0222",
+   "tipo": "artefatto",
+   "en": "Ancient Wine",
+   "nome": "Vino Antico",
+   "testo": "Guadagna 1 moneta. Usa il lato oro di un assistente disponibile sulla plancia rifornimento.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "assistente_rifornimento": {
+      "lato": "oro",
+      "quanti": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Ancient Wine.webp",
+   "espansione": "base"
+  },
+  "0232": {
+   "id": "0232",
+   "tipo": "artefatto",
+   "en": "Stone Jar",
+   "nome": "Giara di Pietra",
+   "testo": "Pesca 1 carta.",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Stone Jar.webp",
+   "espansione": "base"
+  },
+  "0227": {
+   "id": "0227",
+   "tipo": "artefatto",
+   "en": "Coconut Flask",
+   "nome": "Fiasca di Cocco",
+   "testo": "Guadagna 2 monete. Usa il lato argento di un assistente disponibile sulla plancia rifornimento.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 2
+     }
+    },
+    {
+     "assistente_rifornimento": {
+      "lato": "argento",
+      "quanti": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Coconut Flask.webp",
+   "espansione": "base"
+  },
+  "0224": {
+   "id": "0224",
+   "tipo": "artefatto",
+   "en": "Idol of Ara-Anu",
+   "nome": "Idolo di Ara-Anu",
+   "testo": "Fai avanzare la ricerca con uno sconto di 1 gioiello.",
+   "effetto": [
+    {
+     "ricerca": {
+      "segnalino": "qualsiasi",
+      "sconto": {
+       "gioiello": 1
+      }
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Idol of Ara-Anu.webp",
+   "espansione": "base"
+  },
+  "0209": {
+   "id": "0209",
+   "tipo": "artefatto",
+   "en": "Sacred Drum",
+   "nome": "Tamburo Sacro",
+   "testo": "Metti in gioco una carta dalla mano senza effetto per ricaricare 2 assistenti.",
+   "effetto": [
+    {
+     "brucia": 1
+    },
+    {
+     "ricarica": 2
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Sacred Drum.webp",
+   "espansione": "base"
+  },
+  "0230": {
+   "id": "0230",
+   "tipo": "artefatto",
+   "en": "Ceremonial Rattle",
+   "nome": "Sonaglio Cerimoniale",
+   "testo": "Ricarica un assistente.",
+   "effetto": [
+    {
+     "ricarica": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Ceremonial Rattle.webp",
+   "espansione": "base"
+  },
+  "0109": {
+   "id": "0109",
+   "tipo": "oggetto",
+   "en": "Rope",
+   "nome": "Corda",
+   "testo": "Metti in gioco una carta dalla mano senza effetto per pescare 2 carte.",
+   "effetto": [
+    {
+     "brucia": 1
+    },
+    {
+     "pesca": 2
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Rope.webp",
+   "espansione": "base"
+  },
+  "0110": {
+   "id": "0110",
+   "tipo": "oggetto",
+   "en": "Ostrich",
+   "nome": "Struzzo",
+   "testo": "Pesca 1 carta. Poi scava o scopri un sito con uno sconto di 1 Auto.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "scava": {
+      "sconto": [
+       "auto"
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Ostrich.webp",
+   "espansione": "base"
+  },
+  "0108": {
+   "id": "0108",
+   "tipo": "oggetto",
+   "en": "Watch",
+   "nome": "Orologio",
+   "testo": "Azione gratuita: guadagna 2 monete. OPPURE passa per guadagnare 3 monete.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 2
+        }
+       }
+      ],
+      [
+       {
+        "passa": true
+       },
+       {
+        "g": {
+         "moneta": 3
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Watch.webp",
+   "espansione": "base"
+  },
+  "0107": {
+   "id": "0107",
+   "tipo": "oggetto",
+   "en": "Trowel",
+   "nome": "Cazzuola",
+   "testo": "Paga 1 bussola per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "bussola": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "gioiello": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Trowel.webp",
+   "espansione": "base"
+  },
+  "0132": {
+   "id": "0132",
+   "tipo": "oggetto",
+   "en": "Chronometer",
+   "nome": "Cronometro",
+   "testo": "Azione gratuita: guadagna 1 moneta e 1 bussola. OPPURE passa per guadagnare 3 bussole.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 1,
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "passa": true
+       },
+       {
+        "g": {
+         "bussola": 3
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Chronometer.webp",
+   "espansione": "base"
+  },
+  "0106": {
+   "id": "0106",
+   "tipo": "oggetto",
+   "en": "Carrier Pigeon",
+   "nome": "Piccione Viaggiatore",
+   "testo": "Azione gratuita: guadagna 2 tavolette.",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 2
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Carrier Pigeon.webp",
+   "espansione": "base"
+  },
+  "0105": {
+   "id": "0105",
+   "tipo": "oggetto",
+   "en": "Horse",
+   "nome": "Cavallo",
+   "testo": "Pesca 1 carta, guadagna 1 moneta e 1 bussola.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Horse.webp",
+   "espansione": "base"
+  },
+  "0104": {
+   "id": "0104",
+   "tipo": "oggetto",
+   "en": "Binoculars",
+   "nome": "Binocolo",
+   "testo": "Attiva un qualsiasi sito di livello I.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "1"
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Binoculars.webp",
+   "espansione": "base"
+  },
+  "0103": {
+   "id": "0103",
+   "tipo": "oggetto",
+   "en": "Flask",
+   "nome": "Borraccia",
+   "testo": "Esilia questa carta per pescare 3 carte.",
+   "effetto": [
+    {
+     "pesca": 3
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Flask.webp",
+   "espansione": "base"
+  },
+  "0101": {
+   "id": "0101",
+   "tipo": "oggetto",
+   "en": "Journal",
+   "nome": "Diario",
+   "testo": "Esilia questa carta per far avanzare gratis il tuo quaderno.",
+   "effetto": [
+    {
+     "ricerca": {
+      "segnalino": "quaderno",
+      "gratis": true
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Journal.webp",
+   "espansione": "base"
+  },
+  "0102": {
+   "id": "0102",
+   "tipo": "oggetto",
+   "en": "Dog",
+   "nome": "Cane",
+   "testo": "Guadagna 1 bussola. Attiva un sito di campo non occupato.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "attiva": {
+      "livello": "campo",
+      "libero": true
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Dog.webp",
+   "espansione": "base"
+  },
+  "0119": {
+   "id": "0119",
+   "tipo": "oggetto",
+   "en": "Pickaxe",
+   "nome": "Piccone",
+   "testo": "Paga 1 bussola per guadagnare 1 tavoletta e 1 punta di freccia.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "bussola": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "tavoletta": 1,
+         "freccia": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Pickaxe.webp",
+   "espansione": "base"
+  },
+  "0120": {
+   "id": "0120",
+   "tipo": "oggetto",
+   "en": "Precision Compass",
+   "nome": "Bussola di Precisione",
+   "testo": "Compra un artefatto con uno sconto di 3 bussole; puoi scegliere anche la prima carta del mazzo artefatti.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "artefatto",
+      "sconto": {
+       "bussola": 3
+      },
+      "cima_mazzo": true
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Precision Compass.webp",
+   "espansione": "base"
+  },
+  "0118": {
+   "id": "0118",
+   "tipo": "oggetto",
+   "en": "Torch",
+   "nome": "Torcia",
+   "testo": "Puoi esiliare una carta. Guadagna 1 tavoletta.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Torch.webp",
+   "espansione": "base"
+  },
+  "0117": {
+   "id": "0117",
+   "tipo": "oggetto",
+   "en": "Pack Donkey",
+   "nome": "Asino da Soma",
+   "testo": "Pesca 2 carte.",
+   "effetto": [
+    {
+     "pesca": 2
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Pack Donkey.webp",
+   "espansione": "base"
+  },
+  "0116": {
+   "id": "0116",
+   "tipo": "oggetto",
+   "en": "Rough Map",
+   "nome": "Mappa Abbozzata",
+   "testo": "Esilia questa carta per guadagnare 3 bussole.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 3
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Rough Map.webp",
+   "espansione": "base"
+  },
+  "0111": {
+   "id": "0111",
+   "tipo": "oggetto",
+   "en": "Sturdy Boots",
+   "nome": "Scarponi Robusti",
+   "testo": "Guadagna 1 bussola. Poi scava o scopri un sito con uno sconto di 2 Stivali.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "scava": {
+      "sconto": [
+       "stivale",
+       "stivale"
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Sturdy Boots.webp",
+   "espansione": "base"
+  },
+  "0112": {
+   "id": "0112",
+   "tipo": "oggetto",
+   "en": "Airdrop",
+   "nome": "Lancio Aereo",
+   "testo": "Esilia questa carta per ottenere gratis un oggetto della fila direttamente in mano.",
+   "effetto": [
+    {
+     "ottieni": {
+      "tipo": "oggetto",
+      "dove": "mano"
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Airdrop.webp",
+   "espansione": "base"
+  },
+  "0130": {
+   "id": "0130",
+   "tipo": "oggetto",
+   "en": "Gold Pan",
+   "nome": "Setaccio d'Oro",
+   "testo": "Azione gratuita: guadagna 2 monete.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 2
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Gold Pan.webp",
+   "espansione": "base"
+  },
+  "0129": {
+   "id": "0129",
+   "tipo": "oggetto",
+   "en": "Grappling Hook",
+   "nome": "Rampino",
+   "testo": "Metti in gioco una carta dalla mano senza effetto per pescare 1 carta; poi puoi esiliare una carta.",
+   "effetto": [
+    {
+     "brucia": 1
+    },
+    {
+     "pesca": 1
+    },
+    {
+     "esilia": 1
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Grappling Hook.webp",
+   "espansione": "base"
+  },
+  "0115": {
+   "id": "0115",
+   "tipo": "oggetto",
+   "en": "Large Backpack",
+   "nome": "Zaino Capiente",
+   "testo": "Guadagna 1 moneta. Pesca 1 carta dal fondo del tuo mazzo.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "pesca_fondo": 1
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Large Backpack.webp",
+   "espansione": "base"
+  },
+  "0127": {
+   "id": "0127",
+   "tipo": "oggetto",
+   "en": "Sea Turtle",
+   "nome": "Tartaruga Marina",
+   "testo": "Pesca 1 carta. Poi scava o scopri un sito con uno sconto di 1 Barca.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "scava": {
+      "sconto": [
+       "barca"
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Sea Turtle.webp",
+   "espansione": "base"
+  },
+  "0123": {
+   "id": "0123",
+   "tipo": "oggetto",
+   "en": "Bow and Arrows",
+   "nome": "Arco e Frecce",
+   "testo": "Guadagna 1 bussola per ogni guardiano sui siti che occupi e per ogni guardiano sconfitto (massimo 3).",
+   "effetto": [
+    {
+     "conta": {
+      "ris": "bussola",
+      "per": "guardiani_tot",
+      "max": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Bow and Arrows.webp",
+   "espansione": "base"
+  },
+  "0122": {
+   "id": "0122",
+   "tipo": "oggetto",
+   "en": "Lantern",
+   "nome": "Lanterna",
+   "testo": "Attiva un qualsiasi sito di campo.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "campo"
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "carte/Lantern.webp",
+   "espansione": "base"
+  },
+  "0121": {
+   "id": "0121",
+   "tipo": "oggetto",
+   "en": "Axe",
+   "nome": "Ascia",
+   "testo": "Puoi esiliare una carta. Guadagna 1 bussola.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Axe.webp",
+   "espansione": "base"
+  },
+  "0114": {
+   "id": "0114",
+   "tipo": "oggetto",
+   "en": "Brush",
+   "nome": "Pennello",
+   "testo": "Guadagna 1 bussola per ogni idolo che possiedi (massimo 3).",
+   "effetto": [
+    {
+     "conta": {
+      "ris": "bussola",
+      "per": "idoli",
+      "max": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 3,
+   "img": "carte/Brush.webp",
+   "espansione": "base"
+  },
+  "0126": {
+   "id": "0126",
+   "tipo": "oggetto",
+   "en": "Army Knife",
+   "nome": "Coltellino Militare",
+   "testo": "Scegli due opzioni diverse: esilia una carta, 1 moneta, 1 bussola, 1 tavoletta.",
+   "effetto": [
+    {
+     "speciale": "due_diverse",
+     "opzioni": [
+      [
+       {
+        "esilia": 1
+       }
+      ],
+      [
+       {
+        "g": {
+         "moneta": 1
+        }
+       }
+      ],
+      [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ],
+      [
+       {
+        "g": {
+         "tavoletta": 1
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Army Knife.webp",
+   "espansione": "base"
+  },
+  "0139": {
+   "id": "0139",
+   "tipo": "oggetto",
+   "en": "Theodolite",
+   "nome": "Teodolite",
+   "testo": "Guadagna 1 moneta e 1 bussola per ogni tuo archeologo già piazzato sul tabellone.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "conta": {
+      "ris": "bussola",
+      "per": "archeologi_piazzati",
+      "max": 9
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "carte/Theodolite.webp",
+   "espansione": "base"
+  },
+  "0137": {
+   "id": "0137",
+   "tipo": "oggetto",
+   "en": "Whip",
+   "nome": "Frusta",
+   "testo": "Esilia questa carta per comprare un artefatto con uno sconto di 4 bussole.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "artefatto",
+      "sconto": {
+       "bussola": 4
+      }
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Whip.webp",
+   "espansione": "base"
+  },
+  "0136": {
+   "id": "0136",
+   "tipo": "oggetto",
+   "en": "Hat",
+   "nome": "Cappello",
+   "testo": "Azione gratuita: guadagna 1 moneta e 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Hat.webp",
+   "espansione": "base"
+  },
+  "9102": {
+   "id": "9102",
+   "tipo": "oggetto",
+   "en": "Rat",
+   "nome": "Ratto",
+   "testo": "Riporta sulla plancia un tuo archeologo piazzato su un sito di campo.",
+   "effetto": [
+    {
+     "ritira": {
+      "da": "campo"
+     }
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "carte/Rat.webp",
+   "espansione": "promo"
+  },
+  "9202": {
+   "id": "9202",
+   "tipo": "artefatto",
+   "en": "Alicorn",
+   "nome": "Corno di Unicorno",
+   "testo": "Paga 1 moneta per sconfiggere un guardiano senza pagarne il costo. Poi giralo a faccia in giù senza usarne il dono.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "sconfiggi": {
+         "gratis": true,
+         "solo_mio_sito": true,
+         "dono_usato": true
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Alicorn.webp",
+   "espansione": "promo"
+  },
+  "0113": {
+   "id": "0113",
+   "tipo": "oggetto",
+   "en": "Revolver",
+   "nome": "Rivoltella",
+   "testo": "Paga 1 bussola per sconfiggere un guardiano su un sito che occupi senza pagarne il costo.",
+   "effetto": [
+    {
+     "scambio": {
+      "paga": {
+       "bussola": 1
+      },
+      "poi": [
+       {
+        "sconfiggi": {
+         "gratis": true,
+         "solo_mio_sito": true
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Revolver.webp",
+   "espansione": "base"
+  },
+  "0125": {
+   "id": "0125",
+   "tipo": "oggetto",
+   "en": "Automobile",
+   "nome": "Automobile",
+   "testo": "Azione gratuita: guadagna 2 bussole.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 3,
+   "img": "carte/Automobile.webp",
+   "espansione": "base"
+  },
+  "0140": {
+   "id": "0140",
+   "tipo": "oggetto",
+   "en": "Steam Boat",
+   "nome": "Battello a Vapore",
+   "testo": "Azione gratuita: guadagna 2 bussole.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 3,
+   "img": "carte/Steam Boat.webp",
+   "espansione": "base"
+  },
+  "0135": {
+   "id": "0135",
+   "tipo": "oggetto",
+   "en": "Fishing Rod",
+   "nome": "Canna da Pesca",
+   "testo": "Compra un oggetto con uno sconto di 3 monete; puoi scegliere anche la prima carta del mazzo oggetti.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "oggetto",
+      "sconto": {
+       "moneta": 3
+      },
+      "cima_mazzo": true
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Fishing Rod.webp",
+   "espansione": "base"
+  },
+  "0133": {
+   "id": "0133",
+   "tipo": "oggetto",
+   "en": "Bear Trap",
+   "nome": "Tagliola",
+   "testo": "Esilia questa carta per sconfiggere un guardiano su un sito non occupato da altri giocatori.",
+   "effetto": [
+    {
+     "sconfiggi": {
+      "gratis": true,
+      "nessun_altro": true
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Bear Trap.webp",
+   "espansione": "base"
+  },
+  "0128": {
+   "id": "0128",
+   "tipo": "oggetto",
+   "en": "Tent",
+   "nome": "Tenda",
+   "testo": "Attiva un sito che occupi. Se è di livello II, devi prima pagare 2 bussole.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "qualsiasi",
+      "mio": true,
+      "paga_se_liv2": {
+       "bussola": 2
+      }
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "carte/Tent.webp",
+   "espansione": "base"
+  },
+  "0124": {
+   "id": "0124",
+   "tipo": "oggetto",
+   "en": "Hot Air Balloon",
+   "nome": "Mongolfiera",
+   "testo": "Esilia questa carta per scavare o scoprire con uno sconto di 1 Aereo; se scopri un nuovo sito hai anche uno sconto di 3 bussole.",
+   "effetto": [
+    {
+     "scava": {
+      "sconto": [
+       "aereo"
+      ],
+      "sconto_scoperta": {
+       "bussola": 3
+      }
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "carte/Hot Air Balloon.webp",
+   "espansione": "base"
+  },
+  "0138": {
+   "id": "0138",
+   "tipo": "oggetto",
+   "en": "Parrot",
+   "nome": "Pappagallo",
+   "testo": "Metti in gioco una carta dalla mano senza effetto per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "brucia": 1
+    },
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "carte/Parrot.webp",
+   "espansione": "base"
+  },
+  "0134": {
+   "id": "0134",
+   "tipo": "oggetto",
+   "en": "Machete",
+   "nome": "Machete",
+   "testo": "Puoi esiliare una carta. Guadagna 2 bussole.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "carte/Machete.webp",
+   "espansione": "base"
+  },
+  "0131": {
+   "id": "0131",
+   "tipo": "oggetto",
+   "en": "Aeroplane",
+   "nome": "Aeroplano",
+   "testo": "Scava o scopri con uno sconto di 1 Aereo; se scopri un nuovo sito hai anche uno sconto di 2 bussole.",
+   "effetto": [
+    {
+     "scava": {
+      "sconto": [
+       "aereo"
+      ],
+      "sconto_scoperta": {
+       "bussola": 2
+      }
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo",
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 3,
+   "img": "carte/Aeroplane.webp",
+   "espansione": "base"
+  },
+  "0021_rosso_barca": {
+   "id": "0021_rosso_barca",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "rosso",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Exploration_2.webp",
+   "espansione": "base"
+  },
+  "0020_rosso_barca": {
+   "id": "0020_rosso_barca",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "rosso",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Funding_5.webp",
+   "espansione": "base"
+  },
+  "0020_rosso_auto": {
+   "id": "0020_rosso_auto",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "rosso",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Funding_6.webp",
+   "espansione": "base"
+  },
+  "0021_rosso_auto": {
+   "id": "0021_rosso_auto",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "rosso",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Exploration_3.webp",
+   "espansione": "base"
+  },
+  "0020_blu_barca": {
+   "id": "0020_blu_barca",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "blu",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Funding_7.webp",
+   "espansione": "base"
+  },
+  "0020_blu_auto": {
+   "id": "0020_blu_auto",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "blu",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Funding_8.webp",
+   "espansione": "base"
+  },
+  "0021_blu_barca": {
+   "id": "0021_blu_barca",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "blu",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Exploration_4.webp",
+   "espansione": "base"
+  },
+  "0021_blu_auto": {
+   "id": "0021_blu_auto",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "blu",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Exploration_5.webp",
+   "espansione": "base"
+  },
+  "0020_verde_barca": {
+   "id": "0020_verde_barca",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "verde",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Funding_9.webp",
+   "espansione": "base"
+  },
+  "0020_verde_auto": {
+   "id": "0020_verde_auto",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "verde",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Funding_10.webp",
+   "espansione": "base"
+  },
+  "0021_verde_barca": {
+   "id": "0021_verde_barca",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "verde",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Exploration_6.webp",
+   "espansione": "base"
+  },
+  "0021_verde_auto": {
+   "id": "0021_verde_auto",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "verde",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Exploration_7.webp",
+   "espansione": "base"
+  },
+  "0020_giallo_auto": {
+   "id": "0020_giallo_auto",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "giallo",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Funding_11.webp",
+   "espansione": "base"
+  },
+  "0020_giallo_barca": {
+   "id": "0020_giallo_barca",
+   "tipo": "iniziale",
+   "en": "Funding",
+   "nome": "Finanziamento",
+   "testo": "Azione gratuita: guadagna 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0020",
+   "colore": "giallo",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Funding_12.webp",
+   "espansione": "base"
+  },
+  "0021_giallo_auto": {
+   "id": "0021_giallo_auto",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "giallo",
+   "viaggio": [
+    "auto"
+   ],
+   "img": "carte/Exploration_8.webp",
+   "espansione": "base"
+  },
+  "0021_giallo_barca": {
+   "id": "0021_giallo_barca",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "base": "0021",
+   "colore": "giallo",
+   "viaggio": [
+    "barca"
+   ],
+   "img": "carte/Exploration_9.webp",
+   "espansione": "base"
+  },
+  "0000": {
+   "id": "0000",
+   "tipo": "paura",
+   "en": "Fear",
+   "nome": "Paura",
+   "testo": "Non ha effetto. Si può usare solo per il suo valore di viaggio. -1 punto.",
+   "effetto": [],
+   "viaggio": [
+    "stivale"
+   ],
+   "costo": 0,
+   "punti": -1,
+   "img": "carte/Fear.webp",
+   "espansione": "base"
+  }
+ },
+ "mazzi_iniziali": {
+  "rosso": [
+   "0021_rosso_barca",
+   "0020_rosso_barca",
+   "0020_rosso_auto",
+   "0021_rosso_auto"
+  ],
+  "blu": [
+   "0020_blu_barca",
+   "0020_blu_auto",
+   "0021_blu_barca",
+   "0021_blu_auto"
+  ],
+  "verde": [
+   "0020_verde_barca",
+   "0020_verde_auto",
+   "0021_verde_barca",
+   "0021_verde_auto"
+  ],
+  "giallo": [
+   "0020_giallo_auto",
+   "0020_giallo_barca",
+   "0021_giallo_auto",
+   "0021_giallo_barca"
+  ]
+ }
+}
