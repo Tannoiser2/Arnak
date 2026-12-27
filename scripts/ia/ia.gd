@@ -12,11 +12,11 @@ const VALORE := {"moneta": 0.75, "bussola": 0.85, "tavoletta": 1.15, "freccia": 
 
 ## Pesi della valutazione (tarati con partite IA contro IA, vedi tools/tara_ia.gd).
 var P := {
-	"moneta": 0.75, "bussola": 1.95, "tavoletta": 1.15, "freccia": 1.6, "gioiello": 2.6, "lente": 3.0,
-	"quaderno": 1.2, "tempio": 4.0, "squilibrio": 0.85, "oggetto": 0.9, "oggetto_costo": 0.25, "artefatto": 1.0,
+	"moneta": 0.75, "bussola": 1.95, "tavoletta": 1.15, "freccia": 2.16, "gioiello": 2.6, "lente": 3.0,
+	"quaderno": 2.04, "tempio": 4.0, "squilibrio": 0.85, "oggetto": 0.405, "oggetto_costo": 0.25, "artefatto": 0.75,
 	"artefatto_costo": 0.3, "paura": 0.729, "mano": 0.35, "assistente": 1.26, "assistente_oro": 3.6, "pronto": 0.4,
-	"dono": 0.8, "idolo_casse": 0.81, "archeologo": 1.2, "minaccia": 0.72, "avversario": 0.203, "scoperta": 2.5,
-	"preda": 0.5, "slancio": 0.0,
+	"dono": 0.8, "idolo_casse": 0.81, "archeologo": 1.62, "minaccia": 0.72, "avversario": 0.203, "scoperta": 1.875,
+	"preda": 0.5, "slancio": 0.225, "coppia": 1.0, "tetto_tavolette": 3.0,
 }
 var livello := 2
 var rng := RandomNumberGenerator.new()
@@ -167,7 +167,13 @@ func _valuta(m: Motore, gi: int) -> float:
 		var q: float = float(g["risorse"][r])
 		var val: float = float(P[r]) * (0.15 + 0.85 * clamp((round_rim - 1.0) / 4.0, 0.0, 1.0) + 0.15)
 		# rendimenti decrescenti sull'accumulo eccessivo
-		v += val * min(q, 6.0) + val * 0.4 * max(0.0, q - 6.0)
+		var tetto: float = P["tetto_tavolette"] if r == "tavoletta" else 6.0
+		v += val * min(q, tetto) + val * 0.4 * max(0.0, q - tetto)
+	# (registri BGA) la ricerca si paga quasi sempre con tavolette + punte di freccia o gioielli:
+	# conta le coppie spendibili, senza le quali le tavolette restano ferme
+	var rr: Dictionary = g["risorse"]
+	var coppie: float = min(float(rr["tavoletta"]), float(rr["freccia"])) + float(rr["gioiello"])
+	v += P["coppia"] * min(coppie, 4.0) * clamp(round_rim / 3.0, 0.3, 1.0)
 	# potenziale di ricerca: ogni riga in più apre punti futuri
 	var righe_lente: int = int(g["lente"]["r"])
 	var righe_quad: int = int(g["quaderno"]["r"])

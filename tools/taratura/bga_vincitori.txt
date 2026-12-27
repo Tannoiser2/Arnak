@@ -1,0 +1,21 @@
+Riferimento per l'IA: azioni dei vincitori nelle partite a 2 dei migliori giocatori di Arnak su BGA
+(22 partite sopra i 60 punti, media 89,5 punti; registri letti dalle pagine gamereview, dicembre 2026)
+
+azione                  totale   round I  II   III  IV   V
+archeologo su un sito    10,5     2,0  2,0  2,1  2,2  2,3
+turni                    34,7     4,5  6,2  7,0  7,9  9,1
+ricerca con la lente      7,9     1,0  1,4  1,8  2,0  1,8
+ricerca col quaderno      6,0     0,3  0,9  1,2  1,4  2,1
+assistenti presi          2,1     0,3  1,0  0,5  0,1  0,0
+assistenti usati          9,6     0,3  1,1  2,5  3,1  2,5
+siti scoperti             4,3     0,1  0,9  0,9  1,1  1,3
+guardiani sconfitti       4,1     0,1  0,7  1,0  1,1  1,3
+Paure prese               3,9     0,0  0,4  0,7  1,3  1,5
+tessere tempio            0,9                         0,9
+carte esiliate            5,1     0,1  0,7  1,5  1,6  1,2
+oggetti comprati          4,7     1,4  0,8  0,8  1,0  0,7
+artefatti comprati        3,3     0,2  0,1  0,6  1,0  1,3
+spazi idolo usati         2,6     0,1  0,5  0,5  0,5  1,0
+
+Statistiche di fine partita (11 vincitori, lato Uccello): ricerca 30,9 punti, idoli 20,5, guardiani 21,8,
+carte 13,5, tempio 3,9; risorse ottenute: monete 23, bussole 31,5, tavolette 15,9, frecce 11,8, gioielli 6,8.
