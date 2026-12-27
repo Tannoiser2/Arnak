@@ -10,7 +10,7 @@ touch build/.gdignore
 $GODOT --headless --path . --import >/dev/null 2>&1 || true
 $GODOT --headless --path . --export-release "Web" build/web/index.html
 test -f build/web/index.pck
-cp -r web/telefono.html web/js web/css web/font build/web/
+cp -r web/telefono.html web/js web/css web/font web/img build/web/
 cp -r assets/carte assets/tessere assets/gettoni build/web/
 cp assets/copertina.webp build/web/copertina.webp
 V=$(date -u +%Y%m%d%H%M)
