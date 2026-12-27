@@ -2248,3 +2248,6 @@ func punteggio_rivale() -> Dictionary:
 		tot += int(d[k])
 	d["totale"] = tot
 	return d
+
+func Dati_righe(_m = null) -> int:
+	return Dati.tabellone(s["lato"])["ricerca"].size()
