@@ -12,8 +12,6 @@ const SLOT_X := [100, 320, 540, 760, 975, 1190]
 const MAZZI := {"artefatti": Vector2(100, 130), "esilio_a": Vector2(365, 130), "paura": Vector2(640, 130), "esilio_o": Vector2(905, 130), "oggetti": Vector2(1175, 130)}
 const LUNA_X := [200, 420, 640, 855, 1075]
 const PILE_TEMPIO := [Vector2(1040, 590), Vector2(985, 662), Vector2(1095, 662), Vector2(930, 732), Vector2(1040, 732), Vector2(1150, 732)]
-const RIF_RISORSE := {"tavoletta": Vector2(0.11, 0.22), "freccia": Vector2(0.33, 0.22), "gioiello": Vector2(0.55, 0.22), "moneta": Vector2(0.11, 0.71), "bussola": Vector2(0.33, 0.71)}
-const RIF_ASSISTENTI := [Vector2(0.725, 0.30), Vector2(0.835, 0.30), Vector2(0.945, 0.30)]
 const RIF_PILE := {"siti1": Vector2(0.555, 0.71), "guardiani": Vector2(0.71, 0.71), "siti2": Vector2(0.88, 0.71)}
 
 var m: Motore
@@ -33,6 +31,8 @@ var barra_testo: Label
 var barra_pulsanti: HFlowContainer
 var anteprima: PanelContainer
 var _timer_ia: Timer
+var _pensante: IA = null
+var _pensa_richiesta: Dictionary = {}
 var _opz_mappa := {}         # chiave elemento -> opzione
 var _ultimo_tocco := 0
 var _tocco_lungo: Timer
@@ -107,11 +107,9 @@ func _crea_layout() -> void:
 	rif_box = Control.new()
 	rif_box.name = "Rifornimento"
 	add_child(rif_box)
-	var rimg := TextureRect.new()
+	var rimg := Panel.new()
 	rimg.name = "Img"
-	rimg.texture = Stile.tex(Dati.tessere()["immagini"]["rifornimento"])
-	rimg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rimg.stretch_mode = TextureRect.STRETCH_SCALE
+	rimg.add_theme_stylebox_override("panel", Stile.riquadro(Color("#0c2038"), Stile.ORO, 6, 2))
 	rimg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rif_box.add_child(rimg)
 	strato_rif = Control.new()
@@ -159,12 +157,13 @@ func _disponi() -> void:
 	vista.position = Vector2(sx, 0)
 	vista.size = Vector2(largh_tab, H)
 	var x0 := sx + largh_tab
-	var h_rif: float = dx * 849.0 / 2200.0
+	# solo ciò che serve: assistenti da prendere e tessere ancora da scoprire
+	var h_rif: float = min(clamp(H * 0.15, 104.0, 190.0), dx * 0.19)
 	rif_box.position = Vector2(x0, 0)
 	rif_box.size = Vector2(dx, h_rif)
 	rif_box.get_node("Img").size = rif_box.size
 	strato_rif.size = rif_box.size
-	var h_pl: float = min(dx * 328.0 / 1270.0, H * 0.24)
+	var h_pl: float = min(dx * 0.31, H * 0.26)
 	plancia_box.position = Vector2(x0, h_rif)
 	plancia_box.size = Vector2(dx, h_pl)
 	var h_barra: float = 120.0
@@ -249,7 +248,21 @@ func _mossa_ia() -> void:
 	var r := m.richiesta()
 	if r.is_empty() or not ias.has(int(r["giocatore"])):
 		return
-	m.applica(ias[int(r["giocatore"])].scegli(m))
+	_pensante = ias[int(r["giocatore"])]
+	_pensante.inizia(m)
+	_pensa_richiesta = r
+
+## L'IA esperta pensa a piccoli passi, un po' per fotogramma, così mappa e carte restano fluide.
+func _process(_d: float) -> void:
+	if _pensante == null:
+		return
+	if not is_same(m.richiesta(), _pensa_richiesta):
+		_pensante = null
+		return
+	if _pensante.pensa(22):
+		var id := _pensante.scelta()
+		_pensante = null
+		m.applica(id)
 
 # --------------------------------------------------------------------- elementi cliccabili
 ## Crea un nodo immagine posizionato (centro, larghezza) con evidenza e clic se c'è un'opzione.
@@ -524,24 +537,49 @@ func _disegna_rifornimento() -> void:
 	var W := rif_box.size.x
 	var H := rif_box.size.y
 	var s: Dictionary = m.s
+	var dim: int = max(16, int(H * 0.15))
+	var titolo_a := Stile.etichetta("Assistenti da reclutare", dim, Stile.ORO, "titolo")
+	titolo_a.position = Vector2(14, 3)
+	strato_rif.add_child(titolo_a)
+	var titolo_p := Stile.etichetta("Ancora da scoprire", dim, Stile.ORO, "titolo")
+	titolo_p.position = Vector2(W * 0.60, 3)
+	strato_rif.add_child(titolo_p)
+	var y0 := dim * 1.45
+	var alt: float = H - y0 - 8.0
 	for k in 3:
 		var pila: Array = s["assistenti"][k]
 		if pila.is_empty():
 			continue
 		var a := Dati.per_id("assistenti", pila[0])
-		var c := _immagine(strato_rif, a["img"], Vector2(RIF_ASSISTENTI[k].x * W, RIF_ASSISTENTI[k].y * H), W * 0.085, "pila_ass:%d" % k)
-		var n := Stile.etichetta("x%d" % pila.size(), int(H * 0.07), Color.WHITE, "titolo")
-		n.add_theme_color_override("font_outline_color", Color.BLACK)
-		n.add_theme_constant_override("outline_size", 6)
-		n.position = Vector2(RIF_ASSISTENTI[k].x * W - W * 0.02, RIF_ASSISTENTI[k].y * H + H * 0.13)
+		var tx := Stile.tex(a["img"])
+		var largh: float = alt * tx.get_width() / tx.get_height()
+		var cx: float = 14 + largh / 2.0 + k * W * 0.185
+		_immagine(strato_rif, a["img"], Vector2(cx, y0 + alt / 2.0), largh, "pila_ass:%d" % k)
+		var n := Stile.etichetta("x%d" % pila.size(), int(dim * 1.15), Color.WHITE, "titolo")
+		n.position = Vector2(cx + largh / 2.0 + 5, y0 + alt / 2.0 - dim * 0.8)
 		strato_rif.add_child(n)
-	for nome in RIF_PILE:
-		var q: int = s["pile"][nome].size()
-		var lb := Stile.etichetta(str(q), int(H * 0.11), Color.WHITE, "titolo")
-		lb.add_theme_color_override("font_outline_color", Color.BLACK)
-		lb.add_theme_constant_override("outline_size", 8)
-		lb.position = Vector2(RIF_PILE[nome].x * W + W * 0.025, RIF_PILE[nome].y * H - H * 0.02)
-		strato_rif.add_child(lb)
+	var i := 0
+	for nome in ["siti1", "siti2", "guardiani"]:
+		var x: float = W * (0.60 + 0.133 * i)
+		var ic := TextureRect.new()
+		var at := AtlasTexture.new()
+		at.atlas = Stile.tex(Dati.tessere()["immagini"]["rifornimento"])
+		var c: Vector2 = RIF_PILE[nome] * at.atlas.get_size()
+		at.region = Rect2(c - Vector2(42, 42), Vector2(84, 84))
+		ic.texture = at
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.position = Vector2(x, y0)
+		ic.size = Vector2(alt * 0.6, alt * 0.6)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		strato_rif.add_child(ic)
+		var q := Stile.etichetta(str(s["pile"][nome].size()), int(dim * 1.5), Color.WHITE, "titolo")
+		q.position = Vector2(x + alt * 0.62, y0 + alt * 0.3 - dim * 1.1)
+		strato_rif.add_child(q)
+		var l := Stile.etichetta(["Siti liv. I", "Siti liv. II", "Guardiani"][i], int(dim * 0.85), Stile.PERGAMENA, "medio")
+		l.position = Vector2(x, y0 + alt * 0.66)
+		strato_rif.add_child(l)
+		i += 1
 
 # --------------------------------------------------------------------- plancia del giocatore
 func giocatore_mostrato() -> int:
@@ -650,7 +688,7 @@ func _disegna_plancia() -> void:
 	for r in Motore.RISORSE:
 		var box := VBoxContainer.new()
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		box.custom_minimum_size = Vector2(48, 0)
+		box.custom_minimum_size = Vector2(min(48.0, (lr - 18.0) / 5.0), 0)
 		box.alignment = BoxContainer.ALIGNMENT_CENTER
 		var ic := TextureRect.new()
 		ic.texture = Stile.tex(Dati.tessere()["immagini"][r])
@@ -687,7 +725,10 @@ func _disegna_plancia() -> void:
 	plancia_box.add_child(lp_t)
 	if extra.size() > 0:
 		var le := Stile.etichetta(" · ".join(extra), int(H * 0.07), Stile.PERGAMENA, "medio")
-		le.position = Vector2(x, H * 0.66)
+		le.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		le.custom_minimum_size = Vector2(lr, 0)
+		le.size = Vector2(lr, H * 0.3)
+		le.position = Vector2(x, H * 0.67)
 		plancia_box.add_child(le)
 	# archivio del Professore: artefatti cliccabili quando si può comprarli
 	if g["capo"] == "professore":

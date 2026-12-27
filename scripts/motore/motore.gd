@@ -207,6 +207,45 @@ func _log(t: String) -> void:
 		s["log"].pop_front()
 	evento.emit(t)
 
+## Copia per le simulazioni dell'IA: tutto lo stato tranne il diario.
+func clona() -> Motore:
+	var c := Motore.new()
+	for k in s:
+		var v = s[k]
+		if k == "log":
+			c.s[k] = []
+		elif v is Dictionary or v is Array:
+			c.s[k] = v.duplicate(true)
+		else:
+			c.s[k] = v
+	c._ultimo_g = _ultimo_g
+	return c
+
+## Rimescola ciò che il giocatore gi non può conoscere (mazzi, pile, mano degli avversari),
+## così l'IA non vede in anticipo pescate, siti, guardiani e carte altrui.
+func nascondi(gi: int, seme: int) -> void:
+	s["rng"] = (seme & 0xFFFFFFF) | 1
+	# a metà di un effetto alcune carte in cima possono essere già state guardate: non si toccano
+	var al_menu: bool = s.get("richiesta", {}).get("gestore", "") == "menu"
+	for k in ["artefatti", "oggetti", "siti1", "siti2", "guardiani"] if al_menu else ["siti1", "siti2", "guardiani"]:
+		_mescola(s["pile"][k])
+	for i in s["n"]:
+		var g: Dictionary = s["giocatori"][i]
+		if not al_menu and i == gi:
+			continue
+		var fondo: int = min(int(g.get("fondo", 0)), g["mazzo"].size())
+		var noti: Array = g["mazzo"].slice(g["mazzo"].size() - fondo)
+		var ignoti: Array = g["mazzo"].slice(0, g["mazzo"].size() - fondo)
+		if i != gi:
+			var nm: int = g["mano"].size()
+			ignoti.append_array(g["mano"])
+			_mescola(ignoti)
+			g["mano"] = ignoti.slice(0, nm)
+			ignoti = ignoti.slice(nm)
+		else:
+			_mescola(ignoti)
+		g["mazzo"] = ignoti + noti
+
 func g_corrente() -> Dictionary:
 	return s["giocatori"][s["turno"]]
 
@@ -214,6 +253,9 @@ func giocatore(i: int) -> Dictionary:
 	return s["giocatori"][i]
 
 func indice(g: Dictionary) -> int:
+	for i in s["giocatori"].size():
+		if is_same(s["giocatori"][i], g):
+			return i
 	return s["giocatori"].find(g)
 
 func richiesta() -> Dictionary:
@@ -504,6 +546,7 @@ func _fine_round() -> void:
 			g["gioco"].erase(consegna)
 			g["mano"].append(consegna)
 		var area: Array = g["gioco"]
+		g["fondo"] = 0
 		_mescola(area)
 		g["mazzo"].append_array(area)
 		g["gioco"] = []
@@ -622,9 +665,13 @@ func _paga_icona(token: String, icona: String, tutto_aereo: bool) -> bool:
 ## Abbina i gettoni viaggio alle icone del costo; restituisce le icone non coperte.
 func _abbina(costo: Array, pool: Array, tutto_aereo: bool, consuma: bool = false) -> Array:
 	var resto := []
+	if costo.is_empty():
+		return resto
 	var p := pool.duplicate()
-	var ordine := costo.duplicate()
-	ordine.sort_custom(func(a, b): return VIAGGI.find(a) < VIAGGI.find(b))
+	var ordine := costo
+	if costo.size() > 1:
+		ordine = costo.duplicate()
+		ordine.sort_custom(func(a, b): return VIAGGI.find(a) < VIAGGI.find(b))
 	for ic in ordine:
 		var scelto := -1
 		# usa il gettone più debole che paga l'icona
@@ -663,11 +710,11 @@ func viaggio_disponibile(g: Dictionary) -> Array:
 		pool.append_array(Dati.carta(uid).get("viaggio", []))
 	return pool
 
-func puo_pagare_viaggio(g: Dictionary, costo: Array, monete_extra: int = 0) -> bool:
+func puo_pagare_viaggio(g: Dictionary, costo: Array, monete_extra: int = 0, pool = null) -> bool:
 	if costo.is_empty():
 		return true
 	var tutto_aereo: bool = g["flag"].get("tutto_aereo", false)
-	var resto := _abbina(costo, viaggio_disponibile(g), tutto_aereo)
+	var resto := _abbina(costo, pool if pool != null else viaggio_disponibile(g), tutto_aereo)
 	var aerei_pagabili: int = (int(g["risorse"]["moneta"]) - monete_extra) / 2
 	return resto.size() <= aerei_pagabili
 
@@ -854,6 +901,9 @@ func opzioni_scava(g: Dictionary, sconto: Array, livello: String = "qualsiasi", 
 	var r := []
 	if not _puo_mandare(g):
 		return r
+	var pool := viaggio_disponibile(g)
+	var gi_ := indice(g)
+	var liberi_ := archeologi_liberi(g)
 	for sid in s["siti"]:
 		var si: Dictionary = s["siti"][sid]
 		if not si["scoperto"]:
@@ -861,10 +911,10 @@ func opzioni_scava(g: Dictionary, sconto: Array, livello: String = "qualsiasi", 
 		if livello != "qualsiasi" and str(si["livello"]) != livello.replace("campo", "0"):
 			continue
 		var k := spazio_libero(sid)
-		if k < 0 or g["siti_spuntino"].has(sid) or si["spazi"].has(indice(g)) and archeologi_liberi(g) == 0:
+		if k < 0 or g["siti_spuntino"].has(sid) or si["spazi"].has(gi_) and liberi_ == 0:
 			continue
 		var costo := [] if gratis else _sconta_icone(costo_spazio(sid, k), sconto)
-		if puo_pagare_viaggio(g, costo):
+		if puo_pagare_viaggio(g, costo, 0, pool):
 			r.append({"id": "scava:" + sid, "testo": "Scava al sito %s" % nome_sito(sid), "tipo": "scava", "sito": sid,
 				"sconto": sconto, "gratis_v": gratis})
 	return r
@@ -874,6 +924,7 @@ func opzioni_scopri(g: Dictionary, sconto: Array, sconto_scop: Dictionary) -> Ar
 	if not _puo_mandare(g):
 		return r
 	var tab := Dati.tabellone(s["lato"])
+	var pool := viaggio_disponibile(g)
 	for sid in s["siti"]:
 		var si: Dictionary = s["siti"][sid]
 		if si["scoperto"] or si["livello"] == 0:
@@ -885,7 +936,7 @@ func opzioni_scopri(g: Dictionary, sconto: Array, sconto_scop: Dictionary) -> Ar
 		if not ha_risorse(g, costo_b):
 			continue
 		var costo := _sconta_icone(costo_spazio(sid, 0), sconto)
-		if puo_pagare_viaggio(g, costo):
+		if puo_pagare_viaggio(g, costo, 0, pool):
 			r.append({"id": "scopri:" + sid, "testo": "Scopri un nuovo sito (livello %s, %s)" % ["I" if si["livello"] == 1 else "II", testo_ris(costo_b)],
 				"tipo": "scopri", "sito": sid, "sconto": sconto, "sconto_scoperta": sconto_scop})
 	return r
@@ -1085,7 +1136,9 @@ func _metti_oggetto(g: Dictionary, uid: String, dove: String) -> void:
 		"mano": g["mano"].append(uid)
 		"cima": g["mazzo"].push_front(uid)
 		"gioco": g["gioco"].append(uid)
-		_: g["mazzo"].append(uid)
+		_:
+			g["mazzo"].append(uid)
+			g["fondo"] = int(g.get("fondo", 0)) + 1
 
 func _r_dove_oggetto(d: Dictionary, o: Dictionary) -> void:
 	var g: Dictionary = s["giocatori"][_ultimo_g]

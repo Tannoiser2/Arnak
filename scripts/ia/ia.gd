@@ -20,44 +20,202 @@ var P := {
 }
 var livello := 2
 var rng := RandomNumberGenerator.new()
+var usa_rete := true          # falso: solo la valutazione a pesi (livello facile)
+var peso_avv := 0.5           # quanto conta danneggiare l'avversario più forte
+var profondita := 2           # quante azioni gratuite di fila si provano dopo l'azione principale
+var eps := 0.0                # esplorazione casuale (solo per generare partite d'addestramento)
 
 func _init(liv: int = 2) -> void:
 	livello = liv
+	profondita = min(liv, 2)
 	rng.randomize()
+	usa_rete = liv >= 2 and ReteValore.pronta()
+
+# --- sguardo in avanti (livello 3)
+var candidate := 4            # mosse migliori da approfondire
+var margine := 4.0            # mosse più lontane di così dalla migliore non si approfondiscono
+var mondi := 8                # futuri diversi simulati per ogni mossa
+var orizzonte := 8            # turni (di tutti i giocatori) giocati in ogni futuro
+var ms_max := 4000            # tempo massimo per decisione
+var _m: Motore
+var _l: Array = []
+var _stat: Array = []         # [somma, quanti, id, valore immediato]
+var _mondo := 0
+var _k := 0
+var _base: Motore
+var _usati := 0
+var _interna: IA
+
+## Prepara la decisione; poi si chiama pensa(ms) finché restituisce vero e si legge scelta().
+func inizia(m: Motore) -> void:
+	_m = m
+	_l = classifica_opzioni(m)
+	_stat = []
+	_mondo = 0
+	_k = 0
+	_usati = 0
+	_corrente = null
+	if livello < 3 or not usa_rete or _l.size() < 2 or m.richiesta()["gestore"] != "menu":
+		return
+	for x in _l.slice(0, candidate):
+		if x[0] > _l[0][0] - margine:
+			_stat.append([0.0, 0, x[1], x[0]])
+	if _stat.size() < 2:
+		_stat = []
+		return
+	if _interna == null:
+		_interna = IA.new(2)
+		_interna.profondita = 1
+		_interna.peso_avv = 0.0
+		_interna.rng.seed = rng.randi()
+
+## Simula futuri per al massimo ms millisecondi; vero quando la decisione è pronta.
+## Un futuro può restare a metà e riprendere alla chiamata dopo, così il gioco non si blocca.
+func pensa(ms: int) -> bool:
+	var t0 := Time.get_ticks_usec()
+	while _stat.size() > 1 and _mondo < mondi and _usati < ms_max * 1000:
+		var t1 := Time.get_ticks_usec()
+		if _corrente == null:
+			if _k == 0:
+				_base = _m.clona()
+				_base.nascondi(int(_m.richiesta()["giocatore"]), rng.randi())
+			_apri_futuro(_base, _stat[_k][2])
+		if _avanza_futuro():
+			var x: Array = _stat[_k]
+			x[0] += _valuta(_corrente, _f_gi)
+			x[1] += 1
+			_corrente = null
+			_k += 1
+			if _k >= _stat.size():
+				_k = 0
+				_mondo += 1
+				# a metà strada restano solo le due mosse più promettenti
+				if _mondo == mondi / 2 and _stat.size() > 2:
+					_stat.sort_custom(func(p, q): return _media(p) > _media(q))
+					_stat = _stat.slice(0, 2)
+		var ora := Time.get_ticks_usec()
+		_usati += ora - t1
+		if ora - t0 >= ms * 1000:
+			break
+	if _stat.size() < 2 or _mondo >= mondi or _usati >= ms_max * 1000:
+		_corrente = null
+		return true
+	return false
+
+## Media dei futuri, con la valutazione immediata che pesa come un futuro.
+func _media(x: Array) -> float:
+	return (x[0] + x[3]) / (x[1] + 1.0)
+
+func scelta() -> String:
+	if _stat.is_empty():
+		return _l[0][1]
+	var best: Array = _stat[0]
+	for x in _stat:
+		if _media(x) > _media(best):
+			best = x
+	return best[2]
+
+## Futuro: la mossa e poi i turni seguenti, miei e degli avversari.
+var _corrente: Motore
+var _f_gi := 0
+var _f_turni := 0
+var _f_turno := 0
+var _f_round := 0
+var _f_passi := 0
+
+func _apri_futuro(base: Motore, id: String) -> void:
+	_f_gi = base.richiesta()["giocatore"]
+	_corrente = base.clona()
+	_corrente.applica(id)
+	_f_turni = 0
+	_f_turno = _corrente.s["turno"]
+	_f_round = _corrente.s["round"]
+	_f_passi = 0
+
+## Una decisione in più; vero quando si è arrivati all'orizzonte.
+func _avanza_futuro() -> bool:
+	var c := _corrente
+	if c.s["finita"] or _f_passi >= 80:
+		return true
+	if c.richiesta()["gestore"] == "menu" and not c.s["azione_fatta"] \
+			and (int(c.s["turno"]) != _f_turno or int(c.s["round"]) != _f_round):
+		_f_turno = c.s["turno"]
+		_f_round = c.s["round"]
+		_f_turni += 1
+		if _f_turni >= orizzonte and _f_turno == _f_gi:
+			return true
+	c.applica(_interna.scegli(c))
+	_f_passi += 1
+	return c.s["finita"]
 
 ## Restituisce l'id dell'opzione scelta per la richiesta corrente del motore.
 func scegli(m: Motore) -> String:
+	if livello >= 3 and eps <= 0.0:
+		inizia(m)
+		while not pensa(100000):
+			pass
+		return scelta()
+	var l := classifica_opzioni(m)
+	if eps > 0.0 and l.size() > 1 and rng.randf() < eps:
+		return l[rng.randi() % min(4, l.size())][1]
+	return l[0][1]
+
+## Tutte le opzioni con la loro valutazione immediata, dalla migliore: [[valore, id], ...]
+func classifica_opzioni(m: Motore) -> Array:
 	var r := m.richiesta()
 	var opz: Array = r["opzioni"]
 	if opz.size() == 1:
-		return str(opz[0]["id"])
+		return [[0.0, str(opz[0]["id"])]]
 	var gi: int = r["giocatore"]
-	var migliore := ""
-	var best := -INF
-	var limite: int = 40 if livello >= 2 else 12
-	var candidati := opz.duplicate()
-	if candidati.size() > limite:
-		candidati.shuffle()
-		candidati = candidati.slice(0, limite)
-	for o in candidati:
-		if str(o["id"]) == "annulla":
+	var base := m.clona()
+	base.nascondi(gi, rng.randi())
+	var l := []
+	var visti := {}
+	for o in opz:
+		var id := str(o["id"])
+		if id == "annulla":
 			continue
-		var v := _valuta_opzione(m, gi, str(o["id"]), livello)
+		# carte uguali: basta valutarne una
+		var chiave: String = id.get_slice("#", 0)
+		if visti.has(chiave):
+			continue
+		visti[chiave] = true
+		var v := _valuta_opzione(base, gi, id, profondita)
 		if livello == 1:
 			v += rng.randf_range(-2.0, 2.0)
-		if str(o["id"]) in ["fine", "no"]:
+		if id in ["fine", "no"]:
 			v += 0.05
-		if v > best:
-			best = v
-			migliore = str(o["id"])
-	return migliore
+		l.append([v, id])
+	if l.is_empty():
+		return [[0.0, str(opz[0]["id"])]]
+	l.sort_custom(func(x, y): return x[0] > y[0])
+	return l
+
+func _valuta(m: Motore, gi: int) -> float:
+	if not usa_rete:
+		return _valuta_pesi(m, gi)
+	var mio: float
+	var alt := -INF
+	if m.s["finita"]:
+		mio = float(m.punteggio(m.s["giocatori"][gi])["totale"])
+	else:
+		mio = ReteValore.stima(ReteValore.tratti(m, gi))
+	if peso_avv <= 0.0:
+		return mio
+	if m.s.get("solo", false):
+		return mio
+	for i in m.s["n"]:
+		if i != gi:
+			if m.s["finita"]:
+				alt = max(alt, float(m.punteggio(m.s["giocatori"][i])["totale"]))
+			else:
+				alt = max(alt, ReteValore.stima(ReteValore.tratti(m, i)))
+	return mio - peso_avv * alt
 
 func _clona(m: Motore) -> Motore:
-	var c := Motore.new()
-	c.s = m.s.duplicate(true)
-	return c
+	return m.clona()
 
-func _valuta_opzione(m: Motore, gi: int, id: String, profondita: int) -> float:
+func _valuta_opzione(m: Motore, gi: int, id: String, prof: int) -> float:
 	var c := _clona(m)
 	var turno_iniziale: int = c.s["turno"]
 	var round_iniziale: int = c.s["round"]
@@ -70,14 +228,18 @@ func _valuta_opzione(m: Motore, gi: int, id: String, profondita: int) -> float:
 			break
 		if r["gestore"] == "menu":
 			# di nuovo al menu: se l'azione principale è fatta, valuta anche il proseguire
-			if profondita > 1 and c.s["azione_fatta"]:
+			if prof > 1 and c.s["azione_fatta"]:
 				var best := _valuta(c, gi)
 				for o in r["opzioni"]:
 					if o.get("gratis", false):
-						best = max(best, _valuta_opzione(c, gi, str(o["id"]), profondita - 1))
+						best = max(best, _valuta_opzione(c, gi, str(o["id"]), prof - 1))
 				return best
 			break
-		c.applica(_scelta_rapida(c, gi, r))
+		# pagamenti e scarti: regola fissa, senza simulare ogni carta (tanto poi si decide davvero)
+		if usa_rete and r["gestore"] in ["pagamento", "brucia"]:
+			c.applica(_euristica_immediata(c, gi, r))
+		else:
+			c.applica(_scelta_rapida(c, gi, r))
 		passi += 1
 	if c.s["round"] != round_iniziale and not c.s["finita"]:
 		pass
@@ -153,7 +315,7 @@ func _valore_carta(c: Dictionary, m: Motore) -> float:
 	return 0.5
 
 ## Funzione di valutazione dello stato dal punto di vista del giocatore gi.
-func _valuta(m: Motore, gi: int) -> float:
+func _valuta_pesi(m: Motore, gi: int) -> float:
 	var g: Dictionary = m.s["giocatori"][gi]
 	var p := m.punteggio(g)
 	var v: float = float(p["totale"])

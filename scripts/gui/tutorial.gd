@@ -15,7 +15,7 @@ func _carta_base(o: Dictionary, base: String) -> bool:
 func inizia(t) -> void:
 	tav = t
 	passi = [
-		{"t": "Benvenuto ad Arnak! Al centro c'è il tabellone: in alto la fila delle carte da comprare, sull'isola i siti dove mandare gli archeologi, a destra il percorso di ricerca che porta al Tempio Perduto. A destra vedi la plancia rifornimento, la tua plancia con le risorse e la tua mano.", "avanti": true},
+		{"t": "Benvenuto ad Arnak! Al centro c'è il tabellone: in alto la fila delle carte da comprare, sull'isola i siti dove mandare gli archeologi, a destra il percorso di ricerca che porta al Tempio Perduto. A destra vedi gli assistenti da reclutare, la tua plancia con le risorse e la tua mano.", "avanti": true},
 		{"t": "Le carte sono i comandi: toccale per usarle. Tieni premuta una carta (o passaci sopra col mouse) per vederla in grande. Gli elementi che puoi usare adesso sono bordati d'oro.", "avanti": true},
 		{"t": "Gioca una carta Esplorazione: ha il lampo, quindi è un'azione gratuita e non consuma l'azione principale. Ti dà una bussola.", "cond": func(o): return _carta_base(o, "0021")},
 		{"t": "Bene! Ora gioca un Finanziamento: anche questa è gratuita e ti dà una moneta.", "cond": func(o): return _carta_base(o, "0020")},

@@ -17,10 +17,16 @@ static func carica() -> void:
 	_caricati = true
 
 ## Definizione di una carta da un identificativo d'istanza "id#n" o da un id.
+static var _cache_uid: Dictionary = {}
 static func carta(uid: String) -> Dictionary:
+	if _cache_uid.has(uid):
+		return _cache_uid[uid]
 	carica()
-	var id := uid.get_slice("#", 0)
-	return _carte.get(id, {})
+	var c: Dictionary = _carte.get(uid.get_slice("#", 0), {})
+	if _cache_uid.size() > 20000:
+		_cache_uid.clear()
+	_cache_uid[uid] = c
+	return c
 
 static func tutte_le_carte() -> Dictionary:
 	carica()
@@ -38,11 +44,14 @@ static func lista(nome: String) -> Array:
 	carica()
 	return _tessere.get(nome, [])
 
+static var _cache_id: Dictionary = {}
 static func per_id(nome_lista: String, id: String) -> Dictionary:
-	for t in lista(nome_lista):
-		if t["id"] == id:
-			return t
-	return {}
+	if not _cache_id.has(nome_lista):
+		var d := {}
+		for t in lista(nome_lista):
+			d[t["id"]] = t
+		_cache_id[nome_lista] = d
+	return _cache_id[nome_lista].get(id, {})
 
 static func tabellone(lato: String = "uccello") -> Dictionary:
 	carica()
