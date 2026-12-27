@@ -163,6 +163,8 @@ func scegli(m: Motore) -> String:
 
 ## Tutte le opzioni con la loro valutazione immediata, dalla migliore: [[valore, id], ...]
 func classifica_opzioni(m: Motore) -> Array:
+	if usa_rete:
+		ReteValore.usa_lato(m.s["lato"])
 	var r := m.richiesta()
 	var opz: Array = r["opzioni"]
 	if opz.size() == 1:

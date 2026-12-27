@@ -11,15 +11,39 @@ static var _b2 := 0.0
 static var _nh := 0
 static var _caricata := false
 
+## Una rete per ogni tempio: data/ia_valore.json (Uccello) e data/ia_valore_<tempio>.json.
+static var _reti: Dictionary = {}
+static var _lato := ""
+
 static func carica(file: String = "res://data/ia_valore.json") -> bool:
 	if _caricata:
 		return _nh > 0
 	_caricata = true
 	if not FileAccess.file_exists(file):
 		return false
-	var d = JSON.parse_string(FileAccess.get_file_as_string(file))
-	imposta(d)
+	imposta(JSON.parse_string(FileAccess.get_file_as_string(file)))
+	_lato = "uccello"
+	_reti["uccello"] = [_w1, _b1, _w2, _b2, _nh]
 	return true
+
+## Passa alla rete del tempio in gioco (si chiama a ogni decisione, costa pochissimo).
+static func usa_lato(lato: String) -> void:
+	if _lato == "" or lato == _lato or not carica():
+		return
+	if not _reti.has(lato):
+		var f := "res://data/ia_valore_%s.json" % lato
+		if FileAccess.file_exists(f):
+			imposta(JSON.parse_string(FileAccess.get_file_as_string(f)))
+			_reti[lato] = [_w1, _b1, _w2, _b2, _nh]
+		else:
+			_reti[lato] = _reti["uccello"]
+	var r: Array = _reti[lato]
+	_w1 = r[0]
+	_b1 = r[1]
+	_w2 = r[2]
+	_b2 = r[3]
+	_nh = r[4]
+	_lato = lato
 
 static func imposta(d: Dictionary) -> void:
 	_caricata = true
@@ -265,4 +289,7 @@ static func tratti(m: Motore, gi: int) -> PackedFloat32Array:
 			x[b + k] = 2.0 if a["oro"] else 1.0
 			if not a["stanco"]:
 				x[b + k + 1] = 2.0 if a["oro"] else 1.0
+	# quale tempio si sta cercando: i percorsi hanno costi, premi e punti diversi
+	for l in ["uccello", "serpente", "scimmia", "lucertola"]:
+		x.append(1.0 if s["lato"] == l else 0.0)
 	return x
