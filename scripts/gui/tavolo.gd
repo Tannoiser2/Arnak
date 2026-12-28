@@ -1196,6 +1196,19 @@ func _nascondi_anteprima() -> void:
 	anteprima.visible = false
 
 # --------------------------------------------------------------------- fine partita
+## Salva il LOG della partita (per allenare la IA): nel browser lo scarica, altrove lo scrive nella cartella dell'utente.
+func _scarica_log() -> void:
+	var testo := JSON.stringify(m.log_partita(), " ")
+	var nome := "arnak_%s.json" % Time.get_datetime_string_from_system().replace(":", "-")
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(testo.to_utf8_buffer(), nome, "application/json")
+	else:
+		var f := FileAccess.open("user://" + nome, FileAccess.WRITE)
+		if f:
+			f.store_string(testo)
+			f.close()
+			OS.shell_open(ProjectSettings.globalize_path("user://"))
+
 func _mostra_finale() -> void:
 	var pc := PanelContainer.new()
 	pc.add_theme_stylebox_override("panel", Stile.riquadro(Stile.PERGAMENA, Stile.ORO, 16, 4))
@@ -1224,9 +1237,15 @@ func _mostra_finale() -> void:
 		griglia.add_child(Stile.etichetta(rg[0], 22, Stile.INCHIOSTRO, "medio"))
 		for k in chiavi:
 			griglia.add_child(Stile.etichetta(str(d.get(k, 0)), 22, Stile.INCHIOSTRO, "grassetto" if k == "totale" else "testo"))
+	var riga_p := HBoxContainer.new()
+	riga_p.add_theme_constant_override("separation", 16)
+	vb.add_child(riga_p)
+	var bl := Stile.pulsante("Scarica il log della partita", 24)
+	bl.pressed.connect(_scarica_log)
+	riga_p.add_child(bl)
 	var b := Stile.pulsante("Torna al menu", 24)
 	b.pressed.connect(func(): esci.emit())
-	vb.add_child(b)
+	riga_p.add_child(b)
 	add_child(pc)
 	pc.reset_size()
 	pc.position = (size - pc.size) / 2.0

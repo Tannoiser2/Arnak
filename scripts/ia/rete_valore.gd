@@ -32,6 +32,9 @@ static func usa_lato(lato: String) -> void:
 		return
 	if not _reti.has(lato):
 		var f := "res://data/ia_valore_%s.json" % lato
+		if not FileAccess.file_exists(f):
+			# gli altri templi usano la rete generale (quella dell'Uccello è allenata apposta per il suo percorso)
+			f = "res://data/ia_valore_altri.json"
 		if FileAccess.file_exists(f):
 			imposta(JSON.parse_string(FileAccess.get_file_as_string(f)))
 			_reti[lato] = [_w1, _b1, _w2, _b2, _nh]

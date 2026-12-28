@@ -61,6 +61,10 @@ func nuova_partita(opzioni: Dictionary) -> void:
 	s["log"] = []
 	s["finita"] = false
 	s["uid"] = 0
+	# registro per il LOG della partita (rigiocabile: opzioni, seme e scelte)
+	s["opzioni_partita"] = opzioni.duplicate(true)
+	s["opzioni_partita"]["seme"] = s["rng"]
+	s["mosse"] = []
 	var esp: Array = s["esp"]
 	var ok_esp = func(e: String) -> bool: return e == "base" or esp.has(e)
 	# --- mazzi
@@ -303,7 +307,7 @@ func clona() -> Motore:
 	var c := Motore.new()
 	for k in s:
 		var v = s[k]
-		if k == "log":
+		if k == "log" or k == "mosse" or k == "opzioni_partita":
 			c.s[k] = []
 		elif v is Dictionary or v is Array:
 			c.s[k] = v.duplicate(true)
@@ -894,6 +898,8 @@ func applica(id_opz) -> bool:
 		return false
 	s["richiesta"] = {}
 	_ultimo_g = int(r["giocatore"])
+	if s.has("mosse"):
+		s["mosse"].append([_ultimo_g, r["gestore"], str(id_opz)])
 	call("_r_" + r["gestore"], r["dati"], scelta)
 	_esegui()
 	return true
@@ -3712,6 +3718,15 @@ func _r_lavoro_squadra(d: Dictionary, o: Dictionary) -> void:
 	if uid != "" and (g["gioco"].has(uid) or g["mano"].has(uid)):
 		_esilia(g, uid)
 	_chiedi_rotella(_ultimo_g, g["rotelle_squadra"].duplicate(), "")
+
+## LOG completo della partita per addestrare la IA: opzioni, scelte, punteggi e registro testuale.
+func log_partita() -> Dictionary:
+	var fin := []
+	for g in s["giocatori"]:
+		fin.append({"nome": g["nome"], "ia": g["ia"], "capo": g["capo"], "colore": g["colore"], "punti": punteggio(g),
+			"lente": g["lente"], "quaderno": g["quaderno"]})
+	return {"gioco": "arnak", "versione": 1, "lato": s["lato"], "espansioni": s["esp"], "opzioni": s.get("opzioni_partita", {}),
+		"mosse": s.get("mosse", []), "finale": fin, "diario": s["log"]}
 
 # --------------------------------------------------------------------- punteggio
 func punteggio(g: Dictionary) -> Dictionary:
