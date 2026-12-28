@@ -1798,6 +1798,27 @@
    "img_oro": "res://assets/tessere/Assistants_Missing_Expedition_retro/carta_4.webp",
    "esp": "spedizione",
    "principale": false
+  },
+  {
+   "id": "rusty",
+   "nome": "Rusty",
+   "argento": [
+    {
+     "speciale": "ingranaggio",
+     "tipo": "argento"
+    }
+   ],
+   "oro": [
+    {
+     "speciale": "ingranaggio",
+     "tipo": "oro"
+    }
+   ],
+   "img": "res://assets/tessere/Misc_Tokens/rusty.webp",
+   "img_oro": "res://assets/tessere/Misc_Tokens/rusty_oro.webp",
+   "esp": "capo_meccanica",
+   "principale": false,
+   "fisso": true
   }
  ],
  "siti1": [
@@ -2328,7 +2349,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "bc2",
@@ -2353,7 +2374,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_2.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "bc3",
@@ -2363,7 +2384,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_3.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "bc4",
@@ -2373,7 +2394,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_4.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "bc5",
@@ -2383,7 +2404,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_5.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "bc6",
@@ -2393,7 +2414,7 @@
     }
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_6.webp",
-   "esp": "capi"
+   "esp": "sentieri"
   },
   {
    "id": "b01",
@@ -2592,118 +2613,6 @@
    ],
    "img": "res://assets/tessere/Research_Bonus_Tiles/Custom_Tile_24.webp",
    "esp": "base"
-  },
-  {
-   "id": "bt1",
-   "effetto": [
-    {
-     "g": {
-      "moneta": 1
-     }
-    },
-    {
-     "speciale": "usa_idolo_scoperto"
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt2",
-   "effetto": [
-    {
-     "pesca_fondo": 1
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_2.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt3",
-   "effetto": [
-    {
-     "pesca": 1
-    },
-    {
-     "viaggio": [
-      "stivale"
-     ]
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_3.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt4",
-   "effetto": [
-    {
-     "g": {
-      "bussola": 1
-     }
-    },
-    {
-     "migliora": 1
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_4.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt5",
-   "effetto": [
-    {
-     "g": {
-      "tavoletta": 1
-     }
-    },
-    {
-     "viaggio": [
-      "aereo"
-     ]
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_5.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt6",
-   "effetto": [
-    {
-     "g": {
-      "bussola": 1,
-      "tavoletta": 1
-     }
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_6.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt7",
-   "effetto": [
-    {
-     "esilia": 1
-    },
-    {
-     "g": {
-      "tavoletta": 1
-     }
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_7.webp",
-   "esp": "sentieri"
-  },
-  {
-   "id": "bt8",
-   "effetto": [
-    {
-     "g": {
-      "freccia": 1
-     }
-    }
-   ],
-   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_8.webp",
-   "esp": "sentieri"
   }
  ],
  "tabellone": {
@@ -9158,6 +9067,119 @@
    ],
    "img": "res://assets/plance/mistico.webp",
    "descrizione": "Le Paure esiliate vanno nella sua pila dei rituali e non tolgono punti. Ogni round pesca una Paura in più. Con 2, 3 o 4 Paure compie potenti rituali."
+  },
+  "giornalista": {
+   "nome": "Giornalista",
+   "archeologi": 2,
+   "slot_punti": [
+    2,
+    3,
+    4,
+    0,
+    0
+   ],
+   "blu": [
+    2,
+    3,
+    4
+   ],
+   "paura_slot": [],
+   "slot_chiusi": [
+    3,
+    4
+   ],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "tavoletta": 1
+      }
+     },
+     {
+      "viaggio": [
+       "aereo"
+      ]
+     }
+    ]
+   ],
+   "img": "res://assets/plance/giornalista.webp",
+   "esp": "spedizione",
+   "descrizione": "Scrive articoli sui siti dove ha un archeologo (azione gratuita pagando un simbolo viaggio del sito) e li pubblica sui due giornali per ottenerne le azioni. Il suo quaderno può salire una riga sopra la lente."
+  },
+  "meccanica": {
+   "nome": "Meccanica",
+   "archeologi": 2,
+   "slot_punti": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "blu": [
+    2,
+    3
+   ],
+   "paura_slot": [],
+   "opzioni_blu": [
+    [
+     {
+      "g": {
+       "moneta": 1,
+       "bussola": 1
+      }
+     },
+     {
+      "speciale": "ingranaggio",
+      "tipo": "argento"
+     }
+    ]
+   ],
+   "img": "res://assets/plance/meccanica.webp",
+   "esp": "spedizione",
+   "ruota": "res://assets/plance/ruota_meccanica.webp",
+   "argento": [
+    {
+     "nome": "moneta",
+     "effetto": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ]
+    },
+    {
+     "nome": "barca",
+     "effetto": [
+      {
+       "viaggio": [
+        "barca"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "bussola",
+     "effetto": [
+      {
+       "g": {
+        "bussola": 1
+       }
+      }
+     ]
+    },
+    {
+     "nome": "auto",
+     "effetto": [
+      {
+       "viaggio": [
+        "auto"
+       ]
+      }
+     ]
+    }
+   ],
+   "descrizione": "Costruisce una grande macchina: ogni ingranaggio la fa ruotare e dà l'effetto delle rotelle che finiscono a destra. Nei round I, III e V aggiunge una rotella d'oro; dal round III ha la scimmietta Rusty."
   }
  },
  "rituali": [
@@ -9195,6 +9217,685 @@
      "sconfiggi": {
       "gratis": true,
       "solo_mio_sito": true
+     }
+    }
+   ]
+  }
+ ],
+ "giornali": {
+  "g1": {
+   "fronte": {
+    "img": "res://assets/tessere/Newspapers/fronte/carta.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 1
+         }
+        },
+        {
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "speciale": "ricarica_dono"
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "brucia": 1
+        },
+        {
+         "g": {
+          "gioiello": 1
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "scambio": {
+          "paga": {
+           "bussola": 1
+          },
+          "poi": [
+           {
+            "sconfiggi": {
+             "gratis": true,
+             "solo_mio_sito": true
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   },
+   "retro": {
+    "img": "res://assets/tessere/Newspapers/retro/carta.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "moneta": 1
+         }
+        },
+        {
+         "viaggio": [
+          "stivale"
+         ]
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 1
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "speciale": "ricarica_dono"
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "speciale": "spendi_dono",
+         "poi": [
+          {
+           "g": {
+            "gioiello": 1
+           }
+          }
+         ]
+        }
+       ],
+       "gratis": false
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "paga_viaggio_per": {
+          "paga": [
+           "stivale"
+          ],
+          "poi": [
+           {
+            "sconfiggi": {
+             "gratis": true,
+             "solo_mio_sito": true
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   }
+  },
+  "g2": {
+   "fronte": {
+    "img": "res://assets/tessere/Newspapers/fronte/carta_2.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "esilia": 1
+        },
+        {
+         "esilia": 1
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "oggetto",
+          "sconto": {
+           "moneta": 1
+          }
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "migliora": 1
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "pesca_fondo": 1
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "tavoletta": 3
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   },
+   "retro": {
+    "img": "res://assets/tessere/Newspapers/retro/carta_2.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "oggetto",
+          "sconto": {
+           "moneta": 2
+          }
+         }
+        }
+       ],
+       "gratis": false
+      },
+      {
+       "effetto": [
+        {
+         "esilia": 1
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "pesca": 1
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "migliora": 1
+        },
+        {
+         "migliora": 1
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "gioiello": 1
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   }
+  },
+  "g3": {
+   "fronte": {
+    "img": "res://assets/tessere/Newspapers/fronte/carta_3.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "pesca_fondo": 1
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "brucia": 1
+        },
+        {
+         "g": {
+          "freccia": 1
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 1
+         }
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "tavoletta": 2
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "artefatto",
+          "sconto": {
+           "bussola": 2
+          }
+         }
+        },
+        {
+         "pesca": 1
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   },
+   "retro": {
+    "img": "res://assets/tessere/Newspapers/retro/carta_3.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "freccia": 1
+         }
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "tavoletta": 1
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "pesca": 1
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "in_cima": 1
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "artefatto",
+          "sconto": {
+           "bussola": 3
+          }
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   }
+  },
+  "g4": {
+   "fronte": {
+    "img": "res://assets/tessere/Newspapers/fronte/carta_4.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "moneta": 1,
+          "tavoletta": 1
+         }
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 1
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "speciale": "usa_idolo_scoperto"
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "artefatto",
+          "sconto": {
+           "bussola": 1
+          }
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 1,
+          "freccia": 1
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   },
+   "retro": {
+    "img": "res://assets/tessere/Newspapers/retro/carta_4.webp",
+    "righe": [
+     [
+      {
+       "effetto": [
+        {
+         "g": {
+          "moneta": 1
+         }
+        },
+        {
+         "speciale": "usa_idolo_scoperto"
+        }
+       ],
+       "gratis": true
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "tavoletta": 1
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "compra": {
+          "tipo": "artefatto",
+          "sconto": {
+           "bussola": 1
+          }
+         }
+        }
+       ],
+       "gratis": false
+      },
+      {
+       "effetto": [
+        {
+         "g": {
+          "bussola": 2
+         }
+        }
+       ],
+       "gratis": true
+      }
+     ],
+     [
+      {
+       "effetto": [
+        {
+         "scambio": {
+          "paga": {
+           "bussola": 1
+          },
+          "poi": [
+           {
+            "g": {
+             "freccia": 2
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "gratis": false
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "articoli": [
+  "res://assets/tessere/Articoli/articolo_1.webp",
+  "res://assets/tessere/Articoli/articolo_2.webp",
+  "res://assets/tessere/Articoli/articolo_3.webp",
+  "res://assets/tessere/Articoli/articolo_4.webp",
+  "res://assets/tessere/Articoli/articolo_5.webp",
+  "res://assets/tessere/Articoli/articolo_6.webp",
+  "res://assets/tessere/Articoli/articolo_7.webp",
+  "res://assets/tessere/Articoli/articolo_8.webp",
+  "res://assets/tessere/Articoli/articolo_9.webp",
+  "res://assets/tessere/Articoli/articolo_10.webp",
+  "res://assets/tessere/Articoli/articolo_11.webp",
+  "res://assets/tessere/Articoli/articolo_12.webp",
+  "res://assets/tessere/Articoli/articolo_13.webp",
+  "res://assets/tessere/Articoli/articolo_14.webp",
+  "res://assets/tessere/Articoli/articolo_15.webp"
+ ],
+ "rotelle": [
+  {
+   "id": "r1",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta.webp",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "speciale": "usa_idolo_scoperto"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_2.webp",
+   "effetto": [
+    {
+     "pesca_fondo": 1
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_3.webp",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "viaggio": [
+      "stivale"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_4.webp",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "migliora": 1
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_5.webp",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    },
+    {
+     "viaggio": [
+      "aereo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_6.webp",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1,
+      "tavoletta": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "r7",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_7.webp",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "img": "res://assets/tessere/Misc_Tokens/Deck/carta_8.webp",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
      }
     }
    ]

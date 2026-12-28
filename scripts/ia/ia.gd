@@ -202,7 +202,7 @@ func _valuta(m: Motore, gi: int) -> float:
 	if m.s["finita"]:
 		mio = float(m.punteggio(m.s["giocatori"][gi])["totale"])
 	else:
-		mio = ReteValore.stima(ReteValore.tratti(m, gi))
+		mio = ReteValore.stima(ReteValore.tratti(m, gi)) + valore_capo(m, gi)
 	if peso_avv <= 0.0:
 		return mio
 	if m.s.get("solo", false):
@@ -212,7 +212,7 @@ func _valuta(m: Motore, gi: int) -> float:
 			if m.s["finita"]:
 				alt = max(alt, float(m.punteggio(m.s["giocatori"][i])["totale"]))
 			else:
-				alt = max(alt, ReteValore.stima(ReteValore.tratti(m, i)))
+				alt = max(alt, ReteValore.stima(ReteValore.tratti(m, i)) + valore_capo(m, i))
 	return mio - peso_avv * alt
 
 func _clona(m: Motore) -> Motore:
@@ -404,8 +404,27 @@ func _valuta_pesi(m: Motore, gi: int) -> float:
 	for sid in m.s["siti"]:
 		if int(m.s["siti"][sid].get("scopritore", -1)) == gi:
 			v += P["scoperta"] * futuro
+	v += valore_capo(m, gi)
 	# confronto con gli avversari
 	v -= _miglior_avversario(m, gi) * P["avversario"]
+	return v
+
+## Valore delle risorse dei capi che la rete non conosce (articoli, rotelle d'oro, spazi blu aperti).
+static func valore_capo(m: Motore, gi: int) -> float:
+	var g: Dictionary = m.s["giocatori"][gi]
+	if m.s["finita"]:
+		return 0.0
+	var round_rim: float = 6.0 - float(m.s["round"])
+	var futuro: float = clamp(round_rim / 5.0, 0.0, 1.0)
+	var v := 0.0
+	match g["capo"]:
+		"giornalista":
+			# un articolo è un'azione pronta da pubblicare; scriverne fa crescere Cronaca
+			v += float(g["articoli"]) * (1.2 + 0.8 * futuro)
+			v += float(g["scritti"]) * 0.3 * futuro
+			v += float(2 - g["slot_chiusi"].size()) * 1.5 * futuro
+		"meccanica":
+			v += float(m.rotelle_oro(g)) * 2.0 * futuro
 	return v
 
 func _miglior_avversario(m: Motore, gi: int) -> float:

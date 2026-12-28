@@ -235,7 +235,9 @@ func nuova_partita(opzioni: Dictionary) -> void:
 			"spuntini": 0, "siti_spuntino": [], "rituali": 0, "specialista": false,
 			"guardiani": [], "assistenti": [], "lente": {"r": 0, "c": -1}, "quaderno": {"r": 0, "c": -1},
 			"tempio_pos": -1, "templi": [], "passato": false, "lanterna": {"r": -1, "c": 0}, "gufi": 0, "slot_gufo": [], "oscure": 0, "viaggio": [], "flag": {}, "tessere_paura": 0,
-			"esiliate": 0})
+			"esiliate": 0, "articoli": 0, "scritti": 0, "speciali": 0, "giornali": [],
+			"slot_chiusi": _dati_capo(g.get("capo", "")).get("slot_chiusi", []).map(func(x): return int(x)),
+			"macchina": {"rot": 0, "oro": [null, null, null, null]}, "rotelle_round": {}, "rotelle_squadra": []})
 	for g in s["giocatori"]:
 		if g["capo"] == "baronessa":
 			for u in g["mazzo"]:
@@ -243,6 +245,10 @@ func nuova_partita(opzioni: Dictionary) -> void:
 					g["mazzo"].erase(u)
 					g["mano"].append(u)
 					break
+		if g["capo"] == "giornalista":
+			_prepara_giornalista(g, ngioc)
+		if g["capo"] == "meccanica":
+			_prepara_meccanica(g)
 		if g["capo"] == "professore":
 			for k in 3:
 				if s["pile"]["artefatti"].size() > 0:
@@ -563,6 +569,13 @@ func _inizio_round(g: Dictionary) -> void:
 				g["valigetta"]["bussola" if r % 2 == 0 else "tavoletta"] += 1
 		"esploratrice":
 			g["spuntini"] = 0
+		"meccanica":
+			if r == 3 and not g["assistenti"].any(func(a): return a["id"] == "rusty"):
+				g["assistenti"].append({"id": "rusty", "oro": false, "stanco": false})
+				_log("%s riceve la scimmietta Rusty." % g["nome"])
+			if g["rotelle_round"].has(str(r)):
+				_spingi([{"speciale": "_nuova_rotella", "coppia": g["rotelle_round"][str(r)]}], {"g": indice(g)})
+				g["rotelle_round"].erase(str(r))
 
 func spuntini_disponibili(g: Dictionary) -> int:
 	if g["capo"] != "esploratrice":
@@ -993,7 +1006,7 @@ func _menu() -> void:
 			opz.append({"id": "a:%d" % k, "testo": "Usa assistente %s" % da["nome"], "tipo": "assistente", "indice": k,
 				"gratis": not da.get("principale", false)})
 	# idoli negli spazi
-	if g["idoli"].size() > 0 and (g["slot"].has(null) or slot_gufo_liberi(g) > 0):
+	if g["idoli"].size() > 0 and (slot_libero(g) or slot_gufo_liberi(g) > 0):
 		opz.append({"id": "idolo", "testo": "Metti un idolo in uno spazio della plancia", "tipo": "idolo", "gratis": true})
 	# doni dei guardiani
 	for k in g["guardiani"].size():
@@ -1005,6 +1018,9 @@ func _menu() -> void:
 		opz.append({"id": "specialista", "testo": "Chiama uno specialista (lato argento di un assistente della plancia rifornimento)", "tipo": "capo"})
 	if g["capo"] == "falconiera" and int(g["aquila"]) > 0:
 		opz.append({"id": "aquila", "testo": "Richiama l'aquila (casella %d)" % g["aquila"], "tipo": "capo", "gratis": true})
+	if g["capo"] == "giornalista":
+		opz.append_array(opzioni_articoli(g))
+		opz.append_array(opzioni_pubblica(g, principale_ok))
 	if principale_ok:
 		opz.append_array(opzioni_scava(g, []))
 		opz.append_array(opzioni_scopri(g, [], {}))
@@ -1103,6 +1119,11 @@ func _r_menu(_d: Dictionary, o: Dictionary) -> void:
 				_chiedi_assistente_rifornimento(gi, "argento", 1, [])
 			elif id == "aquila":
 				_chiedi_aquila(gi)
+			elif id.begins_with("articolo:"):
+				var ic: String = id.get_slice(":", 2)
+				_avvia_pagamento(gi, [ic], [{"speciale": "_scrivi_articolo", "sito": id.get_slice(":", 1)}], {"g": gi}, "Scrivi l'articolo")
+			elif id.begins_with("pubblica:"):
+				_pubblica(gi, int(id.get_slice(":", 1)), int(id.get_slice(":", 2)), int(id.get_slice(":", 3)))
 		"passa":
 			s["azione_fatta"] = true
 			g["passato"] = true
@@ -1161,7 +1182,12 @@ func opzioni_scopri(g: Dictionary, sconto: Array, sconto_scop: Dictionary) -> Ar
 		if s["pile"][pila].is_empty():
 			continue
 		var costo_b: Dictionary = _sconta(costo_scoperta(sid), sconto_scop)
-		if not ha_risorse(g, costo_b):
+		var con_spuntino: Dictionary = costo_b.duplicate()
+		if archeologi_liberi(g) == 0:
+			# l'Esploratrice riusa l'archeologo con uno spuntino: il terzo costa una bussola
+			for k in costo_spuntino(g):
+				con_spuntino[k] = int(con_spuntino.get(k, 0)) + int(costo_spuntino(g)[k])
+		if not ha_risorse(g, con_spuntino):
 			continue
 		var costo := _sconta_icone(costo_spazio(sid, 0), sconto)
 		if puo_pagare_viaggio(g, costo, 0, pool):
@@ -1272,7 +1298,7 @@ func passi_ricerca(g: Dictionary, seg: String) -> Array:
 	if seg == "lente" and pos.has("pass") or seg == "lanterna" and r < 0:
 		return []
 	var nuova := riga_dopo(g, seg)
-	if seg == "quaderno" and nuova > riga_esploratori(g):
+	if seg == "quaderno" and nuova > riga_esploratori(g) + (1 if g["capo"] == "giornalista" else 0):
 		return []
 	if nuova > righe:
 		return [] if seg == "quaderno" or tab["tempio"].get("senza_arrivo", false) else [[-1, 0]]
@@ -1742,14 +1768,14 @@ func _chiedi_slot_idolo(gi: int) -> void:
 	var dc := _dati_capo(g["capo"])
 	var liberi := []
 	for k in g["slot"].size():
-		if g["slot"][k] == null:
+		if g["slot"][k] == null and not g.get("slot_chiusi", []).has(k):
 			liberi.append(k)
 	if dc.is_empty():
 		liberi = liberi.slice(0, 1)
 	var opzioni: Array = Dati.tessere()["slot_idolo"]["opzioni"]
 	for k in liberi:
-		var blu: bool = dc.get("blu", []).has(k)
-		var paura: bool = dc.get("paura_slot", []).has(k)
+		var blu: bool = _ha_int(dc.get("blu", []), k)
+		var paura: bool = _ha_int(dc.get("paura_slot", []), k)
 		var tutte: Array = opzioni + (dc.get("opzioni_blu", []) if blu else [])
 		for i in tutte.size():
 			opz.append({"id": "%d:%d" % [k, i], "testo": "Spazio %d%s%s: %s" % [k + 1, " (blu)" if blu else "", " (prendi una Paura)" if paura else "", testo_effetto(tutte[i])], "slot": k})
@@ -1774,10 +1800,10 @@ func _r_slot_idolo(d: Dictionary, o: Dictionary) -> void:
 	var k := int(str(o["id"]).get_slice(":", 0))
 	var i := int(str(o["id"]).get_slice(":", 1))
 	var dc := _dati_capo(g["capo"])
-	var tutte: Array = Dati.tessere()["slot_idolo"]["opzioni"] + (dc.get("opzioni_blu", []) if dc.get("blu", []).has(k) else [])
+	var tutte: Array = Dati.tessere()["slot_idolo"]["opzioni"] + (dc.get("opzioni_blu", []) if _ha_int(dc.get("blu", []), k) else [])
 	var id: String = g["idoli"].pop_back()
 	g["slot"][k] = id
-	if dc.get("paura_slot", []).has(k):
+	if _ha_int(dc.get("paura_slot", []), k):
 		_prendi_paura(g)
 	_spingi(tutte[i], {"g": _ultimo_g})
 
@@ -2546,7 +2572,7 @@ func _erutta(sid: String) -> void:
 
 func _chiedi_nuovo_assistente(gi: int) -> void:
 	var g: Dictionary = s["giocatori"][gi]
-	if g["assistenti"].size() >= 2:
+	if n_assistenti(g) >= 2:
 		return
 	var opz := []
 	for k in 3:
@@ -2583,7 +2609,7 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 	match p["speciale"]:
 		"assistente_nuovo_o_oro":
 			var oro: bool = g["assistenti"].any(func(a): return not a["oro"])
-			var nuovo: bool = g["assistenti"].size() < 2 and s["assistenti"].any(func(x): return x.size() > 0)
+			var nuovo: bool = n_assistenti(g) < 2 and s["assistenti"].any(func(x): return x.size() > 0)
 			if nuovo and oro:
 				_spingi([{"o": [[{"assistente_nuovo": 1}], [{"migliora_assistente": 1}]]}], {"g": gi})
 			elif nuovo:
@@ -2777,6 +2803,39 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 					for b in range(a + 1, l1.size()):
 						opz.append({"id": "%s:%s" % [l1[a], l1[b]], "testo": "Scambia %s e %s" % [nome_sito(l1[a]), nome_sito(l1[b])]})
 				_chiedi(gi, "Scambia due tessere sito di livello I, poi attivane una", opz, "pietre_passaggio")
+		"ingranaggio":
+			_ingranaggio(gi, str(p.get("tipo", "argento")))
+		"_nuova_rotella":
+			_chiedi_rotella(gi, p["coppia"], "")
+		"lavoro_squadra":
+			var opz := [{"id": "arg", "testo": "Ingranaggio d'argento: fai ruotare la macchina"}]
+			if g["assistenti"].size() >= 3 and g["rotelle_squadra"].size() > 0 and g["macchina"]["oro"].has(null):
+				opz.append({"id": "esilia", "testo": "Esilia questa carta per aggiungere una rotella d'oro della coppia di riserva"})
+			if opz.size() == 1:
+				_ingranaggio(gi, "argento")
+			else:
+				_chiedi(gi, "Lavoro di Squadra", opz, "lavoro_squadra", {"carta": str(ctx.get("carta", ""))})
+		"inchiesta":
+			if int(g["speciali"]) > 0 and puo_pagare_viaggio(g, ["aereo"]):
+				_chiedi(gi, "Paghi un Aereo per scrivere un articolo di approfondimento?", [{"id": "si", "testo": "Sì, scrivi un articolo di approfondimento (%d rimasti)" % g["speciali"]}, {"id": "no", "testo": "No"}], "inchiesta")
+		"_scrivi_speciale":
+			g["speciali"] -= 1
+			g["articoli"] += 1
+			g["scritti"] += 1
+			_log("%s scrive un articolo di approfondimento." % g["nome"])
+		"_scrivi_articolo":
+			s["articoli"].erase(p["sito"])
+			g["articoli"] += 1
+			g["scritti"] += 1
+			_log("%s scrive l'articolo del sito %s." % [g["nome"], nome_sito(p["sito"])])
+		"intervista":
+			var opz := []
+			for k in 3:
+				if s["assistenti"][k].size() >= 2:
+					opz.append({"id": "%d" % k, "testo": "Metti in fondo alla pila %s" % Dati.per_id("assistenti", s["assistenti"][k][0])["nome"], "pila": k})
+			if opz.size() > 0:
+				opz.append({"id": "no", "testo": "Nessuno"})
+				_chiedi(gi, "Intervista: sposta un assistente in fondo alla sua pila", opz, "intervista")
 		"usa_idolo_scoperto":
 			var opz := []
 			for sid in s["siti"]:
@@ -2789,7 +2848,7 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 				_chiedi(gi, "Usa l'effetto di un idolo scoperto sul tabellone", opz, "usa_idolo")
 		"riscatta_assistente":
 			var opz := []
-			if g["assistenti"].size() < 2:
+			if n_assistenti(g) < 2:
 				for id in s["soccorso"]:
 					var a := Dati.per_id("assistenti", id)
 					opz.append({"id": id, "testo": "%s: %s" % [a["nome"], testo_effetto(a["argento"])], "soccorso": id})
@@ -2853,9 +2912,11 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 		"scambia_assistente":
 			var opz := []
 			for k in g["assistenti"].size():
+				if Dati.per_id("assistenti", g["assistenti"][k]["id"]).get("fisso", false):
+					continue
 				for pk in 3:
 					if s["assistenti"][pk].size() > 0:
-						opz.append({"id": "%d:%d" % [k, pk], "testo": "%s ↔ %s" % [Dati.per_id("assistenti", g["assistenti"][k]["id"])["nome"], Dati.per_id("assistenti", s["assistenti"][pk][0])["nome"]]})
+						opz.append({"id": "%d:%d" % [k, pk], "testo": "%s con %s" % [Dati.per_id("assistenti", g["assistenti"][k]["id"])["nome"], Dati.per_id("assistenti", s["assistenti"][pk][0])["nome"]]})
 			if opz.size() > 0:
 				opz.append({"id": "no", "testo": "Nessuno scambio"})
 				_chiedi(gi, "Scambia un assistente", opz, "scambia_assistente")
@@ -2930,6 +2991,8 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 			match p["conta"]:
 				"archeologi_piazzati": n = archeologi_piazzati(g)
 				"guardiani_sconfitti": n = g["guardiani"].size()
+				"rotelle_oro": n = rotelle_oro(g)
+				"articoli_scritti": n = int(g.get("scritti", 0))
 				"oggetti_in_gioco":
 					for u in g["gioco"]:
 						if Dati.carta(u)["tipo"] == "oggetto":
@@ -3252,8 +3315,209 @@ func testo_effetto(eff: Array) -> String:
 		elif q.has("sconfiggi"):
 			p.append("sconfiggi un guardiano gratis")
 		elif q.has("speciale"):
-			p.append(str(q["speciale"]).replace("_", " "))
+			if q["speciale"] == "ingranaggio":
+				p.append("ingranaggio d'%s" % ("oro" if q.get("tipo", "") == "oro" else "argento"))
+			else:
+				p.append(TESTI_SPECIALI.get(q["speciale"], str(q["speciale"]).replace("_", " ")))
 	return ", ".join(p).capitalize().substr(0, 1) + ", ".join(p).substr(1) if p.size() > 0 else "nessun effetto"
+
+
+# --------------------------------------------------------------------- Giornalista
+func _prepara_giornalista(g: Dictionary, ngioc: int) -> void:
+	g["speciali"] = 3 if ngioc == 2 and not s["solo"] else 2
+	var ids: Array = Dati.tessere()["giornali"].keys()
+	_mescola(ids)
+	g["giornali"] = []
+	for k in 2:
+		g["giornali"].append({"id": ids[k], "lato": "fronte" if _randi(2) == 0 else "retro", "pub": [[false, false], [false, false], [false]]})
+	if not s.has("articoli") or s["articoli"].is_empty():
+		s["articoli"] = {}
+		var tab := Dati.tabellone(s["lato"])
+		var k := 0
+		for lst in [tab["livello1"], tab["livello2"]]:
+			for c in lst:
+				s["articoli"][c["id"]] = k % Dati.tessere()["articoli"].size()
+				k += 1
+
+func azione_giornale(g: Dictionary, t: int, r: int, c: int) -> Dictionary:
+	var gg: Dictionary = g["giornali"][t]
+	return Dati.tessere()["giornali"][gg["id"]][gg["lato"]]["righe"][r][c]
+
+func riga_giornale_aperta(g: Dictionary, t: int, r: int) -> bool:
+	return r == 0 or not g["giornali"][t]["pub"][r - 1].has(false)
+
+func opzioni_articoli(g: Dictionary) -> Array:
+	var opz := []
+	var gi := indice(g)
+	for sid in siti_occupati_da(gi):
+		if not s.get("articoli", {}).has(sid):
+			continue
+		var visti := []
+		for ic in costo_spazio(sid, 0):
+			if visti.has(ic):
+				continue
+			visti.append(ic)
+			if puo_pagare_viaggio(g, [ic]):
+				opz.append({"id": "articolo:%s:%s" % [sid, ic], "testo": "Scrivi l'articolo del sito %s pagando un %s" % [nome_sito(sid), NOMI_VIAGGIO.get(ic, ic)], "tipo": "capo", "gratis": true, "art_sito": sid})
+	return opz
+
+const TESTI_SPECIALI := {"usa_idolo_scoperto": "usa l'effetto di un idolo ancora sul tabellone",
+	"ricarica_dono": "rendi di nuovo usabile il dono di un guardiano", "spendi_dono": "gira il dono di un guardiano",
+	"lavoro_squadra": "ingranaggio d'argento oppure una rotella d'oro", "inchiesta": "articolo di approfondimento pagando un Aereo",
+	"intervista": "sposta in fondo un assistente della plancia rifornimento"}
+const NOMI_VIAGGIO := {"stivale": "Stivale", "auto": "Auto", "barca": "Barca", "aereo": "Aereo"}
+
+func opzioni_pubblica(g: Dictionary, principale_ok: bool) -> Array:
+	var opz := []
+	if int(g["articoli"]) <= 0:
+		return opz
+	for t in g["giornali"].size():
+		for r in 3:
+			if not riga_giornale_aperta(g, t, r):
+				continue
+			var pub: Array = g["giornali"][t]["pub"][r]
+			for c in pub.size():
+				if pub[c]:
+					continue
+				var a := azione_giornale(g, t, r, c)
+				var gratis: bool = a["gratis"]
+				if not gratis and not principale_ok:
+					continue
+				if not _effetto_usabile(g, a["effetto"]):
+					continue
+				opz.append({"id": "pubblica:%d:%d:%d" % [t, r, c], "testo": "Pubblica un articolo (giornale %d, %s): %s%s" % [t + 1, ["riga in alto", "riga centrale", "riga in basso"][r], testo_effetto(a["effetto"]), "" if gratis else " (azione principale)"], "tipo": "capo", "gratis": gratis})
+	return opz
+
+func _pubblica(gi: int, t: int, r: int, c: int) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var a := azione_giornale(g, t, r, c)
+	var principale: bool = not s["azione_fatta"]
+	if not a["gratis"]:
+		s["azione_fatta"] = true
+	g["giornali"][t]["pub"][r][c] = true
+	g["articoli"] -= 1
+	_log("%s pubblica un articolo: %s." % [g["nome"], testo_effetto(a["effetto"])])
+	for riga in 2:
+		var k: int = 3 + riga
+		if g["slot_chiusi"].has(k) and g["giornali"].all(func(x): return not x["pub"][riga].has(false)):
+			g["slot_chiusi"].erase(k)
+			_log("%s completa la %s dei giornali: si apre uno spazio idolo blu." % [g["nome"], "prima riga" if riga == 0 else "riga centrale"])
+	_spingi(a["effetto"], {"g": gi, "principale": principale})
+
+## I numeri letti dal JSON sono decimali: confronto per valore intero.
+func _ha_int(a: Array, k: int) -> bool:
+	return a.any(func(x): return int(x) == k)
+
+func slot_libero(g: Dictionary) -> bool:
+	for k in g["slot"].size():
+		if g["slot"][k] == null and not g.get("slot_chiusi", []).has(k):
+			return true
+	return false
+
+func _r_inchiesta(_d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "si":
+		_avvia_pagamento(_ultimo_g, ["aereo"], [{"speciale": "_scrivi_speciale"}], {"g": _ultimo_g}, "Articolo di approfondimento")
+
+func _r_intervista(_d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "no":
+		return
+	var pila: Array = s["assistenti"][int(o["pila"])]
+	pila.append(pila.pop_front())
+	_log("%s intervista un assistente: va in fondo alla sua pila." % s["giocatori"][_ultimo_g]["nome"])
+
+# --------------------------------------------------------------------- Meccanica
+func _prepara_meccanica(g: Dictionary) -> void:
+	var ids := []
+	for r in Dati.tessere()["rotelle"]:
+		ids.append(r["id"])
+	_mescola(ids)
+	g["rotelle_squadra"] = ids.slice(0, 2)
+	g["rotelle_round"] = {"1": ids.slice(2, 4), "3": ids.slice(4, 6), "5": ids.slice(6, 8)}
+	g["macchina"] = {"rot": 0, "oro": [null, null, null, null]}
+
+func rotella(id: String) -> Dictionary:
+	for r in Dati.tessere()["rotelle"]:
+		if r["id"] == id:
+			return r
+	return {}
+
+func rotelle_oro(g: Dictionary) -> int:
+	var n := 0
+	for x in g.get("macchina", {}).get("oro", []):
+		if x != null:
+			n += 1
+	return n
+
+## Assistenti che contano per il limite di due (Rusty no).
+func n_assistenti(g: Dictionary) -> int:
+	return g["assistenti"].filter(func(a): return not Dati.per_id("assistenti", a["id"]).get("fisso", false)).size()
+
+## Spazio d'oro e rotelle d'argento che si trovano a destra della macchina.
+func destra_macchina(g: Dictionary) -> Dictionary:
+	var k: int = posmod(1 - int(g["macchina"]["rot"]), 4)
+	return {"oro": k, "a": k, "b": (k + 1) % 4}
+
+func nome_spazio_macchina(k: int) -> String:
+	var arg: Array = _dati_capo("meccanica")["argento"]
+	return "tra %s e %s" % [arg[k]["nome"], arg[(k + 1) % 4]["nome"]]
+
+func _ingranaggio(gi: int, tipo: String) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	if g["macchina"].is_empty():
+		return
+	g["macchina"]["rot"] = (int(g["macchina"]["rot"]) + 1) % 4
+	var d := destra_macchina(g)
+	var arg: Array = _dati_capo("meccanica")["argento"]
+	_log("%s fa ruotare la macchina (ingranaggio d'%s)." % [g["nome"], "oro" if tipo == "oro" else "argento"])
+	var opz := []
+	var oro = g["macchina"]["oro"][d["oro"]]
+	if tipo == "oro" and oro != null:
+		opz.append({"id": "oro", "testo": "Rotella d'oro: %s" % testo_effetto(rotella(oro)["effetto"])})
+		opz.append({"id": "due", "testo": "Entrambe le rotelle d'argento: %s e %s" % [testo_effetto(arg[d["a"]]["effetto"]), testo_effetto(arg[d["b"]]["effetto"])]})
+	else:
+		for j in [d["a"], d["b"]]:
+			opz.append({"id": "s%d" % j, "testo": "Rotella d'argento: %s" % testo_effetto(arg[j]["effetto"])})
+	_chiedi(gi, "La macchina ruota: scegli l'effetto", opz, "ingranaggio", d)
+
+func _r_ingranaggio(d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var arg: Array = _dati_capo("meccanica")["argento"]
+	var eff := []
+	match str(o["id"]):
+		"oro":
+			eff = rotella(g["macchina"]["oro"][int(d["oro"])])["effetto"]
+		"due":
+			eff = arg[int(d["a"])]["effetto"] + arg[int(d["b"])]["effetto"]
+		_:
+			eff = arg[int(str(o["id"]).substr(1))]["effetto"]
+	_spingi(eff, {"g": _ultimo_g})
+
+func _chiedi_rotella(gi: int, coppia: Array, carta: String) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var opz := []
+	for rid in coppia:
+		for k in 4:
+			if g["macchina"]["oro"][k] == null:
+				opz.append({"id": "%s:%d" % [rid, k], "testo": "Rotella d'oro (%s) nello spazio %s" % [testo_effetto(rotella(rid)["effetto"]), nome_spazio_macchina(k)], "rotella": rid})
+	_chiedi(gi, "Aggiungi una rotella d'oro alla macchina", opz, "rotella", {"carta": carta})
+
+func _r_rotella(_d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var rid: String = str(o["id"]).get_slice(":", 0)
+	g["macchina"]["oro"][int(str(o["id"]).get_slice(":", 1))] = rid
+	if g["rotelle_squadra"].has(rid):
+		g["rotelle_squadra"] = []   # l'altra rotella della coppia torna nella scatola
+	_log("%s aggiunge una rotella d'oro alla macchina: %s." % [g["nome"], testo_effetto(rotella(rid)["effetto"])])
+
+func _r_lavoro_squadra(d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	if o["id"] == "arg":
+		_ingranaggio(_ultimo_g, "argento")
+		return
+	var uid: String = d["carta"]
+	if uid != "" and (g["gioco"].has(uid) or g["mano"].has(uid)):
+		_esilia(g, uid)
+	_chiedi_rotella(_ultimo_g, g["rotelle_squadra"].duplicate(), "")
 
 # --------------------------------------------------------------------- punteggio
 func punteggio(g: Dictionary) -> Dictionary:

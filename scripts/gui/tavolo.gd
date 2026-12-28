@@ -257,6 +257,8 @@ func _chiave_opzione(o: Dictionary) -> String:
 		return "pila_ass:%d" % int(o["pila"])
 	if o.has("bonus"):
 		return "bonus_t:" + str(o["bonus"])
+	if id.begins_with("pubblica:"):
+		return id
 	if id == "idolo":
 		return "idoli"
 	if id == "pilota":
@@ -649,6 +651,9 @@ func _disegna_sito(c: Dictionary, campo: bool) -> void:
 			var dx: float = 0.0 if si["idoli"].size() == 1 else (-38.0 if k == 0 else 38.0)
 			var img: String = Dati.per_id("idoli", si["idoli"][k])["img"] if k == 0 else Dati.tessere()["retro_idolo"]
 			_immagine(strato_tab, img, p + Vector2(dx, -95), 90)
+	if m.s.get("articoli", {}).has(sid):
+		var arts: Array = Dati.tessere()["articoli"]
+		_immagine(strato_tab, arts[int(m.s["articoli"][sid]) % arts.size()], p + Vector2(0, 105), 92)
 	_meeple_spazio(si["spazi"][0], p + Vector2(0, 30))
 
 func _meeple_spazio(occ: int, pos: Vector2) -> void:
@@ -755,8 +760,8 @@ func _disegna_plancia() -> void:
 	var dc: Dictionary = Dati.tessere().get("capi", {}).get(g["capo"], {})
 	var largh_img: float = 768.0
 	if not dc.is_empty():
-		largh_img = 1270.0 if g["capo"] == "mistico" else 984.0
-	var lp: float = min(W * 0.66, H * largh_img / 328.0)
+		largh_img = 1270.0 if g["capo"] in ["mistico", "giornalista", "meccanica"] else 984.0
+	var lp: float = min(W * (0.72 if largh_img > 1200.0 else 0.66), H * largh_img / 328.0)
 	var u: float = lp / largh_img
 	var hp: float = 328.0 * u
 	var oy: float = (H - hp) / 2.0
@@ -784,13 +789,24 @@ func _disegna_plancia() -> void:
 	plancia_box.add_child(lbm)
 	# spazi idolo
 	var slot_x: Array = [362, 430, 497, 564]
+	var slot_y: Array = [62, 62, 62, 62, 62]
 	if g["capo"] == "mistico":
 		slot_x = [652, 722, 802, 872, 942]
+	elif g["capo"] == "giornalista":
+		slot_x = [352, 423, 495, 1234, 1234]
+		slot_y = [58, 58, 58, 120, 207]
+	elif g["capo"] == "meccanica":
+		slot_x = [358, 425, 497, 566]
+		slot_y = [58, 58, 58, 58]
 	elif not dc.is_empty():
 		slot_x = [372, 440, 520, 590]
 	for k in g["slot"].size():
 		if g["slot"][k] != null and k < slot_x.size():
-			_immagine(plancia_box, Dati.tessere()["retro_idolo"], Vector2(slot_x[k] * u, base_y + 62 * u), 66 * u)
+			_immagine(plancia_box, Dati.tessere()["retro_idolo"], Vector2(slot_x[k] * u, base_y + slot_y[k] * u), 66 * u)
+	if g["capo"] == "giornalista":
+		_disegna_giornali(g, u, base_y)
+	elif g["capo"] == "meccanica":
+		_disegna_macchina(g, u, base_y)
 	# idoli nelle casse
 	var zona_idoli := Control.new()
 	zona_idoli.size = Vector2(190 * u, 90 * u)
@@ -821,6 +837,10 @@ func _disegna_plancia() -> void:
 			mp.add_child(poly)
 	# assistenti (riquadri a destra della plancia)
 	var ass_x: float = largh_img - 85.0
+	if g["capo"] == "giornalista":
+		ass_x = 732.0
+	elif g["capo"] == "meccanica":
+		ass_x = 856.0
 	for k in g["assistenti"].size():
 		var a: Dictionary = g["assistenti"][k]
 		var da := Dati.per_id("assistenti", a["id"])
@@ -869,6 +889,11 @@ func _disegna_plancia() -> void:
 		"esploratrice": extra.append("Spuntini rimasti: %d" % m.spuntini_disponibili(g))
 		"mistico": extra.append("Pila dei rituali: %d Paure" % g["rituali"])
 		"capitano": extra.append("Specialista: %s" % ("già chiamato" if g["specialista"] else "disponibile"))
+		"giornalista": extra.append("Articoli da pubblicare: %d · Scritti in tutto: %d · Approfondimenti: %d" % [g["articoli"], g["scritti"], g["speciali"]])
+		"meccanica":
+			var prossime: Array = g["rotelle_round"].keys()
+			prossime.sort()
+			extra.append("Rotelle d'oro nella macchina: %d%s" % [m.rotelle_oro(g), (" · nuove nei round " + ", ".join(prossime.map(func(x): return ["I", "II", "III", "IV", "V"][int(x) - 1]))) if prossime.size() > 0 else ""])
 	var lp_t := Stile.etichetta(titolo_g, int(H * 0.09), Stile.ORO, "titolo")
 	lp_t.position = Vector2(x, H * 0.56)
 	plancia_box.add_child(lp_t)
@@ -879,6 +904,60 @@ func _disegna_plancia() -> void:
 		le.size = Vector2(lr, H * 0.3)
 		le.position = Vector2(x, H * 0.67)
 		plancia_box.add_child(le)
+
+## Giornali della Giornalista: tessere nelle finestre, articoli pubblicati, approfondimenti.
+func _disegna_giornali(g: Dictionary, u: float, base_y: float) -> void:
+	var arts: Array = Dati.tessere()["articoli"]
+	var centri := [Vector2(923, 186), Vector2(1117, 186)]
+	var rel := [[Vector2(-0.24, -0.33), Vector2(0.24, -0.33)], [Vector2(-0.24, 0.03), Vector2(0.24, 0.03)], [Vector2(0, 0.36)]]
+	for t in g["giornali"].size():
+		var gg: Dictionary = g["giornali"][t]
+		var dati: Dictionary = Dati.tessere()["giornali"][gg["id"]][gg["lato"]]
+		var c: Vector2 = centri[t]
+		# la finestra della plancia è bianca: sotto la tessera si vede il legno del tavolo
+		var fondo := ColorRect.new()
+		fondo.color = Color("#5b3d22")
+		fondo.size = Vector2(140, 162) * u
+		fondo.position = Vector2((c.x - 70) * u, base_y + 101 * u)
+		fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plancia_box.add_child(fondo)
+		_immagine(plancia_box, dati["img"], Vector2(c.x * u, base_y + c.y * u), 158 * u)
+		for r in 3:
+			for k in gg["pub"][r].size():
+				var p: Vector2 = c + rel[r][k] * 150.0
+				var chiave := "pubblica:%d:%d:%d" % [t, r, k]
+				if gg["pub"][r][k]:
+					_immagine(plancia_box, arts[(t * 5 + r * 2 + k) % arts.size()], Vector2(p.x * u, base_y + p.y * u), 52 * u)
+				elif _opz_mappa.has(chiave):
+					var z := Panel.new()
+					z.add_theme_stylebox_override("panel", Stile.riquadro(Color(1, 0.85, 0.3, 0.25), Stile.ORO, 6, 2))
+					z.size = Vector2(66, 40) * u
+					z.position = Vector2(p.x * u, base_y + p.y * u) - z.size / 2.0
+					plancia_box.add_child(z)
+					_rendi_interattivo(z, chiave)
+	# articoli di approfondimento ancora da scrivere (tacche in alto)
+	var tacche := [Vector2(925, 18), Vector2(1020, 18), Vector2(1114, 18)]
+	for k in mini(int(g["speciali"]), 3):
+		_immagine(plancia_box, arts[(10 + k) % arts.size()], Vector2(tacche[k].x * u, base_y + tacche[k].y * u), 56 * u)
+	# articoli scritti e non ancora pubblicati, sulla cassa dei rifornimenti
+	for k in int(g["articoli"]):
+		_immagine(plancia_box, arts[k % arts.size()], Vector2((250 + k * 26) * u, base_y + 300 * u), 50 * u)
+
+## Macchina della Meccanica: la ruota gira di 90 gradi a ogni ingranaggio, con le rotelle d'oro.
+func _disegna_macchina(g: Dictionary, u: float, base_y: float) -> void:
+	var dc: Dictionary = Dati.tessere()["capi"]["meccanica"]
+	var centro := Vector2(1095 * u, base_y + 165 * u)
+	var theta: float = deg_to_rad(45.0 + 90.0 * int(g["macchina"]["rot"]))
+	var lato: float = 330.0 * u
+	_immagine(plancia_box, dc["ruota"], centro, lato, "", "", theta)
+	var basi := [225.0, 315.0, 45.0, 135.0]
+	for k in 4:
+		var rid = g["macchina"]["oro"][k]
+		if rid == null:
+			continue
+		var ang: float = deg_to_rad(basi[k]) + theta
+		var p: Vector2 = centro + Vector2(cos(ang), sin(ang)) * lato * 0.30
+		_immagine(plancia_box, m.rotella(rid)["img"], p, 62 * u, "", "", ang + PI / 2.0)
 
 # --------------------------------------------------------------------- mano
 func _disegna_mano() -> void:

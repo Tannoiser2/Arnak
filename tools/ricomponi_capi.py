@@ -104,6 +104,10 @@ LAVORI = {
     '1020': [('par', (56, 424, 576, 596), 'E puoi esiliare l\'{oggetto}|più a sinistra della fila|e rimpiazzarlo.')],
     '1021': [('or', 430)],
     '1024': [('spec', 618, (60, 636, 572, 715), 'Se viene esiliata, guadagni {paura} e {bussola}.')],
+    # Spedizione Scomparsa: Meccanica e Giornalista
+    '2004': [('or', 432), ('tappa', (412, 546, 496, 620)), ('tappa', (318, 480, 384, 556)), ('par', (60, 470, 572, 628), 'Se hai 3 {assistente} puoi|esiliare questa carta|per {rotella}.')],
+    '2006': [('par', (40, 432, 592, 552), 'E puoi pagare {aereo} per scrivere|un articolo di approfondimento.')],
+    '2008': [('par', (40, 446, 592, 616), 'E puoi spostare in fondo il primo|assistente di una pila della|plancia rifornimento.')],
 }
 
 def titolo_capo(img, nome):

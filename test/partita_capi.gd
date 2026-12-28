@@ -1,14 +1,14 @@
 ## Partite automatiche con i capi spedizione (IA contro IA e scelte casuali).
 extends SceneTree
 func _init() -> void:
-	var capi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	var capi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico", "giornalista", "meccanica"]
 	var err := 0
-	for seme in range(1, 25):
+	for seme in range(1, 33):
 		var m := Motore.new()
 		var n: int = 2 + seme % 3
 		var gioc := []
 		for i in n:
-			gioc.append({"nome": capi[(seme + i) % 6], "ia": true, "capo": capi[(seme + i) % 6]})
+			gioc.append({"nome": capi[(seme + i) % 8], "ia": true, "capo": capi[(seme + i) % 8]})
 		m.nuova_partita({"giocatori": gioc, "seme": seme * 131})
 		var rng := RandomNumberGenerator.new()
 		rng.seed = seme

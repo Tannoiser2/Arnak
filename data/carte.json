@@ -6185,6 +6185,253 @@
    "punti": 1,
    "img": "res://assets/carte/Peculiar_Egg.webp",
    "espansione": "spedizione"
+  },
+  "2001": {
+   "id": "2001",
+   "tipo": "iniziale",
+   "en": "Auto Mechanics",
+   "nome": "Meccanica d'Auto",
+   "testo": "Azione gratuita: ingranaggio d'oro (ruota la macchina).",
+   "effetto": [
+    {
+     "speciale": "ingranaggio",
+     "tipo": "oro"
+    }
+   ],
+   "gratis": true,
+   "capo": "meccanica",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Auto_Mechanics.webp",
+   "espansione": "spedizione"
+  },
+  "2002": {
+   "id": "2002",
+   "tipo": "iniziale",
+   "en": "Marine Mechanics",
+   "nome": "Meccanica Navale",
+   "testo": "Azione gratuita: ingranaggio d'oro (ruota la macchina).",
+   "effetto": [
+    {
+     "speciale": "ingranaggio",
+     "tipo": "oro"
+    }
+   ],
+   "gratis": true,
+   "capo": "meccanica",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Marine_Mechanics.webp",
+   "espansione": "spedizione"
+  },
+  "2003": {
+   "id": "2003",
+   "tipo": "iniziale",
+   "en": "Tinkering",
+   "nome": "Armeggiare",
+   "testo": "Azione gratuita in base alle rotelle d'oro nella macchina: 1+ moneta; 2+ ingranaggio d'argento; 3+ ingranaggio d'oro.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "rotelle_oro",
+     "righe": [
+      [
+       1,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       2,
+       [
+        {
+         "speciale": "ingranaggio",
+         "tipo": "argento"
+        }
+       ]
+      ],
+      [
+       3,
+       [
+        {
+         "speciale": "ingranaggio",
+         "tipo": "oro"
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "meccanica",
+   "viaggio": [
+    "stivale"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Tinkering.webp",
+   "espansione": "spedizione"
+  },
+  "2004": {
+   "id": "2004",
+   "tipo": "iniziale",
+   "en": "Teamwork",
+   "nome": "Lavoro di Squadra",
+   "testo": "Azione gratuita: ingranaggio d'argento. OPPURE, se hai 3 assistenti, esilia questa carta per aggiungere una rotella d'oro della coppia di riserva.",
+   "effetto": [
+    {
+     "speciale": "lavoro_squadra"
+    }
+   ],
+   "gratis": true,
+   "capo": "meccanica",
+   "viaggio": [
+    "stivale"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Teamwork.webp",
+   "espansione": "spedizione"
+  },
+  "2005": {
+   "id": "2005",
+   "tipo": "iniziale",
+   "en": "Exploration",
+   "nome": "Esplorazione",
+   "testo": "Azione gratuita: guadagna 1 bussola.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "capo": "giornalista",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Exploration.webp",
+   "espansione": "spedizione"
+  },
+  "2006": {
+   "id": "2006",
+   "tipo": "iniziale",
+   "en": "Investigation",
+   "nome": "Inchiesta",
+   "testo": "Azione gratuita: guadagna 1 bussola. E puoi pagare un Aereo per scrivere un articolo di approfondimento.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "inchiesta"
+    }
+   ],
+   "gratis": true,
+   "capo": "giornalista",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Investigation.webp",
+   "espansione": "spedizione"
+  },
+  "2007": {
+   "id": "2007",
+   "tipo": "iniziale",
+   "en": "Reporting",
+   "nome": "Cronaca",
+   "testo": "Azione gratuita in base agli articoli scritti: 0+ moneta; 2+ tavoletta; 5+ moneta e tavoletta.",
+   "effetto": [
+    {
+     "speciale": "tabella",
+     "conta": "articoli_scritti",
+     "righe": [
+      [
+       0,
+       [
+        {
+         "g": {
+          "moneta": 1
+         }
+        }
+       ]
+      ],
+      [
+       2,
+       [
+        {
+         "g": {
+          "tavoletta": 1
+         }
+        }
+       ]
+      ],
+      [
+       5,
+       [
+        {
+         "g": {
+          "moneta": 1,
+          "tavoletta": 1
+         }
+        }
+       ]
+      ]
+     ]
+    }
+   ],
+   "gratis": true,
+   "capo": "giornalista",
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Reporting.webp",
+   "espansione": "spedizione"
+  },
+  "2008": {
+   "id": "2008",
+   "tipo": "iniziale",
+   "en": "Interview",
+   "nome": "Intervista",
+   "testo": "Azione gratuita: guadagna 1 moneta. E puoi spostare in fondo alla sua pila il primo assistente di una pila della plancia rifornimento.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "speciale": "intervista"
+    }
+   ],
+   "gratis": true,
+   "capo": "giornalista",
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 0,
+   "punti": 0,
+   "img": "res://assets/carte/Interview.webp",
+   "espansione": "spedizione"
   }
  },
  "mazzi_iniziali": {

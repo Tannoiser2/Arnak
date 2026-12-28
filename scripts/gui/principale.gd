@@ -175,8 +175,8 @@ func _riga_posto(i: int) -> Control:
 	nome.text_changed.connect(func(t): posti[i]["nome"] = t)
 	h.add_child(nome)
 	var capo := OptionButton.new()
-	var chiavi := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
-	for t in ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico"]:
+	var chiavi := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico", "giornalista", "meccanica"]
+	for t in ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico", "Giornalista", "Meccanica"]:
 		capo.add_item(t)
 	capo.selected = max(0, chiavi.find(p.get("capo", "")))
 	capo.custom_minimum_size = Vector2(190, 0)
@@ -188,7 +188,7 @@ func _riga_posto(i: int) -> Control:
 
 func _inizia_locale() -> void:
 	var gioc := []
-	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico", "giornalista", "meccanica"]
 	for p in posti:
 		if p["capo"] in liberi:
 			liberi.erase(p["capo"])

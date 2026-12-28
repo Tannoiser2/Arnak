@@ -17,7 +17,12 @@ func _process(_d: float) -> bool:
 			"tutorial":
 				princ._avvia_tutorial()
 			"partita":
-				princ._avvia_partita({"giocatori": [{"nome": "Stefano", "capo": "professore"}, {"nome": "Prof. Kutil", "ia": true, "capo": "mistico"}, {"nome": "Ruby", "ia": true, "capo": "falconiera"}], "seme": 42, "lato": a[3] if a.size() > 3 else "uccello"})
+				var capi: PackedStringArray = OS.get_environment("CAPI").split(",") if OS.get_environment("CAPI") != "" else PackedStringArray(["professore", "mistico", "falconiera"])
+				var nomi := ["Stefano", "Prof. Kutil", "Ruby", "Dr. Ara"]
+				var gioc := []
+				for i in capi.size():
+					gioc.append({"nome": nomi[i], "ia": i > 0, "capo": capi[i]})
+				princ._avvia_partita({"giocatori": gioc, "seme": 42, "lato": a[3] if a.size() > 3 else "uccello"})
 	if f == 5 and modo == "regole":
 		princ.get_child(princ.get_child_count() - 1)._mostra(mosse if mosse > 0 else 8)
 	if f == 6 and modo == "partita" and mosse > 0:

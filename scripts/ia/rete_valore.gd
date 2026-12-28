@@ -96,13 +96,13 @@ static func _indicizza() -> void:
 		k += 1
 	for l in ["siti1", "siti2"]:
 		for t in Dati.lista(l):
-			if t.get("esp", "base") in ["sentieri", "rifornimento"]:
+			if not t.get("esp", "base") in ["base", "capi", "promo"]:
 				continue   # la rete è stata addestrata senza i pezzi delle espansioni successive
 			_pos["s" + t["id"]] = k
 			k += 1
 	for t in Dati.lista("assistenti"):
-		if t.get("esp", "base") == "sentieri":
-			continue
+		if not t.get("esp", "base") in ["base", "capi", "promo"]:
+			continue   # come per siti e carte: solo i pezzi con cui la rete è stata addestrata
 		_pos["a" + t["id"]] = k
 		_pos["p" + t["id"]] = k + 1
 		k += 2

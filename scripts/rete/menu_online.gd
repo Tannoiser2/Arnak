@@ -9,8 +9,8 @@ var posti := {}          # indice -> {nome, uid}
 var tipo_posti := ["telefono", "ia", "vuoto", "vuoto"]
 var lato := "uccello"
 var capo_posti := ["", "", "", ""]
-const CAPI_CHIAVI := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
-const CAPI_NOMI := ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico"]
+const CAPI_CHIAVI := ["", "casuale", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico", "giornalista", "meccanica"]
+const CAPI_NOMI := ["Senza capo", "Capo a caso", "Capitano", "Falconiera", "Baronessa", "Professore", "Esploratrice", "Mistico", "Giornalista", "Meccanica"]
 var box: VBoxContainer
 var lista: VBoxContainer
 var qr_rect: TextureRect
@@ -174,7 +174,7 @@ func _inizia_host() -> void:
 			gioc.append({"nome": ["Prof. Kutil", "Ruby", "Dr. Ara", "Mina"][i], "ia": true, "livello_ia": 3, "colore": Motore.COLORI[i], "posto": i})
 	if gioc.is_empty():
 		return
-	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
+	var liberi := ["capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico", "giornalista", "meccanica"]
 	for c in capo_posti:
 		liberi.erase(c)
 	liberi.shuffle()
