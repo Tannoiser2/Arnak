@@ -3101,6 +3101,22 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 			g["flag"]["cavalieri"] = true
 		"setaccio":
 			_chiedi(gi, "Setaccio: pesca e scarta?", [{"id": "si", "testo": "Pesca 1 carta e poi mettine in gioco una"}, {"id": "no", "testo": "No"}], "setaccio", {"volte": 2})
+		"setaccio_ancora":
+			_chiedi(gi, "Setaccio: pesca e scarta ancora?", [{"id": "si", "testo": "Pesca 1 carta e poi mettine in gioco una"}, {"id": "no", "testo": "No"}], "setaccio", {"volte": int(p.get("volte", 1))})
+		"rune_indovino":
+			var opz := []
+			for j in s["n"]:
+				if j == gi:
+					continue
+				for u in s["giocatori"][j]["mazzo"]:
+					var cu := Dati.carta(u)
+					if cu.get("tipo", "") == "paura" or cu.get("effetto", []).is_empty():
+						continue
+					if opz.any(func(x): return x["chiave"] == "%d:%s" % [j, cu["id"]]):
+						continue
+					opz.append({"id": "%d:%s" % [j, u], "chiave": "%d:%s" % [j, cu["id"]], "testo": "%s (mazzo di %s): %s" % [cu["nome"], s["giocatori"][j]["nome"], testo_effetto(cu["effetto"])]})
+			if opz.size() > 0:
+				_chiedi(gi, "Rune dell'Indovino: scegli una carta dal mazzo di un avversario e copiane l'effetto", opz, "rune_indovino")
 		"esilia_dalla_fila", "esilia_sinistra_fila":
 			var opz := []
 			var tipo: String = p.get("tipo", "oggetto")
@@ -3328,6 +3344,15 @@ func _r_effetto_slot(d: Dictionary, o: Dictionary) -> void:
 	if d.get("blu", false):
 		opzioni = opzioni + _dati_capo(s["giocatori"][_ultimo_g]["capo"]).get("opzioni_blu", [])
 	_spingi(opzioni[int(o["id"])], {"g": _ultimo_g})
+
+func _r_rune_indovino(_d: Dictionary, o: Dictionary) -> void:
+	var j := int(str(o["id"]).get_slice(":", 0))
+	var u: String = str(o["id"]).get_slice(":", 1)
+	var mz: Array = s["giocatori"][j]["mazzo"]
+	mz.erase(u)
+	mz.push_front(u)   # torna in cima al mazzo dell'avversario
+	_log("%s copia l'effetto di %s dal mazzo di %s." % [s["giocatori"][_ultimo_g]["nome"], nome_carta(u), s["giocatori"][j]["nome"]])
+	_spingi(Dati.carta(u)["effetto"], {"g": _ultimo_g, "principale": false})
 
 func _r_setaccio(d: Dictionary, o: Dictionary) -> void:
 	if o["id"] != "si":

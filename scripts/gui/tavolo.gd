@@ -44,7 +44,9 @@ var tutorial = null          # gestore del tutorial (facoltativo)
 var ia_locale := true        # false sugli schermi remoti: l'IA gira sull'host
 var inoltra: Callable        # se impostato, le scelte vengono inviate all'host invece di applicarle
 var _finale_mostrato := false
-var DIM := Vector2(2400, 3377)   # dimensioni del tabellone in unità (dipende dal tempio scelto)
+var DIM := Vector2(2400, 3377)
+## Sui tabelloni standard la fascia in alto con i mazzi si nasconde: i contatori stanno nel pannello a sinistra.
+var TAGLIO := 0.0   # dimensioni del tabellone in unità (dipende dal tempio scelto)
 
 func _ready() -> void:
 	theme = Stile.tema()
@@ -104,7 +106,8 @@ func _crea_layout() -> void:
 	strato_tab.size = Vector2(2400, 3377)
 	strato_tab.mouse_filter = Control.MOUSE_FILTER_PASS
 	tab.add_child(strato_tab)
-	vista.imposta_contenuto(tab, Vector2(2400, 3377))
+	tab.clip_contents = true
+	_imposta_taglio()
 	var centra := Stile.pulsante("Centra", 18)
 	centra.position = Vector2(8, 8)
 	centra.pressed.connect(vista.centra)
@@ -150,13 +153,19 @@ func _crea_layout() -> void:
 	anteprima.add_theme_stylebox_override("panel", Stile.riquadro(Color(0.08, 0.06, 0.03, 0.92), Stile.ORO, 14, 3))
 	add_child(anteprima)
 
+func _imposta_taglio(taglio: float = 455.0) -> void:
+	TAGLIO = taglio
+	_img_tab.position = Vector2(0, -TAGLIO)
+	strato_tab.position = Vector2(0, -TAGLIO)
+	vista.imposta_contenuto(tab, Vector2(DIM.x, DIM.y - TAGLIO))
+
 func _disponi() -> void:
 	var W := size.x
 	var H := size.y
 	if W <= 0:
 		return
 	var sx: float = clamp(W * 0.17, 250.0, L_SINISTRA)
-	var largh_tab: float = min(H * DIM.x / DIM.y, W * 0.42)
+	var largh_tab: float = min(H * DIM.x / (DIM.y - TAGLIO), W * 0.42)
 	var dx: float = W - sx - largh_tab
 	get_node("Sinistra").position = Vector2(0, 0)
 	get_node("Sinistra").size = Vector2(sx, H)
@@ -192,11 +201,12 @@ func aggiorna() -> void:
 	if _img_tab.texture != tav:
 		_img_tab.texture = tav
 		var dd: Array = Dati.tabellone(m.s["lato"]).get("dim", [2400, 3377])
-		if Vector2(dd[0], dd[1]) != DIM:
+		var taglio: float = 0.0 if Dati.tabellone(m.s["lato"]).has("fila") else 455.0
+		if Vector2(dd[0], dd[1]) != DIM or taglio != TAGLIO:
 			DIM = Vector2(dd[0], dd[1])
 			_img_tab.size = DIM
 			strato_tab.size = DIM
-			vista.imposta_contenuto(tab, DIM)
+			_imposta_taglio(taglio)
 			_disponi()
 			return
 	var visibile := _richiesta_mia(r)
@@ -534,10 +544,10 @@ func _disegna_tabellone() -> void:
 			var punto: Vector2 = _pos_fraz(spazi[min(int(rv["tempio_pos"]), 3)]["pos"]) if r > tabd["ricerca"].size() else _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(rv["lente"]["c"])]["pos"])
 			if rv["lente"].has("pass"):
 				punto = _pos_fraz(tabd["passaggi"][int(rv["lente"]["pass"])]["pos"])
-			_meeple(punto + Vector2(70, -20), Color("#7a7a7a"), 0.8)
+			_meeple(punto + Vector2(70, -20), "grigio", 0.8)
 		var rl: int = int(rv.get("lanterna", {"r": -1})["r"])
 		if rl > 0:
-			_meeple(_pos_fraz(tabd["ricerca"][rl - 1]["caselle"][int(rv["lanterna"]["c"])]["pos"]) + Vector2(70, 30), Color("#c9a227"), 0.7)
+			_meeple(_pos_fraz(tabd["ricerca"][rl - 1]["caselle"][int(rv["lanterna"]["c"])]["pos"]) + Vector2(70, 30), "giallo", 0.7)
 
 ## Assistenti da soccorrere (Serpente), artefatto custodito (Scimmia), guardiano sul percorso (Lucertola),
 ## tessere e passaggi segreti del Gufo, altari e tavolette oscure del Ragno.
@@ -591,8 +601,15 @@ func _disegna_percorso_speciale(tabd: Dictionary) -> void:
 				var col: String = s["giocatori"][gi]["colore"]
 				if int(a["pile"][gi]) > 0 and ta["spazi"].has(col):
 					var pp := _pos_fraz(ta["spazi"][col])
-					_immagine(strato_tab, img_o, pp, 60)
-					_contatore(pp + Vector2(0, -42), str(a["pile"][gi]), 36)
+					# tavolette oscure del giocatore sotto l'altare: cornice nel suo colore perché si vedano sul fondo scuro
+					var cornice := Panel.new()
+					cornice.add_theme_stylebox_override("panel", Stile.riquadro(Color(0, 0, 0, 0.35), Stile.COLORI_GIOCATORE.get(col, Color.WHITE), 8, 6))
+					cornice.size = Vector2(64, 84)
+					cornice.position = pp - cornice.size / 2.0
+					cornice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					strato_tab.add_child(cornice)
+					_immagine(strato_tab, img_o, pp, 56)
+					_contatore(pp + Vector2(-10, -26), str(a["pile"][gi]), 44)
 			if int(a.get("rivale", 0)) > 0:
 				_contatore(pa + Vector2(0, 120), "Rivale %d" % int(a["rivale"]), 36)
 			if _opz_mappa.has("altare:%d" % k):
@@ -667,9 +684,15 @@ func _disegna_sito(c: Dictionary, campo: bool) -> void:
 		return
 	if si["scoperto"]:
 		var t := Dati.per_id("siti1" if si["livello"] == 1 else "siti2", si["tessera"])
-		var nodo := _immagine(strato_tab, t.get("img", ""), p - Vector2(0, 120), 200, chiave)
+		# la tessera riempie la cornice del sito: bordo inferiore sulla linea della cornice
+		var lw: float = 290.0 if si["livello"] == 1 else 330.0
+		if not _fila().is_empty():
+			lw = 235.0   # Gufo e Ragno: cornici più piccole
+		var tx := Stile.tex(t.get("img", ""))
+		var lh: float = lw * (float(tx.get_height()) / float(tx.get_width()) if tx else 1.27)
+		var nodo := _immagine(strato_tab, t.get("img", ""), p + Vector2(0, 8 - lh / 2.0), lw, chiave)
 		if si["guardiano"] != "":
-			_immagine(strato_tab, Dati.per_id("guardiani", si["guardiano"])["img"], p + Vector2(70, -40), 140)
+			_immagine(strato_tab, Dati.per_id("guardiani", si["guardiano"])["img"], p + Vector2(lw * 0.32, -lh * 0.3), 160)
 	else:
 		var z := Control.new()
 		z.size = Vector2(260, 230)
@@ -690,30 +713,11 @@ func _disegna_sito(c: Dictionary, campo: bool) -> void:
 func _meeple_spazio(occ: int, pos: Vector2) -> void:
 	if occ < 0:
 		return
-	var col: Color = Color("#8a8a8a") if occ == 99 else Stile.COLORI_GIOCATORE.get(m.s["giocatori"][occ]["colore"], Color.WHITE)
-	_meeple(pos, col, 1.0)
+	_meeple(pos, "grigio" if occ == 99 else str(m.s["giocatori"][occ]["colore"]), 1.0)
 
-func _meeple(pos: Vector2, col: Color, sc: float) -> void:
-	var poly := Polygon2D.new()
-	var pts := PackedVector2Array()
-	# sagoma di archeologo con cappello
-	var forma := [Vector2(-34, 50), Vector2(-26, 8), Vector2(-40, -4), Vector2(-14, -12), Vector2(-14, -30), Vector2(-28, -34), Vector2(0, -52), Vector2(28, -34), Vector2(14, -30), Vector2(14, -12), Vector2(40, -4), Vector2(26, 8), Vector2(34, 50)]
-	for q in forma:
-		pts.append(q * sc)
-	poly.polygon = pts
-	poly.color = col
-	poly.position = pos
-	var bordo := Line2D.new()
-	var pb := pts.duplicate()
-	pb.append(pts[0])
-	bordo.points = pb
-	bordo.width = 5
-	bordo.default_color = Color(0.1, 0.06, 0.02)
-	poly.add_child(bordo)
-	var nodo := Control.new()
-	nodo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	nodo.add_child(poly)
-	strato_tab.add_child(nodo)
+## Archeologo originale del gioco (dal modello 3D del modulo), nel colore del giocatore.
+func _meeple(pos: Vector2, colore: String, sc: float, padre: Control = null) -> void:
+	_immagine(padre if padre else strato_tab, "res://assets/gettoni/archeologo_%s.webp" % colore, pos, 66.0 * sc)
 
 # --------------------------------------------------------------------- plancia rifornimento
 func _disegna_rifornimento() -> void:
@@ -856,16 +860,7 @@ func _disegna_plancia() -> void:
 	# archeologi disponibili
 	for k in g["archeologi"].size():
 		if g["archeologi"][k] == null:
-			var mp := Control.new()
-			plancia_box.add_child(mp)
-			var poly := Polygon2D.new()
-			var pts := PackedVector2Array()
-			for q in [Vector2(-34, 50), Vector2(-26, 8), Vector2(-40, -4), Vector2(-14, -12), Vector2(-14, -30), Vector2(-28, -34), Vector2(0, -52), Vector2(28, -34), Vector2(14, -30), Vector2(14, -12), Vector2(40, -4), Vector2(26, 8), Vector2(34, 50)]:
-				pts.append(q * u * 1.1)
-			poly.polygon = pts
-			poly.color = Stile.COLORI_GIOCATORE.get(g["colore"], Color.WHITE)
-			poly.position = Vector2((470 + 75 * k) * u, base_y + 200 * u)
-			mp.add_child(poly)
+			_immagine(plancia_box, "res://assets/gettoni/archeologo_%s.webp" % g["colore"], Vector2((470 + 75 * k) * u, base_y + 200 * u), 70 * u)
 	# assistenti (riquadri a destra della plancia)
 	var ass_x: float = largh_img - 85.0
 	if g["capo"] == "giornalista":
@@ -901,16 +896,7 @@ func _disegna_plancia() -> void:
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(n)
 		risorse.add_child(box)
-	# viaggio generato in questo turno
-	if g["viaggio"].size() > 0:
-		var lv := Stile.etichetta("Viaggio disponibile: " + ", ".join(g["viaggio"]), int(H * 0.08), Stile.PERGAMENA, "medio")
-		lv.position = Vector2(x, H * 0.47)
-		plancia_box.add_child(lv)
-	# guardiani sconfitti (cliccabili per il dono)
-	for k in g["guardiani"].size():
-		var gg: Dictionary = g["guardiani"][k]
-		var img_g: String = Dati.tessere()["retro_guardiano"] if gg["usato"] else Dati.per_id("guardiani", gg["id"])["img"]
-		_immagine(plancia_box, img_g, Vector2(x + 50 + k * 82, H * 0.78), 78, "dono:%d" % k)
+	# sotto le risorse, in colonna e senza sovrapposizioni: viaggio, nome e punti, note del capo e guardiani
 	var pu := m.punteggio(g)
 	var titolo_g := "%s  –  %d punti" % [g["nome"], pu["totale"]]
 	var extra := []
@@ -925,16 +911,49 @@ func _disegna_plancia() -> void:
 			var prossime: Array = g["rotelle_round"].keys()
 			prossime.sort()
 			extra.append("Rotelle d'oro nella macchina: %d%s" % [m.rotelle_oro(g), (" · nuove nei round " + ", ".join(prossime.map(func(x): return ["I", "II", "III", "IV", "V"][int(x) - 1]))) if prossime.size() > 0 else ""])
-	var lp_t := Stile.etichetta(titolo_g, int(H * 0.09), Stile.ORO, "titolo")
-	lp_t.position = Vector2(x, H * 0.56)
-	plancia_box.add_child(lp_t)
+	var col := VBoxContainer.new()
+	col.position = Vector2(x, H * 0.42)
+	col.size = Vector2(lr, H * 0.56)
+	col.add_theme_constant_override("separation", 2)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plancia_box.add_child(col)
+	if g["viaggio"].size() > 0:
+		var lv := Stile.etichetta("Viaggio disponibile: " + ", ".join(g["viaggio"]), int(H * 0.07), Stile.PERGAMENA, "medio")
+		lv.clip_text = true
+		lv.custom_minimum_size = Vector2(lr, 0)
+		col.add_child(lv)
+	var lp_t := Stile.etichetta(titolo_g, int(H * 0.085), Stile.ORO, "titolo")
+	lp_t.clip_text = true
+	lp_t.custom_minimum_size = Vector2(lr, 0)
+	col.add_child(lp_t)
+	var riga := HBoxContainer.new()
+	riga.add_theme_constant_override("separation", 6)
+	riga.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	riga.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(riga)
+	var gs: float = clamp(H * 0.24, 36.0, 72.0)
+	var n_g: int = g["guardiani"].size()
 	if extra.size() > 0:
-		var le := Stile.etichetta(" · ".join(extra), int(H * 0.07), Stile.PERGAMENA, "medio")
+		var le := Stile.etichetta(" · ".join(extra), int(H * 0.062), Stile.PERGAMENA, "medio")
 		le.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		le.custom_minimum_size = Vector2(lr, 0)
-		le.size = Vector2(lr, H * 0.3)
-		le.position = Vector2(x, H * 0.67)
-		plancia_box.add_child(le)
+		le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		le.custom_minimum_size = Vector2(max(80.0, lr - n_g * (gs + 6)), 0)
+		riga.add_child(le)
+	# guardiani sconfitti (cliccabili per il dono)
+	for kg in n_g:
+		var gg: Dictionary = g["guardiani"][kg]
+		var img_g: String = Dati.tessere()["retro_guardiano"] if gg["usato"] else Dati.per_id("guardiani", gg["id"])["img"]
+		var cg := Control.new()
+		cg.custom_minimum_size = Vector2(gs, gs)
+		var tg := TextureRect.new()
+		tg.texture = Stile.tex(img_g)
+		tg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tg.size = Vector2(gs, gs)
+		tg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cg.add_child(tg)
+		riga.add_child(cg)
+		_rendi_interattivo(cg, "dono:%d" % kg)
 
 ## Giornali della Giornalista: tessere nelle finestre, articoli pubblicati, approfondimenti.
 func _disegna_giornali(g: Dictionary, u: float, base_y: float) -> void:
@@ -1005,7 +1024,8 @@ func _disegna_mano() -> void:
 	for k in _opz_mappa:
 		if k.begins_with("carta:"):
 			var uid: String = k.substr(6)
-			if not carte.has(uid) and not g["gioco"].has(uid) and not m.s["fila"]["oggetti"].has(uid) and not m.s["fila"]["artefatti"].has(uid) and not m.s["pile"]["oggetti"].slice(0, 1).has(uid) and not m.s["pile"]["artefatti"].slice(0, 1).has(uid):
+			var in_cima: bool = m.s["pile"]["oggetti"].slice(0, 1).has(uid) or m.s["pile"]["artefatti"].slice(0, 1).has(uid)
+			if not carte.has(uid) and not g["gioco"].has(uid) and not m.s["fila"]["oggetti"].has(uid) and not m.s["fila"]["artefatti"].has(uid) and (not in_cima or TAGLIO > 0.0):
 				extra.append(uid)
 	var tutte: Array = carte + extra
 	if tutte.is_empty():
@@ -1046,6 +1066,11 @@ func _disegna_sinistra() -> void:
 	var s: Dictionary = m.s
 	var tit := Stile.etichetta("Round %s di V" % ["I", "II", "III", "IV", "V"][s["round"] - 1], 30, Stile.ORO, "titolo")
 	pannello_sx.add_child(tit)
+	if TAGLIO > 0.0:
+		var mz := Stile.etichetta("Mazzo artefatti %d · Mazzo oggetti %d\nPaure %d · Esiliati %d artefatti, %d oggetti" % [s["pile"]["artefatti"].size(), s["pile"]["oggetti"].size(), s["pile"]["paura"], s["esilio"]["artefatti"].size(), s["esilio"]["oggetti"].size()], 17, Stile.PERGAMENA, "medio")
+		mz.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mz.custom_minimum_size = Vector2(200, 0)
+		pannello_sx.add_child(mz)
 	for gi in s["n"]:
 		var g: Dictionary = s["giocatori"][gi]
 		var pc := PanelContainer.new()

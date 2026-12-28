@@ -350,7 +350,8 @@ def main():
         if faccia:
             img = applica_faccia(img, c['tipo'], faccia, c['id'][0] in '32')
         out = os.path.join(OUT, os.path.basename(c['img']))
-        img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS).save(out, 'WEBP', quality=88)
+        from arrotonda import arrotonda
+        arrotonda(img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS)).save(out, 'WEBP', quality=88)
         fatte += 1
     print('carte ricomposte:', fatte)
 

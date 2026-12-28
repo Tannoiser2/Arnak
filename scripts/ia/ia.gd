@@ -17,7 +17,7 @@ var P := {
 	"quaderno": 2.04, "tempio": 4.0, "squilibrio": 0.85, "oggetto": 0.405, "oggetto_costo": 0.25, "artefatto": 0.75,
 	"artefatto_costo": 0.3, "paura": 0.729, "mano": 0.35, "assistente": 1.26, "assistente_oro": 3.6, "pronto": 0.4,
 	"dono": 0.8, "idolo_casse": 0.81, "archeologo": 1.62, "minaccia": 0.72, "avversario": 0.203, "scoperta": 1.875,
-	"preda": 0.5, "slancio": 0.225, "coppia": 1.0, "tetto_tavolette": 3.0,
+	"preda": 0.5, "slancio": 0.225, "coppia": 1.0, "tetto_tavolette": 3.0, "q_riga": 4.0, "q_distacco": 1.5, "q_modo": 1.0,
 }
 var livello := 2
 var rng := RandomNumberGenerator.new()
@@ -410,13 +410,21 @@ func _valuta_pesi(m: Motore, gi: int) -> float:
 	return v
 
 ## Valore delle risorse dei capi che la rete non conosce (articoli, rotelle d'oro, spazi blu aperti).
-static func valore_capo(m: Motore, gi: int) -> float:
+func valore_capo(m: Motore, gi: int) -> float:
 	var g: Dictionary = m.s["giocatori"][gi]
 	if m.s["finita"]:
 		return 0.0
 	var round_rim: float = 6.0 - float(m.s["round"])
 	var futuro: float = clamp(round_rim / 5.0, 0.0, 1.0)
 	var v := 0.0
+	# (partite BGA) il quaderno va portato avanti con la lente: dà assistenti, potenziamenti,
+	# un artefatto gratis e molti punti; la rete da sola lo trascura
+	var righe_t: float = float(Dati.tabellone(m.s["lato"])["ricerca"].size())
+	var avanti: float = clamp(float(m.riga_esploratori(g)) / righe_t, 0.25, 1.0) if float(P.get("q_modo", 0.0)) > 0.0 else (0.4 + 0.6 * futuro)
+	v += float(P.get("q_riga", 0.0)) * avanti * float(g["quaderno"]["r"])
+	var distacco: float = float(m.riga_esploratori(g)) - float(g["quaderno"]["r"])
+	if distacco > 3.0:
+		v -= float(P.get("q_distacco", 0.0)) * (distacco - 3.0) * (0.3 + 0.7 * futuro)
 	match g["capo"]:
 		"giornalista":
 			# un articolo è un'azione pronta da pubblicare; scriverne fa crescere Cronaca

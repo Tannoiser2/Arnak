@@ -151,7 +151,8 @@ def main():
     imgs = []
     for k, c in capi:
         img = ricomponi(k, c)
-        img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS).save(
+        from arrotonda import arrotonda
+        arrotonda(img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS)).save(
             os.path.join(OUT, os.path.basename(c['img'])), 'WEBP', quality=88)
         imgs.append(img)
     if len(sys.argv) > 3 or os.environ.get('ANTEPRIMA'):
