@@ -91,6 +91,49 @@ FACCE = {
  'Cape of Dawn': "Se nell'area di gioco non c'è nessun'altra|carta, {pesca}{pesca}.|Altrimenti {moneta}{moneta}{moneta}.",
  'Friendship Medallion': 'Prendi un {assistente} e migliorane uno,|in qualsiasi ordine.|Devono essere 2 assistenti diversi.',
  'Ruby Candleholder': '{esilia}{moneta}|{o}|Se la giochi dalla mano, puoi|esiliarla per ottenere {gioiello}.',
+
+ # --- Rifornimento Inaspettato
+ 'Calendar': 'In base al round:|I {moneta}{esilia}   II {bussola}{esilia}   III {bussola}{tavoletta}|IV {pesca}{tavoletta}   V {pesca} e un dono di|{guardiano} di nuovo usabile',
+ 'Crossbow': 'Ottieni {esilia} o {bussola} per ogni {guardiano}|sui siti che occupi e per ogni|{guardiano} sconfitto, fino a 3.',
+ 'Fancy Tea Set': 'Rimetti in cima al mazzo una|carta che hai giocato.|Chi possiede questa carta vince i pareggi.',
+ 'Idol Research': 'Usa uno qualsiasi degli effetti|degli spazi idolo della tua plancia.',
+ 'Kitty': 'Attiva un sito {campo} occupato.',
+ 'Metal Detector': '{lampo}{moneta}{moneta}{moneta}|{o}|Compra un {artefatto} con uno|sconto di {bussola}{bussola}.',
+ 'Plaster Casting': '{bussola}{tavoletta}|Per il resto del round, ottieni {tavoletta}|ogni volta che sconfiggi un {guardiano}.',
+ 'Puppy': 'Attiva un sito {campo} non occupato.',
+ 'Rope Ladder': 'Attiva un sito nella riga subito sopra|un tuo {archeologo}. Se è un sito {liv2},|prendi {paura}{paura}.',
+ 'Shipping Crate': 'Compra un {oggetto} con uno sconto|di {moneta}{moneta}. Pesca una carta|dal fondo del tuo mazzo.',
+ 'Stew Pot': "Usa il lato oro di un {assistente}|tuo o di un avversario.",
+ "Surveyor's Set": 'Scopri un sito con uno|sconto di {bussola}{bussola}.',
+ 'Thermometer': 'Scegli in base alle altre carte|nella tua area di gioco:|0+ {pesca}   3+ {bussola}{migliora}   8+ {bussola}{bussola}{migliora}',
+ 'Lesser Tribute Altar': 'Pesca una carta dal fondo|del tuo mazzo.|SPECIALE: il costo si paga con {bussola}|e {moneta} in qualsiasi combinazione.',
+ 'Alabaster Statue': 'Fai avanzare la ricerca con uno|sconto di {tavoletta}{tavoletta}. Poi, se hai scelto|la lente, {esilia}; altrimenti {pesca}.',
+ 'Beads of Mourning': 'Prendi in mano una {paura}.|Ottieni {migliora} per ogni {paura} in mano|e in gioco, fino a 3.',
+ "Charmer's Flute": 'Rimetti in cima al mazzo una|carta che hai giocato.|{o}|Attiva un sito {liv1} occupato|da un altro giocatore.',
+ 'Coins of Mourning': 'Prendi in mano una {paura}.|Ottieni {moneta} per ogni {paura} in mano|e in gioco, fino a 3.',
+ 'Cursed Runes': '{tavoletta}{tavoletta}|Puoi riprendere in mano una {paura}|dalla tua area di gioco.',
+ 'Fins of Tekal': '{barca}{barca}|Fai un\'altra azione principale|in questo turno.',
+ 'Footprints of Artan': '{auto}{auto}|Fai un\'altra azione principale|in questo turno.',
+ 'Grand Tribute Altar': '{gioiello}|SPECIALE: il costo si paga con {bussola}|e {moneta} in qualsiasi combinazione.',
+ 'Greater Tribute Altar': '{freccia}|SPECIALE: il costo si paga con {bussola}|e {moneta} in qualsiasi combinazione.',
+ "Guardian's Maw": 'Gira a faccia in giù il dono non usato|di un tuo {guardiano} per ottenere|{freccia}{freccia}.',
+ 'Mirror Stone': 'Attiva un sito {campo}|o {liv1} occupato.',
+ 'Obsidian Feathers': '{pesca}|Metti una {freccia} sul tuo {quaderno}:|la ottieni dopo la prossima|ricerca col {quaderno}.',
+ 'Ominous Chalice': '{moneta}{migliora}|SPECIALE: se esili questa carta,|ottieni {paura} e {moneta}.',
+ 'Ominous Medallion': '{esilia}|SPECIALE: se esili questa carta,|ottieni {paura}.',
+ 'Ominous Warpaint': '{sconfiggi}|SPECIALE: se esili questa carta,|ottieni {paura}{paura}.',
+ "Pathfinder's Mantle": 'Ricolloca un tuo {archeologo} piazzato|su un sito {liv1} o {liv2}|e attivalo.',
+ 'Ritual Incense': '{pesca} e lato argento di un {assistente}|{o}|Se la giochi dalla mano, puoi esiliarla|per {pesca} e lato oro di un {assistente}.',
+ 'Ruby Pedestal': 'Togli dal gioco un tuo {idolo}|da uno spazio della plancia|per ottenere {gioiello}.',
+ 'Runechime': '{tavoletta}|Un dono di {guardiano}|di nuovo usabile.',
+ 'Sistrum': '{freccia}|Un dono di {guardiano}|di nuovo usabile.',
+ 'Stones of Mourning': 'Prendi in mano una {paura}.|Ottieni {tavoletta} per ogni {paura} in mano|e in gioco, fino a 3.',
+ 'Sunstone Amulet': 'Compra un {artefatto} con sconto|di {bussola}{bussola}{bussola} e mettilo in mano|senza usarne l\'effetto.',
+ 'The Golden Wing': '{moneta}{moneta}{moneta}|Per questo round puoi comprare|un {aereo} per {moneta}.',
+ 'Twin-faced Oracle': '{pesca}|Pesca una carta dal fondo|del tuo mazzo.',
+ 'Untainted Ruby': 'Se non hai {paura} nella tua|area di gioco, ottieni {gioiello}.',
+ 'Waystones': 'Scambia di posto due tessere|sito {liv1} sulla mappa.|Attivane una.',
+ 'Wings of Ara-Anu': '{aereo}{aereo}|Fai un\'altra azione principale|in questo turno.',
  # --- promo
  'Saxophone': 'Usa il lato argento di fino a tre|{assistente} della plancia rifornimento.',
  "Soothsayer's Runes": "Scegli il mazzo di un avversario, prendi|una carta e copiane l'effetto. Poi|rimettila in cima al suo mazzo.",
@@ -189,10 +232,29 @@ def cancella(img_rgb, box, soglia=60):
     out[sel] = blur[sel]
     return Image.fromarray(out)
 
+def cancella_forte(img_rgb, box, soglia=28):
+    """Per i riquadri con icone grandi e tabelle: sfondo stimato su una finestra molto ampia."""
+    x0, y0, x1, y1 = box
+    a = np.array(img_rgb)
+    roi = a[y0:y1, x0:x1]
+    small = cv2.resize(roi, (max(1, roi.shape[1] // 4), max(1, roi.shape[0] // 4)), interpolation=cv2.INTER_AREA)
+    sf = cv2.medianBlur(small, 25)
+    sf = cv2.resize(sf, (roi.shape[1], roi.shape[0]), interpolation=cv2.INTER_LINEAR)
+    diff = np.abs(roi.astype(np.int16) - sf.astype(np.int16)).sum(axis=2)
+    mask = (diff > soglia).astype(np.uint8) * 255
+    mask = cv2.dilate(mask, np.ones((15, 15), np.uint8))
+    full = np.zeros(a.shape[:2], np.uint8)
+    full[y0:y1, x0:x1] = mask
+    out = cv2.inpaint(a, full, 15, cv2.INPAINT_TELEA)
+    blur = cv2.GaussianBlur(out, (0, 0), 5)
+    sel = cv2.dilate(full, np.ones((15, 15), np.uint8)) > 0
+    out[sel] = blur[sel]
+    return Image.fromarray(out)
+
 def titolo(img, nome_it, tipo):
     # cartiglio del titolo: x 120-462, y 52-104 (carta 632x882)
     box = (124, 54, 458, 102)
-    rgb = cancella(img.convert('RGB'), box, soglia=70)
+    rgb = cancella(img.convert('RGB'), (124, 54, 474, 102) if tipo == 'artefatto' else box, soglia=70)
     img = rgb.convert('RGBA')
     d = ImageDraw.Draw(img)
     for dim in range(36, 16, -1):
@@ -202,7 +264,16 @@ def titolo(img, nome_it, tipo):
     d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2 + 1), nome_it, font=f, fill=INCHIOSTRO, anchor='mm')
     return img
 
-def applica_faccia(img, tipo, faccia):
+def applica_faccia(img, tipo, faccia, forte=False):
+    if forte:
+        zone = [(26, 500, 606, 748)] if tipo == 'oggetto' else [(80, 480, 604, 556), (44, 548, 604, 756)]
+        rgb = img.convert('RGB')
+        for z in zone:
+            rgb = cancella_forte(rgb, z)
+            rgb = cancella_forte(rgb, z, 18)
+        img = rgb.convert('RGBA')
+        componi(img, (40, 504, 592, 744) if tipo == 'oggetto' else (80, 500, 596, 750), faccia)
+        return img
     if tipo == 'oggetto':
         zone = [(26, 496, 606, 664), (58, 658, 562, 750)]
         comp = (40, 504, 592, 732)
@@ -221,7 +292,10 @@ def applica_faccia(img, tipo, faccia):
 def main():
     dati = json.load(open(os.path.join(QUI, '..', 'data', 'carte.json')))
     fatte = 0
+    solo = os.environ.get('SOLO_PREFISSO', '')
     for id_, c in dati['carte'].items():
+        if solo and not id_.startswith(solo):
+            continue
         if c['tipo'] not in ('oggetto', 'artefatto', 'paura') and not c['id'].startswith('00'):
             continue
         nome_file = os.path.basename(c['img']).replace('_', ' ').replace('.webp', '')
@@ -239,7 +313,7 @@ def main():
         img = titolo(img, c['nome'], c['tipo'])
         faccia = FACCE.get(c['en'])
         if faccia:
-            img = applica_faccia(img, c['tipo'], faccia)
+            img = applica_faccia(img, c['tipo'], faccia, c['id'].startswith('3'))
         out = os.path.join(OUT, os.path.basename(c['img']))
         img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS).save(out, 'WEBP', quality=88)
         fatte += 1
@@ -257,7 +331,7 @@ if __name__ == '__main__':
                 img = Image.open(os.path.join(SRC, f)).convert('RGBA').resize((632, 882))
                 img = titolo(img, c['nome'], c['tipo'])
                 if c['en'] in FACCE:
-                    img = applica_faccia(img, c['tipo'], FACCE[c['en']])
+                    img = applica_faccia(img, c['tipo'], FACCE[c['en']], c['id'].startswith('3'))
                 imgs.append(img)
         S = Image.new('RGB', (632 * min(4, len(imgs)), 882 * ((len(imgs) + 3) // 4)))
         for i, im in enumerate(imgs):

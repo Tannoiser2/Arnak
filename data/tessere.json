@@ -2008,6 +2008,39 @@
    ],
    "img": "res://assets/tessere/Level_2_Sites_Twisted_Paths/carta_2.webp",
    "esp": "sentieri"
+  },
+  {
+   "id": "s2_r1",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "freccia": 1
+     }
+    },
+    {
+     "speciale": "libera_slot_idolo"
+    }
+   ],
+   "img": "res://assets/tessere/Level_2_Sites_Surprise_Shipment/carta.webp",
+   "esp": "rifornimento"
+  },
+  {
+   "id": "s2_r2",
+   "livello": 2,
+   "effetto": [
+    {
+     "g": {
+      "gioiello": 1
+     }
+    },
+    {
+     "speciale": "libera_slot_idolo"
+    }
+   ],
+   "img": "res://assets/tessere/Level_2_Sites_Surprise_Shipment/carta_2.webp",
+   "esp": "rifornimento"
   }
  ],
  "bonus": [

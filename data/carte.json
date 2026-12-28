@@ -3913,6 +3913,1301 @@
    "punti": -1,
    "img": "res://assets/carte/Fear.webp",
    "espansione": "base"
+  },
+  "3101": {
+   "id": "3101",
+   "tipo": "oggetto",
+   "en": "Buggy",
+   "nome": "Buggy",
+   "testo": "Azione gratuita: ottieni 1 Auto e guadagna 1 bussola.",
+   "effetto": [
+    {
+     "viaggio": [
+      "auto"
+     ]
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Buggy.webp",
+   "espansione": "rifornimento"
+  },
+  "3102": {
+   "id": "3102",
+   "tipo": "oggetto",
+   "en": "Calendar",
+   "nome": "Calendario",
+   "testo": "A seconda del round: I 1 moneta ed esilia; II 1 bussola ed esilia; III 1 bussola e 1 tavoletta; IV pesca e 1 tavoletta; V pesca e ricarica un dono.",
+   "effetto": [
+    {
+     "speciale": "calendario"
+    }
+   ],
+   "per_round": [
+    [
+     {
+      "g": {
+       "moneta": 1
+      }
+     },
+     {
+      "esilia": 1
+     }
+    ],
+    [
+     {
+      "g": {
+       "bussola": 1
+      }
+     },
+     {
+      "esilia": 1
+     }
+    ],
+    [
+     {
+      "g": {
+       "bussola": 1,
+       "tavoletta": 1
+      }
+     }
+    ],
+    [
+     {
+      "pesca": 1
+     },
+     {
+      "g": {
+       "tavoletta": 1
+      }
+     }
+    ],
+    [
+     {
+      "pesca": 1
+     },
+     {
+      "speciale": "ricarica_dono"
+     }
+    ]
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Calendar.webp",
+   "espansione": "rifornimento"
+  },
+  "3103": {
+   "id": "3103",
+   "tipo": "oggetto",
+   "en": "Crossbow",
+   "nome": "Balestra",
+   "testo": "Per ogni guardiano sui siti che occupi e per ogni guardiano sconfitto (massimo 3): esilia una carta oppure guadagna 1 bussola.",
+   "effetto": [
+    {
+     "speciale": "balestra"
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Crossbow.webp",
+   "espansione": "rifornimento"
+  },
+  "3104": {
+   "id": "3104",
+   "tipo": "oggetto",
+   "en": "Digging Knife",
+   "nome": "Coltello da Scavo",
+   "testo": "Azione gratuita: guadagna 1 punta di freccia.",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Digging_Knife.webp",
+   "espansione": "rifornimento"
+  },
+  "3105": {
+   "id": "3105",
+   "tipo": "oggetto",
+   "en": "Fancy Tea Set",
+   "nome": "Servizio da Tè",
+   "testo": "Rimetti in cima al mazzo una carta che hai giocato. Chi possiede questa carta vince i pareggi.",
+   "effetto": [
+    {
+     "in_cima": 1
+    }
+   ],
+   "vince_pareggi": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Fancy_Tea_Set.webp",
+   "espansione": "rifornimento"
+  },
+  "3106": {
+   "id": "3106",
+   "tipo": "oggetto",
+   "en": "Glider",
+   "nome": "Aliante",
+   "testo": "Azione gratuita: ottieni 1 Aereo e guadagna 1 bussola.",
+   "effetto": [
+    {
+     "viaggio": [
+      "aereo"
+     ]
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "aereo",
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Glider.webp",
+   "espansione": "rifornimento"
+  },
+  "3107": {
+   "id": "3107",
+   "tipo": "oggetto",
+   "en": "Hammer",
+   "nome": "Martello",
+   "testo": "Esilia una carta e guadagna 1 moneta.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Hammer.webp",
+   "espansione": "rifornimento"
+  },
+  "3108": {
+   "id": "3108",
+   "tipo": "oggetto",
+   "en": "Idol Research",
+   "nome": "Studio degli Idoli",
+   "testo": "Usa uno qualsiasi degli effetti degli spazi idolo della tua plancia.",
+   "effetto": [
+    {
+     "speciale": "effetto_slot_idolo",
+     "blu": true
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Idol_Research.webp",
+   "espansione": "rifornimento"
+  },
+  "3109": {
+   "id": "3109",
+   "tipo": "oggetto",
+   "en": "Kitty",
+   "nome": "Gattino",
+   "testo": "Attiva un sito di campo occupato.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "campo",
+      "occupato": true
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Kitty.webp",
+   "espansione": "rifornimento"
+  },
+  "3110": {
+   "id": "3110",
+   "tipo": "oggetto",
+   "en": "Llama",
+   "nome": "Lama",
+   "testo": "Guadagna 1 moneta, pesca 1 carta e migliora una risorsa.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "pesca": 1
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Llama.webp",
+   "espansione": "rifornimento"
+  },
+  "3111": {
+   "id": "3111",
+   "tipo": "oggetto",
+   "en": "Metal Detector",
+   "nome": "Metal Detector",
+   "testo": "Azione gratuita: guadagna 3 monete. OPPURE compra un artefatto con uno sconto di 2 bussole.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "gratis": true
+       },
+       {
+        "g": {
+         "moneta": 3
+        }
+       }
+      ],
+      [
+       {
+        "compra": {
+         "tipo": "artefatto",
+         "sconto": {
+          "bussola": 2
+         }
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Metal_Detector.webp",
+   "espansione": "rifornimento"
+  },
+  "3112": {
+   "id": "3112",
+   "tipo": "oggetto",
+   "en": "Motorboat",
+   "nome": "Motoscafo",
+   "testo": "Azione gratuita: ottieni 1 Barca e guadagna 1 bussola.",
+   "effetto": [
+    {
+     "viaggio": [
+      "barca"
+     ]
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Motorboat.webp",
+   "espansione": "rifornimento"
+  },
+  "3113": {
+   "id": "3113",
+   "tipo": "oggetto",
+   "en": "Plaster Casting",
+   "nome": "Calco in Gesso",
+   "testo": "Guadagna 1 bussola e 1 tavoletta. Per il resto del round guadagni 1 tavoletta ogni volta che sconfiggi un guardiano.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1,
+      "tavoletta": 1
+     }
+    },
+    {
+     "speciale": "calco"
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Plaster_Casting.webp",
+   "espansione": "rifornimento"
+  },
+  "3114": {
+   "id": "3114",
+   "tipo": "oggetto",
+   "en": "Puppy",
+   "nome": "Cucciolo",
+   "testo": "Attiva un sito di campo non occupato.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "campo",
+      "libero": true
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Puppy.webp",
+   "espansione": "rifornimento"
+  },
+  "3115": {
+   "id": "3115",
+   "tipo": "oggetto",
+   "en": "Rope Ladder",
+   "nome": "Scala di Corda",
+   "testo": "Attiva un sito nella riga subito sopra un tuo archeologo. Se è un sito di livello II, prendi 2 Paure.",
+   "effetto": [
+    {
+     "speciale": "scala_corda"
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Rope_Ladder.webp",
+   "espansione": "rifornimento"
+  },
+  "3116": {
+   "id": "3116",
+   "tipo": "oggetto",
+   "en": "Shipping Crate",
+   "nome": "Cassa di Spedizione",
+   "testo": "Compra un oggetto con uno sconto di 2 monete. Pesca 1 carta dal fondo del tuo mazzo.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "oggetto",
+      "sconto": {
+       "moneta": 2
+      }
+     }
+    },
+    {
+     "pesca_fondo": 1
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Shipping_Crate.webp",
+   "espansione": "rifornimento"
+  },
+  "3117": {
+   "id": "3117",
+   "tipo": "oggetto",
+   "en": "Stew Pot",
+   "nome": "Pentola",
+   "testo": "Usa l'effetto del lato oro di un assistente tuo o di un avversario.",
+   "effetto": [
+    {
+     "speciale": "pentola"
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Stew_Pot.webp",
+   "espansione": "rifornimento"
+  },
+  "3118": {
+   "id": "3118",
+   "tipo": "oggetto",
+   "en": "Stone Rubbing",
+   "nome": "Ricalco su Pietra",
+   "testo": "Azione gratuita: guadagna 1 bussola e 1 tavoletta.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1,
+      "tavoletta": 1
+     }
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Stone_Rubbing.webp",
+   "espansione": "rifornimento"
+  },
+  "3119": {
+   "id": "3119",
+   "tipo": "oggetto",
+   "en": "Surveyor's Set",
+   "nome": "Kit del Topografo",
+   "testo": "Scopri un sito con uno sconto di 2 bussole.",
+   "effetto": [
+    {
+     "scava": {
+      "sconto_scoperta": {
+       "bussola": 2
+      },
+      "solo_scoperta": true
+     }
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Surveyors_Set.webp",
+   "espansione": "rifornimento"
+  },
+  "3120": {
+   "id": "3120",
+   "tipo": "oggetto",
+   "en": "Thermometer",
+   "nome": "Termometro",
+   "testo": "Scegli secondo quante altre carte hai in gioco: 0+ pesca 1 carta; 3+ 1 bussola e migliora; 8+ 2 bussole e migliora.",
+   "effetto": [
+    {
+     "speciale": "termometro"
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Thermometer.webp",
+   "espansione": "rifornimento"
+  },
+  "3201": {
+   "id": "3201",
+   "tipo": "artefatto",
+   "en": "Alabaster Statue",
+   "nome": "Statua d'Alabastro",
+   "testo": "Fai avanzare la ricerca con uno sconto di 2 tavolette. Poi, se hai scelto la lente, esilia una carta; altrimenti pesca 1 carta.",
+   "effetto": [
+    {
+     "ricerca": {
+      "segnalino": "qualsiasi",
+      "sconto": {
+       "tavoletta": 2
+      }
+     }
+    },
+    {
+     "speciale": "dopo_ricerca",
+     "lente": [
+      {
+       "esilia": 1
+      }
+     ],
+     "altro": [
+      {
+       "pesca": 1
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Alabaster_Statue.webp",
+   "espansione": "rifornimento"
+  },
+  "3202": {
+   "id": "3202",
+   "tipo": "artefatto",
+   "en": "Beads of Mourning",
+   "nome": "Perle del Lutto",
+   "testo": "Prendi una Paura in mano. Migliora una risorsa per ogni Paura che hai in mano e in gioco (massimo 3).",
+   "effetto": [
+    {
+     "paura_mano": 1
+    },
+    {
+     "speciale": "lutto",
+     "per": [
+      {
+       "migliora": 1
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Beads_of_Mourning.webp",
+   "espansione": "rifornimento"
+  },
+  "3203": {
+   "id": "3203",
+   "tipo": "artefatto",
+   "en": "Charmer's Flute",
+   "nome": "Flauto dell'Incantatore",
+   "testo": "Rimetti in cima al mazzo una carta che hai giocato. OPPURE attiva un sito di livello I occupato da un altro giocatore.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "in_cima": 1
+       }
+      ],
+      [
+       {
+        "attiva": {
+         "livello": "1",
+         "altrui": true
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Charmers_Flute.webp",
+   "espansione": "rifornimento"
+  },
+  "3204": {
+   "id": "3204",
+   "tipo": "artefatto",
+   "en": "Coins of Mourning",
+   "nome": "Monete del Lutto",
+   "testo": "Prendi una Paura in mano. Guadagna 1 moneta per ogni Paura che hai in mano e in gioco (massimo 3).",
+   "effetto": [
+    {
+     "paura_mano": 1
+    },
+    {
+     "speciale": "lutto",
+     "per": [
+      {
+       "g": {
+        "moneta": 1
+       }
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Coins_of_Mourning.webp",
+   "espansione": "rifornimento"
+  },
+  "3205": {
+   "id": "3205",
+   "tipo": "artefatto",
+   "en": "Cursed Runes",
+   "nome": "Rune Maledette",
+   "testo": "Guadagna 2 tavolette. Puoi riprendere in mano una Paura dalla tua area di gioco.",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 2
+     }
+    },
+    {
+     "speciale": "paura_in_mano"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Cursed_Runes.webp",
+   "espansione": "rifornimento"
+  },
+  "3206": {
+   "id": "3206",
+   "tipo": "artefatto",
+   "en": "Fins of Tekal",
+   "nome": "Pinne di Tekal",
+   "testo": "Ottieni 2 Barche. Fai un'altra azione principale in questo turno.",
+   "effetto": [
+    {
+     "viaggio": [
+      "barca",
+      "barca"
+     ]
+    },
+    {
+     "speciale": "azione_extra"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Fins_of_Tekal.webp",
+   "espansione": "rifornimento"
+  },
+  "3207": {
+   "id": "3207",
+   "tipo": "artefatto",
+   "en": "Footprints of Artan",
+   "nome": "Impronte di Artan",
+   "testo": "Ottieni 2 Auto. Fai un'altra azione principale in questo turno.",
+   "effetto": [
+    {
+     "viaggio": [
+      "auto",
+      "auto"
+     ]
+    },
+    {
+     "speciale": "azione_extra"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Footprints_of_Artan.webp",
+   "espansione": "rifornimento"
+  },
+  "3208": {
+   "id": "3208",
+   "tipo": "artefatto",
+   "en": "Grand Tribute Altar",
+   "nome": "Grande Altare dei Tributi",
+   "testo": "Guadagna 1 gioiello. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",
+   "effetto": [
+    {
+     "g": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "costo_misto": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "res://assets/carte/Grand_Tribute_Altar.webp",
+   "espansione": "rifornimento"
+  },
+  "3209": {
+   "id": "3209",
+   "tipo": "artefatto",
+   "en": "Greater Tribute Altar",
+   "nome": "Altare Maggiore dei Tributi",
+   "testo": "Guadagna 1 punta di freccia. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    }
+   ],
+   "costo_misto": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Greater_Tribute_Altar.webp",
+   "espansione": "rifornimento"
+  },
+  "3210": {
+   "id": "3210",
+   "tipo": "artefatto",
+   "en": "Guardian's Maw",
+   "nome": "Fauci del Guardiano",
+   "testo": "Gira a faccia in giù il dono non usato di un tuo guardiano per guadagnare 2 punte di freccia.",
+   "effetto": [
+    {
+     "speciale": "spendi_dono",
+     "poi": [
+      {
+       "g": {
+        "freccia": 2
+       }
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Guardians_Maw.webp",
+   "espansione": "rifornimento"
+  },
+  "3211": {
+   "id": "3211",
+   "tipo": "artefatto",
+   "en": "Lesser Tribute Altar",
+   "nome": "Altare Minore dei Tributi",
+   "testo": "Pesca 1 carta dal fondo del tuo mazzo. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",
+   "effetto": [
+    {
+     "pesca_fondo": 1
+    }
+   ],
+   "costo_misto": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Lesser_Tribute_Altar.webp",
+   "espansione": "rifornimento"
+  },
+  "3212": {
+   "id": "3212",
+   "tipo": "artefatto",
+   "en": "Mirror Stone",
+   "nome": "Pietra Specchio",
+   "testo": "Attiva un sito di campo o di livello I occupato.",
+   "effetto": [
+    {
+     "attiva": {
+      "livelli": [
+       "0",
+       "1"
+      ],
+      "occupato": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Mirror_Stone.webp",
+   "espansione": "rifornimento"
+  },
+  "3213": {
+   "id": "3213",
+   "tipo": "artefatto",
+   "en": "Obsidian Feathers",
+   "nome": "Piume d'Ossidiana",
+   "testo": "Pesca 1 carta. Metti una punta di freccia sul tuo quaderno: la guadagni dopo la prossima ricerca col quaderno.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "speciale": "frecce_quaderno"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Obsidian_Feathers.webp",
+   "espansione": "rifornimento"
+  },
+  "3214": {
+   "id": "3214",
+   "tipo": "artefatto",
+   "en": "Ominous Chalice",
+   "nome": "Calice Infausto",
+   "testo": "Guadagna 1 moneta e migliora una risorsa. Se esili questa carta, prendi una Paura e 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "se_esiliata": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "moneta": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 1,
+   "punti": -1,
+   "img": "res://assets/carte/Ominous_Chalice.webp",
+   "espansione": "rifornimento"
+  },
+  "3215": {
+   "id": "3215",
+   "tipo": "artefatto",
+   "en": "Ominous Medallion",
+   "nome": "Medaglione Infausto",
+   "testo": "Esilia una carta. Se esili questa carta, prendi una Paura.",
+   "effetto": [
+    {
+     "esilia": 1
+    }
+   ],
+   "se_esiliata": [
+    {
+     "paura": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": -2,
+   "img": "res://assets/carte/Ominous_Medallion.webp",
+   "espansione": "rifornimento"
+  },
+  "3216": {
+   "id": "3216",
+   "tipo": "artefatto",
+   "en": "Ominous Warpaint",
+   "nome": "Pittura di Guerra Infausta",
+   "testo": "Sconfiggi gratis un guardiano su un sito dove hai un archeologo. Se esili questa carta, prendi 2 Paure.",
+   "effetto": [
+    {
+     "sconfiggi": {
+      "gratis": true,
+      "solo_mio_sito": true
+     }
+    }
+   ],
+   "se_esiliata": [
+    {
+     "paura": 1
+    },
+    {
+     "paura": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": -3,
+   "img": "res://assets/carte/Ominous_Warpaint.webp",
+   "espansione": "rifornimento"
+  },
+  "3217": {
+   "id": "3217",
+   "tipo": "artefatto",
+   "en": "Pathfinder's Mantle",
+   "nome": "Mantello del Pioniere",
+   "testo": "Ricolloca un tuo archeologo piazzato su un sito di livello I o II e attivalo.",
+   "effetto": [
+    {
+     "ricolloca": {
+      "da": "qualsiasi",
+      "a": [
+       "1",
+       "2"
+      ],
+      "attiva": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 5,
+   "punti": 3,
+   "img": "res://assets/carte/Pathfinders_Mantle.webp",
+   "espansione": "rifornimento"
+  },
+  "3218": {
+   "id": "3218",
+   "tipo": "artefatto",
+   "en": "Ritual Incense",
+   "nome": "Incenso Rituale",
+   "testo": "Pesca 1 carta e usa il lato argento di un assistente della riserva. OPPURE, se l'hai giocata dalla mano, esiliala per pescare 1 carta e usare il lato oro.",
+   "effetto": [
+    {
+     "speciale": "incenso"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Ritual_Incense.webp",
+   "espansione": "rifornimento"
+  },
+  "3219": {
+   "id": "3219",
+   "tipo": "artefatto",
+   "en": "Ruby Pedestal",
+   "nome": "Piedistallo di Rubino",
+   "testo": "Togli dal gioco un idolo da uno dei tuoi spazi per guadagnare 1 gioiello.",
+   "effetto": [
+    {
+     "speciale": "togli_idolo",
+     "poi": [
+      {
+       "g": {
+        "gioiello": 1
+       }
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Ruby_Pedestal.webp",
+   "espansione": "rifornimento"
+  },
+  "3220": {
+   "id": "3220",
+   "tipo": "artefatto",
+   "en": "Runechime",
+   "nome": "Campanello Runico",
+   "testo": "Guadagna 1 tavoletta e ricarica il dono di un guardiano.",
+   "effetto": [
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    },
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Runechime.webp",
+   "espansione": "rifornimento"
+  },
+  "3221": {
+   "id": "3221",
+   "tipo": "artefatto",
+   "en": "Sistrum",
+   "nome": "Sistro",
+   "testo": "Guadagna 1 punta di freccia e ricarica il dono di un guardiano.",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    },
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Sistrum.webp",
+   "espansione": "rifornimento"
+  },
+  "3222": {
+   "id": "3222",
+   "tipo": "artefatto",
+   "en": "Stones of Mourning",
+   "nome": "Pietre del Lutto",
+   "testo": "Prendi una Paura in mano. Guadagna 1 tavoletta per ogni Paura che hai in mano e in gioco (massimo 3).",
+   "effetto": [
+    {
+     "paura_mano": 1
+    },
+    {
+     "speciale": "lutto",
+     "per": [
+      {
+       "g": {
+        "tavoletta": 1
+       }
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Stones_of_Mourning.webp",
+   "espansione": "rifornimento"
+  },
+  "3223": {
+   "id": "3223",
+   "tipo": "artefatto",
+   "en": "Sunstone Amulet",
+   "nome": "Amuleto di Pietra Solare",
+   "testo": "Compra un artefatto con uno sconto di 3 bussole e mettilo in mano senza usarne l'effetto.",
+   "effetto": [
+    {
+     "compra": {
+      "tipo": "artefatto",
+      "sconto": {
+       "bussola": 3
+      },
+      "mano": true
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Sunstone_Amulet.webp",
+   "espansione": "rifornimento"
+  },
+  "3224": {
+   "id": "3224",
+   "tipo": "artefatto",
+   "en": "The Golden Wing",
+   "nome": "L'Ala d'Oro",
+   "testo": "Guadagna 3 monete. Per questo round un Aereo ti costa 1 moneta.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 3
+     }
+    },
+    {
+     "speciale": "aereo_moneta"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/The_Golden_Wing.webp",
+   "espansione": "rifornimento"
+  },
+  "3225": {
+   "id": "3225",
+   "tipo": "artefatto",
+   "en": "Totem of Trade",
+   "nome": "Totem del Commercio",
+   "testo": "Migliora due volte una risorsa.",
+   "effetto": [
+    {
+     "migliora": 1
+    },
+    {
+     "migliora": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Totem_of_Trade.webp",
+   "espansione": "rifornimento"
+  },
+  "3226": {
+   "id": "3226",
+   "tipo": "artefatto",
+   "en": "Turquoise Statue",
+   "nome": "Statua di Turchese",
+   "testo": "Fai avanzare la ricerca con uno sconto di 1 punta di freccia. Poi, se hai scelto la lente, esilia una carta; altrimenti pesca 1 carta.",
+   "effetto": [
+    {
+     "ricerca": {
+      "segnalino": "qualsiasi",
+      "sconto": {
+       "freccia": 1
+      }
+     }
+    },
+    {
+     "speciale": "dopo_ricerca",
+     "lente": [
+      {
+       "esilia": 1
+      }
+     ],
+     "altro": [
+      {
+       "pesca": 1
+      }
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Turquoise_Statue.webp",
+   "espansione": "rifornimento"
+  },
+  "3227": {
+   "id": "3227",
+   "tipo": "artefatto",
+   "en": "Twin-faced Oracle",
+   "nome": "Oracolo Bifronte",
+   "testo": "Pesca 1 carta e pesca 1 carta dal fondo del tuo mazzo.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "pesca_fondo": 1
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Twin-faced_Oracle.webp",
+   "espansione": "rifornimento"
+  },
+  "3228": {
+   "id": "3228",
+   "tipo": "artefatto",
+   "en": "Untainted Ruby",
+   "nome": "Rubino Incontaminato",
+   "testo": "Se non hai Paure nella tua area di gioco, guadagna 1 gioiello.",
+   "effetto": [
+    {
+     "speciale": "rubino_puro"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Untainted_Ruby.webp",
+   "espansione": "rifornimento"
+  },
+  "3229": {
+   "id": "3229",
+   "tipo": "artefatto",
+   "en": "Waystones",
+   "nome": "Pietre di Passaggio",
+   "testo": "Scambia di posto due tessere sito di livello I sulla mappa. Attivane una.",
+   "effetto": [
+    {
+     "speciale": "pietre_passaggio"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "res://assets/carte/Waystones.webp",
+   "espansione": "rifornimento"
+  },
+  "3230": {
+   "id": "3230",
+   "tipo": "artefatto",
+   "en": "Wings of Ara-Anu",
+   "nome": "Ali di Ara-Anu",
+   "testo": "Ottieni 2 Aerei. Fai un'altra azione principale in questo turno.",
+   "effetto": [
+    {
+     "viaggio": [
+      "aereo",
+      "aereo"
+     ]
+    },
+    {
+     "speciale": "azione_extra"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Wings_of_Ara-Anu.webp",
+   "espansione": "rifornimento"
   }
  },
  "mazzi_iniziali": {

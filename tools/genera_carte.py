@@ -198,6 +198,63 @@ carta("1013",I,"Divine Guidance","Guida Divina","Azione gratuita: guadagna 1 bus
 carta("1016",I,"Meditation","Meditazione","Azione gratuita: guadagna 1 moneta. OPPURE azione gratuita: esilia una carta. OPPURE esilia questa carta per compiere un rituale.",[{"o":[[{"gratis":True},G(moneta=1)],[{"gratis":True},{"esilia":1}],[{"speciale":"rituale_esiliando"}]]}],capo="mistico")
 carta("1015",I,"Worldly Goods","Beni Terreni","Azione gratuita: guadagna 1 moneta. OPPURE azione gratuita: pesca 1 carta. OPPURE esilia questa carta per compiere un rituale.",[{"o":[[{"gratis":True},G(moneta=1)],[{"gratis":True},{"pesca":1}],[{"speciale":"rituale_esiliando"}]]}],capo="mistico")
 
+
+# ---------------- RIFORNIMENTO INASPETTATO (Surprise Shipment) ----------------
+ESI = {"esilia": 1}; PES = {"pesca": 1}; MIG = {"migliora": 1}
+EXTRA = {"speciale": "azione_extra"}
+def dopo(lente, altro): return {"speciale": "dopo_ricerca", "lente": lente, "altro": altro}
+carta("3101",O,"Buggy","Buggy","Azione gratuita: ottieni 1 Auto e guadagna 1 bussola.",[{"viaggio":["auto"]},G(bussola=1)],gratis=True)
+carta("3102",O,"Calendar","Calendario","A seconda del round: I 1 moneta ed esilia; II 1 bussola ed esilia; III 1 bussola e 1 tavoletta; IV pesca e 1 tavoletta; V pesca e ricarica un dono.",[{"speciale":"calendario"}],
+      per_round=[[G(moneta=1),ESI],[G(bussola=1),ESI],[G(bussola=1,tavoletta=1)],[PES,G(tavoletta=1)],[PES,{"speciale":"ricarica_dono"}]])
+carta("3103",O,"Crossbow","Balestra","Per ogni guardiano sui siti che occupi e per ogni guardiano sconfitto (massimo 3): esilia una carta oppure guadagna 1 bussola.",[{"speciale":"balestra"}])
+carta("3104",O,"Digging Knife","Coltello da Scavo","Azione gratuita: guadagna 1 punta di freccia.",[G(freccia=1)],gratis=True)
+carta("3105",O,"Fancy Tea Set","Servizio da Tè","Rimetti in cima al mazzo una carta che hai giocato. Chi possiede questa carta vince i pareggi.",[{"in_cima":1}],vince_pareggi=True)
+carta("3106",O,"Glider","Aliante","Azione gratuita: ottieni 1 Aereo e guadagna 1 bussola.",[{"viaggio":["aereo"]},G(bussola=1)],gratis=True)
+carta("3107",O,"Hammer","Martello","Esilia una carta e guadagna 1 moneta.",[ESI,G(moneta=1)])
+carta("3108",O,"Idol Research","Studio degli Idoli","Usa uno qualsiasi degli effetti degli spazi idolo della tua plancia.",[{"speciale":"effetto_slot_idolo","blu":True}])
+carta("3109",O,"Kitty","Gattino","Attiva un sito di campo occupato.",[{"attiva":{"livello":"campo","occupato":True}}])
+carta("3110",O,"Llama","Lama","Guadagna 1 moneta, pesca 1 carta e migliora una risorsa.",[G(moneta=1),PES,MIG])
+carta("3111",O,"Metal Detector","Metal Detector","Azione gratuita: guadagna 3 monete. OPPURE compra un artefatto con uno sconto di 2 bussole.",[{"o":[[{"gratis":True},G(moneta=3)],[{"compra":{"tipo":"artefatto","sconto":{"bussola":2}}}]]}])
+carta("3112",O,"Motorboat","Motoscafo","Azione gratuita: ottieni 1 Barca e guadagna 1 bussola.",[{"viaggio":["barca"]},G(bussola=1)],gratis=True)
+carta("3113",O,"Plaster Casting","Calco in Gesso","Guadagna 1 bussola e 1 tavoletta. Per il resto del round guadagni 1 tavoletta ogni volta che sconfiggi un guardiano.",[G(bussola=1,tavoletta=1),{"speciale":"calco"}])
+carta("3114",O,"Puppy","Cucciolo","Attiva un sito di campo non occupato.",[{"attiva":{"livello":"campo","libero":True}}])
+carta("3115",O,"Rope Ladder","Scala di Corda","Attiva un sito nella riga subito sopra un tuo archeologo. Se è un sito di livello II, prendi 2 Paure.",[{"speciale":"scala_corda"}])
+carta("3116",O,"Shipping Crate","Cassa di Spedizione","Compra un oggetto con uno sconto di 2 monete. Pesca 1 carta dal fondo del tuo mazzo.",[{"compra":{"tipo":"oggetto","sconto":{"moneta":2}}},{"pesca_fondo":1}])
+carta("3117",O,"Stew Pot","Pentola","Usa l'effetto del lato oro di un assistente tuo o di un avversario.",[{"speciale":"pentola"}])
+carta("3118",O,"Stone Rubbing","Ricalco su Pietra","Azione gratuita: guadagna 1 bussola e 1 tavoletta.",[G(bussola=1,tavoletta=1)],gratis=True)
+carta("3119",O,"Surveyor's Set","Kit del Topografo","Scopri un sito con uno sconto di 2 bussole.",[{"scava":{"sconto_scoperta":{"bussola":2},"solo_scoperta":True}}])
+carta("3120",O,"Thermometer","Termometro","Scegli secondo quante altre carte hai in gioco: 0+ pesca 1 carta; 3+ 1 bussola e migliora; 8+ 2 bussole e migliora.",[{"speciale":"termometro"}])
+carta("3201",A,"Alabaster Statue","Statua d'Alabastro","Fai avanzare la ricerca con uno sconto di 2 tavolette. Poi, se hai scelto la lente, esilia una carta; altrimenti pesca 1 carta.",[{"ricerca":{"segnalino":"qualsiasi","sconto":{"tavoletta":2}}},dopo([ESI],[PES])])
+carta("3202",A,"Beads of Mourning","Perle del Lutto","Prendi una Paura in mano. Migliora una risorsa per ogni Paura che hai in mano e in gioco (massimo 3).",[{"paura_mano":1},{"speciale":"lutto","per":[MIG]}])
+carta("3203",A,"Charmer's Flute","Flauto dell'Incantatore","Rimetti in cima al mazzo una carta che hai giocato. OPPURE attiva un sito di livello I occupato da un altro giocatore.",[{"o":[[{"in_cima":1}],[{"attiva":{"livello":"1","altrui":True}}]]}])
+carta("3204",A,"Coins of Mourning","Monete del Lutto","Prendi una Paura in mano. Guadagna 1 moneta per ogni Paura che hai in mano e in gioco (massimo 3).",[{"paura_mano":1},{"speciale":"lutto","per":[G(moneta=1)]}])
+carta("3205",A,"Cursed Runes","Rune Maledette","Guadagna 2 tavolette. Puoi riprendere in mano una Paura dalla tua area di gioco.",[G(tavoletta=2),{"speciale":"paura_in_mano"}])
+carta("3206",A,"Fins of Tekal","Pinne di Tekal","Ottieni 2 Barche. Fai un'altra azione principale in questo turno.",[{"viaggio":["barca","barca"]},EXTRA])
+carta("3207",A,"Footprints of Artan","Impronte di Artan","Ottieni 2 Auto. Fai un'altra azione principale in questo turno.",[{"viaggio":["auto","auto"]},EXTRA])
+carta("3208",A,"Grand Tribute Altar","Grande Altare dei Tributi","Guadagna 1 gioiello. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",[G(gioiello=1)],costo_misto=True)
+carta("3209",A,"Greater Tribute Altar","Altare Maggiore dei Tributi","Guadagna 1 punta di freccia. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",[G(freccia=1)],costo_misto=True)
+carta("3210",A,"Guardian's Maw","Fauci del Guardiano","Gira a faccia in giù il dono non usato di un tuo guardiano per guadagnare 2 punte di freccia.",[{"speciale":"spendi_dono","poi":[G(freccia=2)]}])
+carta("3211",A,"Lesser Tribute Altar","Altare Minore dei Tributi","Pesca 1 carta dal fondo del tuo mazzo. Il costo di questa carta si paga con bussole e monete in qualsiasi combinazione.",[{"pesca_fondo":1}],costo_misto=True)
+carta("3212",A,"Mirror Stone","Pietra Specchio","Attiva un sito di campo o di livello I occupato.",[{"attiva":{"livelli":["0","1"],"occupato":True}}])
+carta("3213",A,"Obsidian Feathers","Piume d'Ossidiana","Pesca 1 carta. Metti una punta di freccia sul tuo quaderno: la guadagni dopo la prossima ricerca col quaderno.",[PES,{"speciale":"frecce_quaderno"}])
+carta("3214",A,"Ominous Chalice","Calice Infausto","Guadagna 1 moneta e migliora una risorsa. Se esili questa carta, prendi una Paura e 1 moneta.",[G(moneta=1),MIG],se_esiliata=[{"paura":1},G(moneta=1)])
+carta("3215",A,"Ominous Medallion","Medaglione Infausto","Esilia una carta. Se esili questa carta, prendi una Paura.",[ESI],se_esiliata=[{"paura":1}])
+carta("3216",A,"Ominous Warpaint","Pittura di Guerra Infausta","Sconfiggi gratis un guardiano su un sito dove hai un archeologo. Se esili questa carta, prendi 2 Paure.",[{"sconfiggi":{"gratis":True,"solo_mio_sito":True}}],se_esiliata=[{"paura":1},{"paura":1}])
+carta("3217",A,"Pathfinder's Mantle","Mantello del Pioniere","Ricolloca un tuo archeologo piazzato su un sito di livello I o II e attivalo.",[{"ricolloca":{"da":"qualsiasi","a":["1","2"],"attiva":True}}])
+carta("3218",A,"Ritual Incense","Incenso Rituale","Pesca 1 carta e usa il lato argento di un assistente della riserva. OPPURE, se l'hai giocata dalla mano, esiliala per pescare 1 carta e usare il lato oro.",[{"speciale":"incenso"}])
+carta("3219",A,"Ruby Pedestal","Piedistallo di Rubino","Togli dal gioco un idolo da uno dei tuoi spazi per guadagnare 1 gioiello.",[{"speciale":"togli_idolo","poi":[G(gioiello=1)]}])
+carta("3220",A,"Runechime","Campanello Runico","Guadagna 1 tavoletta e ricarica il dono di un guardiano.",[G(tavoletta=1),{"speciale":"ricarica_dono"}])
+carta("3221",A,"Sistrum","Sistro","Guadagna 1 punta di freccia e ricarica il dono di un guardiano.",[G(freccia=1),{"speciale":"ricarica_dono"}])
+carta("3222",A,"Stones of Mourning","Pietre del Lutto","Prendi una Paura in mano. Guadagna 1 tavoletta per ogni Paura che hai in mano e in gioco (massimo 3).",[{"paura_mano":1},{"speciale":"lutto","per":[G(tavoletta=1)]}])
+carta("3223",A,"Sunstone Amulet","Amuleto di Pietra Solare","Compra un artefatto con uno sconto di 3 bussole e mettilo in mano senza usarne l'effetto.",[{"compra":{"tipo":"artefatto","sconto":{"bussola":3},"mano":True}}])
+carta("3224",A,"The Golden Wing","L'Ala d'Oro","Guadagna 3 monete. Per questo round un Aereo ti costa 1 moneta.",[G(moneta=3),{"speciale":"aereo_moneta"}])
+carta("3225",A,"Totem of Trade","Totem del Commercio","Migliora due volte una risorsa.",[MIG,MIG])
+carta("3226",A,"Turquoise Statue","Statua di Turchese","Fai avanzare la ricerca con uno sconto di 1 punta di freccia. Poi, se hai scelto la lente, esilia una carta; altrimenti pesca 1 carta.",[{"ricerca":{"segnalino":"qualsiasi","sconto":{"freccia":1}}},dopo([ESI],[PES])])
+carta("3227",A,"Twin-faced Oracle","Oracolo Bifronte","Pesca 1 carta e pesca 1 carta dal fondo del tuo mazzo.",[PES,{"pesca_fondo":1}])
+carta("3228",A,"Untainted Ruby","Rubino Incontaminato","Se non hai Paure nella tua area di gioco, guadagna 1 gioiello.",[{"speciale":"rubino_puro"}])
+carta("3229",A,"Waystones","Pietre di Passaggio","Scambia di posto due tessere sito di livello I sulla mappa. Attivane una.",[{"speciale":"pietre_passaggio"}])
+carta("3230",A,"Wings of Ara-Anu","Ali di Ara-Anu","Ottieni 2 Aerei. Fai un'altra azione principale in questo turno.",[{"viaggio":["aereo","aereo"]},EXTRA])
+
 # ---- metadati dal modulo TTS (viaggio, costo, punti, immagine) ----
 meta = {}
 for riga in open(os.path.join(os.path.dirname(__file__), 'meta.txt')):
@@ -245,7 +302,7 @@ for id_, c in carte.items():
 # espansione dall'id
 for c in carte.values():
     i = c["id"]
-    c["espansione"] = "promo" if i.startswith("9") else ("capi" if i.startswith("1") and i != "1208" else "base")
+    c["espansione"] = "promo" if i.startswith("9") else ("rifornimento" if i.startswith("3") else ("capi" if i.startswith("1") and i != "1208" else "base"))
 # Paura: viaggio stivale
 carte["0000"]["viaggio"] = ["stivale"]; carte["0000"]["punti"] = -1
 

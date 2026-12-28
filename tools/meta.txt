@@ -148,3 +148,53 @@
 0001 Starter Exploration {'car': 1, 'color': 'Yellow'} All Cards/fronte/Exploration_8.webp
 0002 Starter Exploration {'boat': 1, 'color': 'Yellow'} All Cards/fronte/Exploration_9.webp
 0000 Fear Fear {'boot': 1, 'points': -1} All Cards/fronte/Fear.webp
+3101 Item Buggy {'car': 2, 'cost': 2, 'points': 2} All Cards/fronte/Buggy.webp
+3102 Item Calendar {'boat': 2, 'cost': 2, 'points': 1} All Cards/fronte/Calendar.webp
+3103 Item Crossbow {'car': 1, 'cost': 3, 'points': 2} All Cards/fronte/Crossbow.webp
+3104 Item Digging Knife {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Digging Knife.webp
+3105 Item Fancy Tea Set {'boat': 1, 'cost': 2, 'points': 2} All Cards/fronte/Fancy Tea Set.webp
+3106 Item Glider {'plane': 2, 'cost': 2, 'points': 1} All Cards/fronte/Glider.webp
+3107 Item Hammer {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Hammer.webp
+3108 Item Idol Research {'boat': 1, 'cost': 3, 'points': 1} All Cards/fronte/Idol Research.webp
+3109 Item Kitty {'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Kitty.webp
+3110 Item Llama {'car': 2, 'cost': 4, 'points': 2} All Cards/fronte/Llama.webp
+3111 Item Metal Detector {'car': 2, 'cost': 3, 'points': 2} All Cards/fronte/Metal Detector.webp
+3112 Item Motorboat {'boat': 2, 'cost': 2, 'points': 2} All Cards/fronte/Motorboat.webp
+3113 Item Plaster Casting {'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Plaster Casting.webp
+3114 Item Puppy {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Puppy.webp
+3115 Item Rope Ladder {'boat': 1, 'car': 1, 'cost': 4, 'points': 2} All Cards/fronte/Rope Ladder.webp
+3116 Item Shipping Crate {'boat': 2, 'cost': 3, 'points': 1} All Cards/fronte/Shipping Crate.webp
+3117 Item Stew Pot {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Stew Pot.webp
+3118 Item Stone Rubbing {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Stone Rubbing.webp
+3119 Item Surveyor's Set {'boat': 2, 'cost': 2, 'points': 2} All Cards/fronte/Surveyors Set.webp
+3120 Item Thermometer {'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Thermometer.webp
+3201 Artifact Alabaster Statue {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Alabaster Statue.webp
+3202 Artifact Beads of Mourning {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Beads of Mourning.webp
+3203 Artifact Charmer's Flute {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Charmers Flute.webp
+3204 Artifact Coins of Mourning {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Coins of Mourning.webp
+3205 Artifact Cursed Runes {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Cursed Runes.webp
+3206 Artifact Fins of Tekal {'plane': 1, 'cost': 2, 'points': 2} All Cards/fronte/Fins of Tekal.webp
+3207 Artifact Footprints of Artan {'plane': 1, 'cost': 2, 'points': 2} All Cards/fronte/Footprints of Artan.webp
+3208 Artifact Grand Tribute Altar {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Grand Tribute Altar.webp
+3209 Artifact Greater Tribute Altar {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Greater Tribute Altar.webp
+3210 Artifact Guardian's Maw {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Guardians Maw.webp
+3211 Artifact Lesser Tribute Altar {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Lesser Tribute Altar.webp
+3212 Artifact Mirror Stone {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Mirror Stone.webp
+3213 Artifact Obsidian Feathers {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Obsidian Feathers.webp
+3214 Artifact Ominous Chalice {'plane': 1, 'cost': 1, 'points': -1} All Cards/fronte/Ominous Chalice.webp
+3215 Artifact Ominous Medallion {'plane': 1, 'cost': 2, 'points': -2} All Cards/fronte/Ominous Medallion.webp
+3216 Artifact Ominous Warpaint {'plane': 1, 'cost': 2, 'points': -3} All Cards/fronte/Ominous Warpaint.webp
+3217 Artifact Pathfinder's Mantle {'plane': 1, 'cost': 5, 'points': 3} All Cards/fronte/Pathfinders Mantle.webp
+3218 Artifact Ritual Incense {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Ritual Incense.webp
+3219 Artifact Ruby Pedestal {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Ruby Pedestal.webp
+3220 Artifact Runechime {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Runechime.webp
+3221 Artifact Sistrum {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Sistrum.webp
+3222 Artifact Stones of Mourning {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Stones of Mourning.webp
+3223 Artifact Sunstone Amulet {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Sunstone Amulet.webp
+3224 Artifact The Golden Wing {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/The Golden Wing.webp
+3225 Artifact Totem of Trade {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Totem of Trade.webp
+3226 Artifact Turquoise Statue {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Turquoise Statue.webp
+3227 Artifact Twin-faced Oracle {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Twin-faced Oracle.webp
+3228 Artifact Untainted Ruby {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Untainted Ruby.webp
+3229 Artifact Waystones {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Waystones.webp
+3230 Artifact Wings of Ara-Anu {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Wings of Ara-Anu.webp

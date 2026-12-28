@@ -83,8 +83,8 @@ static func _indicizza() -> void:
 	var ids := []
 	var carte := Dati.tutte_le_carte()
 	for id in carte:
-		if carte[id]["tipo"] in ["oggetto", "artefatto"]:
-			ids.append(str(id))
+		if carte[id]["tipo"] in ["oggetto", "artefatto"] and carte[id].get("espansione", "base") in ["base", "capi", "promo"]:
+			ids.append(str(id))   # la rete è stata addestrata senza le carte delle espansioni successive
 	ids.sort()
 	var k := 0
 	for id in ids:
@@ -96,8 +96,8 @@ static func _indicizza() -> void:
 		k += 1
 	for l in ["siti1", "siti2"]:
 		for t in Dati.lista(l):
-			if t.get("esp", "base") == "sentieri":
-				continue   # la rete è stata addestrata senza i pezzi di Sentieri Tortuosi
+			if t.get("esp", "base") in ["sentieri", "rifornimento"]:
+				continue   # la rete è stata addestrata senza i pezzi delle espansioni successive
 			_pos["s" + t["id"]] = k
 			k += 1
 	for t in Dati.lista("assistenti"):
