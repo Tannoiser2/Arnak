@@ -44,6 +44,7 @@ var tutorial = null          # gestore del tutorial (facoltativo)
 var ia_locale := true        # false sugli schermi remoti: l'IA gira sull'host
 var inoltra: Callable        # se impostato, le scelte vengono inviate all'host invece di applicarle
 var _finale_mostrato := false
+var DIM := Vector2(2400, 3377)   # dimensioni del tabellone in unità (dipende dal tempio scelto)
 
 func _ready() -> void:
 	theme = Stile.tema()
@@ -155,7 +156,7 @@ func _disponi() -> void:
 	if W <= 0:
 		return
 	var sx: float = clamp(W * 0.17, 250.0, L_SINISTRA)
-	var largh_tab: float = min(H * 2400.0 / 3377.0, W * 0.42)
+	var largh_tab: float = min(H * DIM.x / DIM.y, W * 0.42)
 	var dx: float = W - sx - largh_tab
 	get_node("Sinistra").position = Vector2(0, 0)
 	get_node("Sinistra").size = Vector2(sx, H)
@@ -190,6 +191,14 @@ func aggiorna() -> void:
 	var tav: Texture2D = Stile.tex(Dati.tabellone(m.s["lato"])["img"])
 	if _img_tab.texture != tav:
 		_img_tab.texture = tav
+		var dd: Array = Dati.tabellone(m.s["lato"]).get("dim", [2400, 3377])
+		if Vector2(dd[0], dd[1]) != DIM:
+			DIM = Vector2(dd[0], dd[1])
+			_img_tab.size = DIM
+			strato_tab.size = DIM
+			vista.imposta_contenuto(tab, DIM)
+			_disponi()
+			return
 	var visibile := _richiesta_mia(r)
 	if visibile:
 		for o in r["opzioni"]:
@@ -232,6 +241,8 @@ func _chiave_opzione(o: Dictionary) -> String:
 	if o.has("sito"):
 		return "sito:" + str(o["sito"])
 	if o.get("tipo", "") == "ricerca":
+		if id.begins_with("gufo:") or id.begins_with("passaggio:"):
+			return id
 		if int(o["casella"]) >= 100:
 			return "tempio:%d" % (int(o["casella"]) - 100)
 		var ponte: int = int(o.get("ponte", 0))
@@ -361,7 +372,23 @@ func _pt(x: float, y: float) -> Vector2:
 	return Vector2(x * P, y * P)
 
 func _pos_fraz(f: Array) -> Vector2:
-	return Vector2(float(f[0]) * 2400.0, float(f[1]) * 3377.0)
+	return Vector2(float(f[0]) * DIM.x, float(f[1]) * DIM.y)
+
+## Posizioni degli elementi fissi (fila delle carte, bastone, mazzi): dal tabellone se le indica.
+func _fila() -> Dictionary:
+	return Dati.tabellone(m.s["lato"]).get("fila", {})
+
+func _pos_slot(i: int) -> Vector2:
+	var f := _fila()
+	return _pos_fraz([f["slot_x"][i], f["y"]]) if not f.is_empty() else _pt(SLOT_X[i], 430)
+
+func _largh_carta() -> float:
+	var f := _fila()
+	return float(f["largh"]) * DIM.x if not f.is_empty() else 330.0
+
+func _pos_mazzo(k: String) -> Vector2:
+	var f := _fila()
+	return _pos_fraz(f["mazzi"][k]) if not f.is_empty() else _pt(MAZZI[k].x, MAZZI[k].y)
 
 func _disegna_tabellone() -> void:
 	for ch in strato_tab.get_children():
@@ -374,28 +401,33 @@ func _disegna_tabellone() -> void:
 	for i in art.size():
 		var slot: int = rnd - 1 - i
 		if slot >= 0:
-			_carta_sul_tabellone(art[i], _pt(SLOT_X[slot], 430))
+			_carta_sul_tabellone(art[i], _pos_slot(slot))
 	for i in ogg.size():
 		var slot: int = rnd + i
 		if slot <= 5:
-			_carta_sul_tabellone(ogg[i], _pt(SLOT_X[slot], 430))
+			_carta_sul_tabellone(ogg[i], _pos_slot(slot))
 	# bastone della luna
 	var luna := ColorRect.new()
 	luna.color = Color(0.55, 0.85, 1.0, 0.85)
 	luna.size = Vector2(26, 300)
 	luna.position = _pt(LUNA_X[rnd - 1], 270) - Vector2(13, 40)
+	if not _fila().is_empty():
+		var a := _pos_fraz([_fila()["luna_x"][rnd - 1], _fila()["luna_y"][0]])
+		var b := _pos_fraz([_fila()["luna_x"][rnd - 1], _fila()["luna_y"][1]])
+		luna.size = Vector2(20, b.y - a.y)
+		luna.position = a - Vector2(10, 0)
 	luna.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strato_tab.add_child(luna)
 	# mazzi e pile
-	_contatore(_pt(MAZZI["artefatti"].x, MAZZI["artefatti"].y), str(s["pile"]["artefatti"].size()), 64)
-	_contatore(_pt(MAZZI["oggetti"].x, MAZZI["oggetti"].y), str(s["pile"]["oggetti"].size()), 64)
-	_contatore(_pt(MAZZI["paura"].x, MAZZI["paura"].y), str(s["pile"]["paura"]), 64)
-	_contatore(_pt(MAZZI["esilio_a"].x, MAZZI["esilio_a"].y), str(s["esilio"]["artefatti"].size()), 48)
-	_contatore(_pt(MAZZI["esilio_o"].x, MAZZI["esilio_o"].y), str(s["esilio"]["oggetti"].size()), 48)
+	_contatore(_pos_mazzo("artefatti"), str(s["pile"]["artefatti"].size()), 64)
+	_contatore(_pos_mazzo("oggetti"), str(s["pile"]["oggetti"].size()), 64)
+	_contatore(_pos_mazzo("paura"), str(s["pile"]["paura"]), 64)
+	_contatore(_pos_mazzo("esilio_a"), str(s["esilio"]["artefatti"].size()), 48)
+	_contatore(_pos_mazzo("esilio_o"), str(s["esilio"]["oggetti"].size()), 48)
 	# cima del mazzo (Bussola di Precisione, Canna da Pesca)
 	for t in ["artefatti", "oggetti"]:
 		if s["pile"][t].size() > 0 and _opz_mappa.has("carta:" + str(s["pile"][t][0])):
-			_carta_sul_tabellone(s["pile"][t][0], _pt(MAZZI[t].x, MAZZI[t].y))
+			_carta_sul_tabellone(s["pile"][t][0], _pos_mazzo(t))
 	# siti
 	var tabd := Dati.tabellone(s["lato"])
 	for c in tabd["campo"]:
@@ -419,11 +451,22 @@ func _disegna_tabellone() -> void:
 				for k in bb.size():
 					if bb[k] != "":
 						_immagine(strato_tab, Dati.per_id("bonus", bb[k])["img"], _pos_fraz(casella["tessere"][k]["pos"]), 118)
-			for seg in ["lente", "quaderno"]:
+			for seg in ["lente", "quaderno", "lanterna"]:
 				for v in casella["costi"].size() if casella.has("costi") else 1:
 					var k := "ricerca:%s:%d" % [seg, ci] + (":%d" % v if v > 0 else "")
 					var o = _opz_mappa.get(k)
 					if o == null or m.riga_dopo(m.s["giocatori"][int(m.richiesta()["giocatore"])], seg) != int(r["riga"]):
+						continue
+					if tabd.has("passaggi"):
+						# Gufo: ogni ponte è un collegamento fra due lastre; le zone dei tre segnalini sono impilate
+						var zg := Control.new()
+						zg.size = Vector2(220, 64)
+						zg.position = _pos_fraz(casella["costi"][v]["pos"]) - zg.size / 2.0 + Vector2(0, {"lente": -70, "quaderno": 0, "lanterna": 70}[seg])
+						strato_tab.add_child(zg)
+						_rendi_interattivo(zg, k)
+						var lg := Stile.etichetta({"lente": "Lente", "quaderno": "Quaderno", "lanterna": "Lanterna"}[seg], 28, Stile.INCHIOSTRO, "titolo")
+						lg.position = Vector2(14, 10)
+						zg.add_child(lg)
 						continue
 					var due_ponti: bool = casella.has("costi") and casella["costi"].size() > 1
 					var centro: Vector2 = _pos_fraz(casella["costi"][v]["pos"]) if due_ponti else p
@@ -446,10 +489,13 @@ func _disegna_tabellone() -> void:
 			z.position = _pos_fraz(spazi[1]["pos"]) - Vector2(80, 100)
 			strato_tab.add_child(z)
 			_rendi_interattivo(z, "ricerca:%s:-1" % k)
-	for pi in PILE_TEMPIO.size():
+	for pi in s["tempio"]["pile"].size():
 		var n: int = s["tempio"]["pile"][pi]
-		var cen := _pt(PILE_TEMPIO[pi].x, PILE_TEMPIO[pi].y)
-		_contatore(cen, str(n), 40)
+		var pd: Dictionary = tabd["tempio"]["pile"][pi]
+		var cen := _pos_fraz(pd["pos"]) if pd.has("pos") else _pt(PILE_TEMPIO[pi].x, PILE_TEMPIO[pi].y)
+		if pd.has("pos") and n > 0:
+			_immagine(strato_tab, Dati.tessere()["retro_idolo"] if pd.get("idolo", false) else Dati.tessere()["immagini"]["gufo_%d" % int(pd["punti"])], cen, 150)
+		_contatore(cen + (Vector2(60, 50) if pd.has("pos") else Vector2.ZERO), str(n), 40)
 		var kt := "tempio:%d" % pi
 		if _opz_mappa.has(kt):
 			var z := Control.new()
@@ -460,28 +506,55 @@ func _disegna_tabellone() -> void:
 	# segnalini di ricerca dei giocatori
 	for gi in s["n"]:
 		var g: Dictionary = s["giocatori"][gi]
-		for seg in ["lente", "quaderno"]:
+		for seg in m.segnalini(g):
 			var pos: Dictionary = g[seg]
 			var punto := Vector2.ZERO
 			var r: int = pos["r"]
-			if r == 0:
+			if pos.has("pass"):
+				punto = _pos_fraz(tabd["passaggi"][int(pos["pass"])]["pos"])
+			elif r == 0 and tabd.has("partenza"):
+				punto = _pos_fraz(tabd["partenza"]) + Vector2(110 * gi - 165, {"lente": -40, "quaderno": 20, "lanterna": 80}[seg])
+			elif r == 0:
 				punto = Vector2(1584 + 160 * gi + 120, 3377 - 70 - (0 if seg == "lente" else 60))
 			elif r > tabd["ricerca"].size():
 				punto = _pos_fraz(spazi[min(int(g["tempio_pos"]), 3)]["pos"])
 			else:
 				punto = _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(pos["c"])]["pos"])
-			punto += Vector2((gi - 1.5) * 48.0, (0 if seg == "lente" else 46) - 30)
+			if r > 0 or not tabd.has("partenza"):
+				punto += Vector2((gi - 1.5) * 48.0, {"lente": 0, "quaderno": 46, "lanterna": 92}[seg] - 30)
 			_immagine(strato_tab, "res://assets/gettoni/%s_%s.webp" % [seg, g["colore"]], punto, 70)
 	if s.get("solo", false):
 		var rv: Dictionary = s["rivale"]
 		var r: int = rv["lente"]["r"]
 		if r > 0:
 			var punto: Vector2 = _pos_fraz(spazi[min(int(rv["tempio_pos"]), 3)]["pos"]) if r > tabd["ricerca"].size() else _pos_fraz(tabd["ricerca"][r - 1]["caselle"][int(rv["lente"]["c"])]["pos"])
+			if rv["lente"].has("pass"):
+				punto = _pos_fraz(tabd["passaggi"][int(rv["lente"]["pass"])]["pos"])
 			_meeple(punto + Vector2(70, -20), Color("#7a7a7a"), 0.8)
+		var rl: int = int(rv.get("lanterna", {"r": -1})["r"])
+		if rl > 0:
+			_meeple(_pos_fraz(tabd["ricerca"][rl - 1]["caselle"][int(rv["lanterna"]["c"])]["pos"]) + Vector2(70, 30), Color("#c9a227"), 0.7)
 
-## Assistenti da soccorrere (Serpente), artefatto custodito (Scimmia), guardiano sul percorso (Lucertola).
+## Assistenti da soccorrere (Serpente), artefatto custodito (Scimmia), guardiano sul percorso (Lucertola),
+## tessere e passaggi segreti del Gufo.
 func _disegna_percorso_speciale(tabd: Dictionary) -> void:
 	var s: Dictionary = m.s
+	for k in s.get("gufo", {}):
+		var gd: Dictionary = tabd["ricerca"][int(k.get_slice("_", 0)) - 1]["caselle"][int(k.get_slice("_", 1))]["gufo"]
+		_immagine(strato_tab, Dati.tessere()["immagini"]["gufo_%d" % int(s["gufo"][k])], _pos_fraz(gd["pos"]), 135, "gufo:" + k)
+	for pa in s.get("passaggi", []).size():
+		var st: Dictionary = s["passaggi"][pa]
+		var pp := _pos_fraz(tabd["passaggi"][pa]["pos"])
+		if st["premio"].has("gufo"):
+			_immagine(strato_tab, Dati.tessere()["immagini"]["gufo_%d" % int(st["premio"]["gufo"])], pp, 120)
+		elif str(st["premio"].get("idolo", "")) != "":
+			_immagine(strato_tab, Dati.tessere()["retro_idolo"], pp, 100)
+		if _opz_mappa.has("passaggio:%d" % pa):
+			var z := Control.new()
+			z.size = Vector2(170, 150)
+			z.position = pp - z.size / 2.0
+			strato_tab.add_child(z)
+			_rendi_interattivo(z, "passaggio:%d" % pa)
 	if tabd.has("soccorso") and s["soccorso"].size() > 0:
 		var p := _pos_fraz(tabd["soccorso"])
 		_immagine(strato_tab, Dati.per_id("assistenti", s["soccorso"][0])["img"], p, 150)
@@ -497,7 +570,7 @@ func _disegna_percorso_speciale(tabd: Dictionary) -> void:
 
 func _carta_sul_tabellone(uid: String, centro: Vector2) -> void:
 	var c := Dati.carta(uid)
-	_immagine(strato_tab, c.get("img", ""), centro, 330, "carta:" + uid, uid)
+	_immagine(strato_tab, c.get("img", ""), centro, _largh_carta(), "carta:" + uid, uid)
 
 func _contatore(centro: Vector2, testo: String, dim: int) -> void:
 	var l := Stile.etichetta(testo, dim, Color.WHITE, "titolo")

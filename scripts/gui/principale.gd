@@ -88,12 +88,13 @@ func _mostra_menu() -> void:
 	onl.pressed.connect(_mostra_online)
 	riga2.add_child(onl)
 
-const LATI := ["uccello", "serpente", "scimmia", "lucertola"]
+const LATI := ["uccello", "serpente", "scimmia", "lucertola", "gufo"]
 const LATI_NOTE := {
 	"uccello": "Il percorso consigliato per la prima partita.",
 	"serpente": "Viaggi più insidiosi, un ponte che costa un idolo e assistenti da soccorrere.",
 	"scimmia": "Tessere segrete, un artefatto custodito e due strade per lente e quaderno.",
-	"lucertola": "Un guardiano sbarra la strada e un vulcano cancella i siti: per esperti."}
+	"lucertola": "Un guardiano sbarra la strada e un vulcano cancella i siti: per esperti.",
+	"gufo": "Sentieri Tortuosi: tessere del Gufo da comprare lungo il percorso, passaggi segreti e una lanterna."}
 
 ## Quattro pulsanti con il disegno del tempio e il nome; sotto, una riga che spiega quello scelto.
 static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1.0) -> Control:
@@ -112,7 +113,7 @@ static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1
 		b.toggle_mode = true
 		b.button_group = gruppo
 		b.button_pressed = l == attuale
-		b.custom_minimum_size = Vector2(120, 118) * scala
+		b.custom_minimum_size = Vector2(104, 118) * scala
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_contents = true
 		b.add_theme_stylebox_override("normal", Stile.riquadro(Color(0.2, 0.15, 0.1), Color(0.35, 0.26, 0.16), 8, 3))
@@ -121,7 +122,8 @@ static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1
 		var im := TextureRect.new()
 		var at := AtlasTexture.new()
 		at.atlas = Stile.tex(Dati.tabellone(l)["img"])
-		at.region = Rect2(1590, 1060, 780, 380)
+		var reg: Array = Dati.tabellone(l).get("anteprima", [1590, 1060, 780, 380])
+		at.region = Rect2(reg[0], reg[1], reg[2], reg[3])
 		im.texture = at
 		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

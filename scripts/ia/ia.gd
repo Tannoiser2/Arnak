@@ -340,9 +340,11 @@ func _valuta_pesi(m: Motore, gi: int) -> float:
 	var coppie: float = min(float(rr["tavoletta"]), float(rr["freccia"])) + float(rr["gioiello"])
 	v += P["coppia"] * min(coppie, 4.0) * clamp(round_rim / 3.0, 0.3, 1.0)
 	# potenziale di ricerca: ogni riga in più apre punti futuri
-	var righe_lente: int = int(g["lente"]["r"])
+	var righe_lente: int = m.riga_esploratori(g)
 	var righe_quad: int = int(g["quaderno"]["r"])
 	v += futuro * (righe_lente * P["lente"] + righe_quad * P["quaderno"])
+	if int(g.get("lanterna", {"r": -1})["r"]) >= 0:
+		v += futuro * int(g["lente"]["r"]) * P["lente"] * 0.8
 	if int(g["lente"]["r"]) > m.Dati_righe(m):
 		v += P["tempio"] * futuro
 	# la ricerca rende sempre di più salendo: conta metà del passo successivo (punti convessi)

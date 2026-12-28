@@ -96,9 +96,13 @@ static func _indicizza() -> void:
 		k += 1
 	for l in ["siti1", "siti2"]:
 		for t in Dati.lista(l):
+			if t.get("esp", "base") == "sentieri":
+				continue   # la rete è stata addestrata senza i pezzi di Sentieri Tortuosi
 			_pos["s" + t["id"]] = k
 			k += 1
 	for t in Dati.lista("assistenti"):
+		if t.get("esp", "base") == "sentieri":
+			continue
 		_pos["a" + t["id"]] = k
 		_pos["p" + t["id"]] = k + 1
 		k += 2
@@ -147,7 +151,7 @@ static func tratti(m: Motore, gi: int) -> PackedFloat32Array:
 	x.append(min(fr + gm, 4.0) / 3.0)
 	# ricerca
 	var tab: Array = Dati.tabellone(s["lato"])["ricerca"]
-	var rl: int = int(g["lente"]["r"])
+	var rl: int = m.riga_esploratori(g)
 	var rq: int = int(g["quaderno"]["r"])
 	x.append(rl / 4.0)
 	x.append(rq / 4.0)
