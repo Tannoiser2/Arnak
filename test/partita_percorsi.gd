@@ -6,7 +6,7 @@ func _init() -> void:
 	var np: int = int(a[0]) if a.size() > 0 else 16
 	var err := 0
 	var capi := ["", "capitano", "falconiera", "baronessa", "professore", "esploratrice", "mistico"]
-	for lato in (a[1].split(",") if a.size() > 1 else ["uccello", "serpente", "scimmia", "lucertola", "gufo"]):
+	for lato in (a[1].split(",") if a.size() > 1 else ["uccello", "serpente", "scimmia", "lucertola", "gufo", "ragno"]):
 		var conta := {}
 		var punti := 0.0
 		var quanti := 0
@@ -29,7 +29,7 @@ func _init() -> void:
 					print("ERRORE blocco ", lato, " ", k)
 					err += 1
 					break
-				if r["gestore"] in ["scegli_bonus", "riscatta", "ass_riserva", "eruzione", "in_cima", "usa_idolo", "slot_idolo"]:
+				if r["gestore"] in ["scegli_bonus", "riscatta", "ass_riserva", "eruzione", "in_cima", "usa_idolo", "slot_idolo", "altare_carta", "effetto_artefatto"]:
 					conta[r["gestore"]] = conta.get(r["gestore"], 0) + 1
 				var id: String = ia.scegli(m) if k % 2 == 0 else str(r["opzioni"][rg.randi() % r["opzioni"].size()]["id"])
 				if id == "sconfiggi:ric": conta["guardiano_ricerca"] = conta.get("guardiano_ricerca", 0) + 1
@@ -38,6 +38,9 @@ func _init() -> void:
 				if id.begins_with("passaggio:"): conta["passaggio"] = conta.get("passaggio", 0) + 1
 				if id.begins_with("ricerca:lanterna"): conta["lanterna"] = conta.get("lanterna", 0) + 1
 				if id.begins_with("g:"): conta["slot_gufo"] = conta.get("slot_gufo", 0) + 1
+				if id.begins_with("altare:"): conta["altare"] = conta.get("altare", 0) + 1
+				for g in m.s["giocatori"]:
+					if int(g.get("oscure", 0)) > int(g["risorse"]["tavoletta"]) or int(g.get("oscure", 0)) < 0: print("ERRORE oscure"); err += 1
 				m.applica(id)
 				d += 1
 				for g in m.s["giocatori"]:

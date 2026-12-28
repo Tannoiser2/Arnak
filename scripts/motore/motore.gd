@@ -172,6 +172,14 @@ func nuova_partita(opzioni: Dictionary) -> void:
 	s["tempio"] = {"pile": [], "arrivi": 0}
 	for p in tab["tempio"]["pile"]:
 		s["tempio"]["pile"].append(int(p["num"][clampi(ngioc - 2, 0, 2)]) if p.has("num") else ngioc)
+	# --- Ragno: riserva delle tavolette oscure e altari
+	s["oscure"] = []
+	s["altari"] = []
+	if tab.has("oscure"):
+		for v in tab["oscure"]["valori"]:
+			s["oscure"].append(ngioc)
+		for a in tab["altari"]:
+			s["altari"].append({"carta": "", "pile": _lista_zero(n)})
 	# --- Gufo: tessere tempio lungo il percorso e passaggi segreti
 	s["gufo"] = {}
 	s["passaggi"] = []
@@ -221,7 +229,7 @@ func nuova_partita(opzioni: Dictionary) -> void:
 			"aquila": 0, "valigetta": {"bussola": 0, "tavoletta": 0}, "archivio": [], "archivio_rifatto": false,
 			"spuntini": 0, "siti_spuntino": [], "rituali": 0, "specialista": false,
 			"guardiani": [], "assistenti": [], "lente": {"r": 0, "c": -1}, "quaderno": {"r": 0, "c": -1},
-			"tempio_pos": -1, "templi": [], "passato": false, "lanterna": {"r": -1, "c": 0}, "gufi": 0, "slot_gufo": [], "viaggio": [], "flag": {}, "tessere_paura": 0,
+			"tempio_pos": -1, "templi": [], "passato": false, "lanterna": {"r": -1, "c": 0}, "gufi": 0, "slot_gufo": [], "oscure": 0, "viaggio": [], "flag": {}, "tessere_paura": 0,
 			"esiliate": 0})
 	for g in s["giocatori"]:
 		if g["capo"] == "baronessa":
@@ -348,6 +356,140 @@ func _paga(g: Dictionary, costo: Dictionary) -> void:
 	for r in costo:
 		if RISORSE.has(r):
 			g["risorse"][r] = int(g["risorse"][r]) - int(costo[r])
+	_normalizza_oscure(g)
+
+func _lista_zero(n: int) -> Array:
+	var l := []
+	for i in n:
+		l.append(0)
+	return l
+
+## Le tavolette oscure fanno parte delle tavolette del giocatore: si spendono per ultime
+## e, quando servono come tavolette normali, tornano nella riserva (da destra a sinistra).
+func _normalizza_oscure(g: Dictionary) -> void:
+	var extra: int = int(g.get("oscure", 0)) - int(g["risorse"]["tavoletta"])
+	if extra > 0:
+		g["oscure"] = int(g["risorse"]["tavoletta"])
+		_rendi_oscure(extra)
+
+func _rendi_oscure(n: int) -> void:
+	for k in n:
+		for i in range(s["oscure"].size() - 1, -1, -1):
+			if int(s["oscure"][i]) < _capienza_oscure():
+				s["oscure"][i] += 1
+				break
+
+func _capienza_oscure() -> int:
+	return 2 if s["solo"] else int(s["n"])
+
+func _prendi_oscura(g: Dictionary) -> void:
+	for i in s["oscure"].size():
+		if int(s["oscure"][i]) > 0:
+			s["oscure"][i] -= 1
+			g["oscure"] = int(g["oscure"]) + 1
+			g["risorse"]["tavoletta"] += 1
+			_log("%s prende una tavoletta oscura." % g["nome"])
+			return
+	g["risorse"]["tavoletta"] += 1
+	_log("Le tavolette oscure sono finite: %s prende una tavoletta normale." % g["nome"])
+
+## Penalità per ogni tavoletta oscura sugli altari: lo spazio vuoto più a destra della riserva,
+## dopo aver rimesso a posto quelle non usate.
+func penalita_oscure() -> int:
+	var tab := Dati.tabellone(s["lato"])
+	if not tab.has("oscure"):
+		return 0
+	var ris: Array = s["oscure"].duplicate()
+	var da_rendere := 0
+	for g in s["giocatori"]:
+		da_rendere += int(g.get("oscure", 0))
+	for k in da_rendere:
+		for i in range(ris.size() - 1, -1, -1):
+			if int(ris[i]) < _capienza_oscure():
+				ris[i] += 1
+				break
+	for i in range(ris.size() - 1, -1, -1):
+		if int(ris[i]) == 0:
+			return int(tab["oscure"]["valori"][i])
+	return 0
+
+## Punti degli altari: chi ha più tavolette sotto un altare con artefatto prende i suoi punti (a pari merito tutti).
+func punti_altari(gi: int) -> int:
+	var tab := Dati.tabellone(s["lato"])
+	var tot := 0
+	for k in s.get("altari", []).size():
+		var a: Dictionary = s["altari"][k]
+		if a["carta"] == "":
+			continue
+		var mx := 0
+		for v in a["pile"]:
+			mx = maxi(mx, int(v))
+		if s["solo"]:
+			mx = maxi(mx, int(a.get("rivale", 0)))
+		if mx > 0 and gi >= 0 and int(a["pile"][gi]) == mx:
+			tot += int(tab["altari"][k]["punti"])
+		elif mx > 0 and gi < 0 and int(a.get("rivale", 0)) == mx:
+			tot += int(tab["altari"][k]["punti"])
+	return tot
+
+func oscure_usate(gi: int) -> int:
+	var t := 0
+	for a in s.get("altari", []):
+		t += int(a["pile"][gi])
+	return t
+
+## Altari che il giocatore può invocare: ha una tavoletta oscura, un segnalino più in alto, meno di 3 tavolette lì.
+func opzioni_altari(g: Dictionary) -> Array:
+	var r := []
+	var tab := Dati.tabellone(s["lato"])
+	if not tab.has("altari") or int(g.get("oscure", 0)) <= 0:
+		return r
+	var gi := indice(g)
+	var alto: int = maxi(int(g["lente"]["r"]), int(g["quaderno"]["r"]))
+	for k in tab["altari"].size():
+		var a: Dictionary = s["altari"][k]
+		if alto <= int(tab["altari"][k]["riga"]) or int(a["pile"][gi]) >= 3:
+			continue
+		if a["carta"] == "" and s["fila"]["artefatti"].is_empty() and (g["capo"] != "professore" or g["archivio"].is_empty()):
+			continue
+		var testo: String = "Invoca l'altare da %d punti" % int(tab["altari"][k]["punti"])
+		testo += (" (scegli un artefatto da mettere sull'altare)" if a["carta"] == "" else " (effetto di %s)" % Dati.carta(a["carta"])["nome"])
+		r.append({"id": "altare:%d" % k, "testo": testo, "tipo": "altare", "altare": k})
+	return r
+
+func _azione_altare(gi: int, k: int) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var a: Dictionary = s["altari"][k]
+	g["oscure"] -= 1
+	g["risorse"]["tavoletta"] -= 1
+	a["pile"][gi] += 1
+	_log("%s invoca un altare e vi lascia una tavoletta oscura." % g["nome"])
+	if a["carta"] != "":
+		var uid: String = a["carta"]
+		_chiedi(gi, "Vuoi usare l'effetto di %s, l'artefatto sull'altare?" % Dati.carta(uid)["nome"],
+			[{"id": "si", "testo": "Sì, usa l'effetto", "carta": uid}, {"id": "no", "testo": "No"}], "effetto_artefatto", {"carta": uid})
+		return
+	var opz := []
+	for uid in s["fila"]["artefatti"]:
+		opz.append({"id": "art:" + uid, "testo": Dati.carta(uid)["nome"], "carta": uid})
+	if g["capo"] == "professore":
+		for uid in g["archivio"]:
+			opz.append({"id": "arc:" + uid, "testo": "%s (dal tuo archivio)" % Dati.carta(uid)["nome"], "carta": uid})
+	_chiedi(gi, "Scegli l'artefatto da mettere sull'altare", opz, "altare_carta", {"altare": k})
+
+func _r_altare_carta(d: Dictionary, o: Dictionary) -> void:
+	var gi := _ultimo_g
+	var g: Dictionary = s["giocatori"][gi]
+	var uid: String = o["carta"]
+	if str(o["id"]).begins_with("arc:"):
+		g["archivio"].erase(uid)
+	else:
+		_togli_dalla_fila(uid)
+		_riempi_fila()
+	s["altari"][int(d["altare"])]["carta"] = uid
+	_log("%s mette %s sull'altare." % [g["nome"], Dati.carta(uid)["nome"]])
+	_chiedi(gi, "Vuoi usare subito l'effetto di %s?" % Dati.carta(uid)["nome"],
+		[{"id": "si", "testo": "Sì, usa l'effetto", "carta": uid}, {"id": "no", "testo": "No"}], "effetto_artefatto", {"carta": uid})
 
 func _guadagna(g: Dictionary, d: Dictionary) -> void:
 	for r in d:
@@ -853,6 +995,7 @@ func _menu() -> void:
 		opz.append_array(opzioni_sconfiggi(g))
 		opz.append_array(opzioni_compra(g, "qualsiasi", {}))
 		opz.append_array(opzioni_ricerca(g, {}, "qualsiasi", false))
+		opz.append_array(opzioni_altari(g))
 		opz.append({"id": "passa", "testo": "Passa (non giochi più in questo round)", "tipo": "passa"})
 	else:
 		opz.append({"id": "fine", "testo": "Termina il turno", "tipo": "fine"})
@@ -932,6 +1075,9 @@ func _r_menu(_d: Dictionary, o: Dictionary) -> void:
 		"ricerca":
 			s["azione_fatta"] = true
 			_azione_ricerca(gi, o["segnalino"], int(o["casella"]), {}, false, [], int(o.get("ponte", 0)))
+		"altare":
+			s["azione_fatta"] = true
+			_azione_altare(gi, int(o["altare"]))
 		"capo":
 			if id == "specialista":
 				s["azione_fatta"] = true
@@ -1276,7 +1422,7 @@ func _azione_scava(gi: int, sid: String, sconto: Array, opts: Dictionary) -> voi
 	var g: Dictionary = s["giocatori"][gi]
 	var k := spazio_libero(sid)
 	var costo := [] if opts.get("gratis", false) else _sconta_icone(costo_spazio(sid, k), sconto)
-	var poi := [{"_piazza": {"sito": sid, "spazio": k}}, {"_attiva_sito": {"sito": sid, "volte": 2 if opts.get("attiva_due", false) else 1}}]
+	var poi := [{"_piazza": {"sito": sid, "spazio": k}}, {"_attiva_sito": {"sito": sid, "volte": 2 if opts.get("attiva_due", false) else 1}}, {"_oscuro": sid}]
 	_avvia_pagamento(gi, costo, poi, {"g": gi}, "Viaggio verso il sito %s" % nome_sito(sid))
 
 func _azione_scopri(gi: int, sid: String, sconto: Array, sconto_scop: Dictionary) -> void:
@@ -1488,7 +1634,10 @@ func _arriva_ricerca(gi: int, seg: String, r: int, c: int) -> void:
 		passi.append_array(Dati.per_id("bonus", bb)["effetto"])
 	elif bb is Array and bb.any(func(x): return x != ""):
 		passi.append({"_scegli_bonus": chiave})
-	passi.append_array(riga.get(seg, riga["lente"]))
+	var cas_d: Dictionary = riga["caselle"][c]
+	passi.append_array(cas_d.get(seg, riga.get(seg, riga["lente"])) if cas_d.has("lente") else riga.get(seg, riga["lente"]))
+	if cas_d.get("oscura", false):
+		passi.append({"oscura": 1})
 	var gr: Dictionary = s.get("guardiano_ricerca", {})
 	if not gr.is_empty() and seg == "lente" and r == int(tab["guardiano"]["riga"]) and not gr["rivelato"]:
 		gr["rivelato"] = true
@@ -1526,6 +1675,7 @@ func _gioca_carta(gi: int, uid: String) -> void:
 			g["valigetta"]["tavoletta"] -= 1
 		else:
 			g["risorse"]["tavoletta"] -= 1
+			_normalizza_oscure(g)
 	var top_o: bool = c["effetto"].size() > 0 and c["effetto"][0].has("o") and not c.get("gratis", false)
 	if not c.get("gratis", false) and not top_o:
 		s["azione_fatta"] = true
@@ -1649,6 +1799,14 @@ func _passo(p: Dictionary, ctx: Dictionary) -> String:
 			_prendi_paura(g)
 	elif p.has("pesca"):
 		_pesca(g, int(p["pesca"]))
+	elif p.has("oscura"):
+		for i in int(p["oscura"]):
+			_prendi_oscura(g)
+	elif p.has("_oscuro"):
+		var eo: Array = dati_sito(p["_oscuro"]).get("oscuro", [])
+		if eo.size() > 0:
+			_log("Effetto oscuro del sito %s." % nome_sito(p["_oscuro"]))
+			_spingi(eo, {"g": gi})
 	elif p.has("in_cima"):
 		var opz := []
 		for u in g["gioco"]:
@@ -1930,6 +2088,7 @@ func _r_migliora(_d: Dictionary, o: Dictionary) -> void:
 	if o["id"] == "tf":
 		g["risorse"]["tavoletta"] -= 1
 		g["risorse"]["freccia"] += 1
+		_normalizza_oscure(g)
 	elif o["id"] == "fg":
 		g["risorse"]["freccia"] -= 1
 		g["risorse"]["gioiello"] += 1
@@ -2059,6 +2218,7 @@ func _r_ricolloca(d: Dictionary, o: Dictionary) -> void:
 	var k := spazio_libero(o["sito"])
 	s["siti"][o["sito"]]["spazi"][k] = gi
 	g["archeologi"][int(o["indice"])] = o["sito"]
+	_spingi([{"_oscuro": o["sito"]}], {"g": gi})
 	if d["q"].get("attiva", false):
 		_spingi(effetto_sito(o["sito"]), {"g": gi})
 
@@ -2113,6 +2273,7 @@ func _scopri_sito(gi: int, sid: String) -> void:
 	_log("%s scopre un nuovo sito!" % g["nome"])
 	# ordine: idolo, sito, guardiano (la coda è una pila: si spinge al contrario)
 	_spingi([{"_metti_guardiano": sid}], {"g": gi})
+	_spingi([{"_oscuro": sid}], {"g": gi})
 	_spingi([{"_tessera_sito": sid}], {"g": gi})
 	if g["flag"].get("vista_interiore", false) and effetto_idolo.size() > 0:
 		_chiedi(gi, "Vista Interiore: esili una carta invece dell'effetto dell'idolo?",
@@ -2713,7 +2874,9 @@ func punteggio(g: Dictionary) -> Dictionary:
 		if r == righe + 1:
 			d["ricerca"] += int(tab["tempio"]["spazi"][min(int(g["tempio_pos"]), 3)]["punti"])
 		elif r > 0:
-			d["ricerca"] += int(tab["ricerca"][r - 1]["quaderno_punti" if seg == "quaderno" else "lente_punti"])
+			var cd: Dictionary = tab["ricerca"][r - 1]["caselle"][int(g[seg]["c"])] if int(g[seg].get("c", -1)) >= 0 else {}
+			var chiave_p: String = "quaderno_punti" if seg == "quaderno" else "lente_punti"
+			d["ricerca"] += int(cd[chiave_p]) if cd.has(chiave_p) else int(tab["ricerca"][r - 1][chiave_p])
 	for t in g["templi"]:
 		d["templi"] += int(t)
 	d["idoli"] = idoli_tot(g) * 3
@@ -2730,6 +2893,9 @@ func punteggio(g: Dictionary) -> Dictionary:
 			else:
 				d["carte"] += int(c.get("punti", 0))
 	d["paura"] -= 2 * int(g["tessere_paura"])
+	if s.get("altari", []).size() > 0:
+		var gi_p := indice(g)
+		d["altari"] = punti_altari(gi_p) + oscure_usate(gi_p) * penalita_oscure()
 	var tot := 0
 	for k in d:
 		tot += int(d[k])
@@ -2764,6 +2930,8 @@ func _prepara_rivale(difficolta: int) -> void:
 		pila.append({"tipo": coppie[i], "rosso": i < difficolta})
 	if Dati.tabellone(s["lato"]).has("passaggi"):
 		pila.append({"tipo": "gufo", "rosso": false})
+	if Dati.tabellone(s["lato"]).has("altari"):
+		pila.append({"tipo": "ragno", "rosso": false})
 	for i in pila.size():
 		pila[i]["freccia"] = "sinistra" if i % 2 == 0 else "destra"
 	_mescola(pila)
@@ -2862,6 +3030,30 @@ func _turno_rivale() -> void:
 		"ricerca":
 			if t["rosso"] or r < 5:
 				_rivale_ricerca(t["rosso"])
+		"ragno":
+			var tab_a: Array = Dati.tabellone(s["lato"])["altari"]
+			var ris_vuota: bool = not s["oscure"].any(func(x): return int(x) > 0)
+			if not ris_vuota:
+				# invoca l'altare più in alto che ha un artefatto
+				var alto := -1
+				for k in tab_a.size():
+					if s["altari"][k]["carta"] != "" and (alto < 0 or int(tab_a[k]["riga"]) > int(tab_a[alto]["riga"])):
+						alto = k
+				if alto >= 0:
+					_rivale_oscura(alto)
+				# mette un artefatto sull'altare vuoto più basso, se la lente è più in alto
+				var basso := -1
+				for k in tab_a.size():
+					if s["altari"][k]["carta"] == "" and (basso < 0 or int(tab_a[k]["riga"]) < int(tab_a[basso]["riga"])):
+						basso = k
+				if basso >= 0 and int(rv["lente"]["r"]) > int(tab_a[basso]["riga"]) and s["fila"]["artefatti"].size() > 0 and s["oscure"].any(func(x): return int(x) > 0):
+					var lista: Array = s["fila"]["artefatti"]
+					var u: String = lista[0] if _freccia_rivale() == "sinistra" else lista.back()
+					_togli_dalla_fila(u)
+					_riempi_fila()
+					s["altari"][basso]["carta"] = u
+					_log("La spedizione rivale mette %s su un altare." % nome_carta(u))
+					_rivale_oscura(basso)
 		"gufo":
 			# la tessera del Gufo più in basso sul percorso
 			var basse := []
@@ -2994,6 +3186,14 @@ func _rivale_ricerca(prende_assistente: bool) -> void:
 		if alta >= 0:
 			s["assistenti"][alta].pop_front()
 
+func _rivale_oscura(k: int) -> void:
+	for i in s["oscure"].size():
+		if int(s["oscure"][i]) > 0:
+			s["oscure"][i] -= 1
+			s["altari"][k]["rivale"] = int(s["altari"][k].get("rivale", 0)) + 1
+			_log("La spedizione rivale invoca un altare.")
+			return
+
 func punteggio_rivale() -> Dictionary:
 	var rv: Dictionary = s["rivale"]
 	var tab := Dati.tabellone(s["lato"])
@@ -3003,7 +3203,10 @@ func punteggio_rivale() -> Dictionary:
 	if r == righe + 1:
 		d["ricerca"] = int(tab["tempio"]["spazi"][min(int(rv["tempio_pos"]), 3)]["punti"])
 	elif r > 0:
-		d["ricerca"] = int(tab["ricerca"][r - 1]["lente_punti"])
+		var cd: Dictionary = tab["ricerca"][r - 1]["caselle"][int(rv["lente"]["c"])]
+		d["ricerca"] = int(cd["lente_punti"]) if cd.has("lente_punti") else int(tab["ricerca"][r - 1]["lente_punti"])
+	if s.get("altari", []).size() > 0:
+		d["altari"] = punti_altari(-1)
 	if int(rv.get("lanterna", {"r": -1})["r"]) > 0:
 		d["ricerca"] += int(tab["ricerca"][int(rv["lanterna"]["r"]) - 1]["lente_punti"])
 	for t in rv["templi"]:

@@ -88,13 +88,14 @@ func _mostra_menu() -> void:
 	onl.pressed.connect(_mostra_online)
 	riga2.add_child(onl)
 
-const LATI := ["uccello", "serpente", "scimmia", "lucertola", "gufo"]
+const LATI := ["uccello", "serpente", "scimmia", "lucertola", "gufo", "ragno"]
 const LATI_NOTE := {
 	"uccello": "Il percorso consigliato per la prima partita.",
 	"serpente": "Viaggi più insidiosi, un ponte che costa un idolo e assistenti da soccorrere.",
 	"scimmia": "Tessere segrete, un artefatto custodito e due strade per lente e quaderno.",
 	"lucertola": "Un guardiano sbarra la strada e un vulcano cancella i siti: per esperti.",
-	"gufo": "Sentieri Tortuosi: tessere del Gufo da comprare lungo il percorso, passaggi segreti e una lanterna."}
+	"gufo": "Sentieri Tortuosi: tessere del Gufo da comprare lungo il percorso, passaggi segreti e una lanterna.",
+	"ragno": "Sentieri Tortuosi: tavolette oscure per invocare gli altari e usarne gli artefatti, ma ogni tavoletta può costare punti."}
 
 ## Quattro pulsanti con il disegno del tempio e il nome; sotto, una riga che spiega quello scelto.
 static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1.0) -> Control:
@@ -113,7 +114,7 @@ static func scelta_tempio(attuale: String, al_cambio: Callable, scala: float = 1
 		b.toggle_mode = true
 		b.button_group = gruppo
 		b.button_pressed = l == attuale
-		b.custom_minimum_size = Vector2(104, 118) * scala
+		b.custom_minimum_size = Vector2(88, 118) * scala
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_contents = true
 		b.add_theme_stylebox_override("normal", Stile.riquadro(Color(0.2, 0.15, 0.1), Color(0.35, 0.26, 0.16), 8, 3))

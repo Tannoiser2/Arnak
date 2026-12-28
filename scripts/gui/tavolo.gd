@@ -247,6 +247,8 @@ func _chiave_opzione(o: Dictionary) -> String:
 			return "tempio:%d" % (int(o["casella"]) - 100)
 		var ponte: int = int(o.get("ponte", 0))
 		return "ricerca:%s:%d" % [o["segnalino"], int(o["casella"])] + (":%d" % ponte if ponte > 0 else "")
+	if o.get("tipo", "") == "altare":
+		return "altare:%d" % int(o["altare"])
 	if o.get("tipo", "") == "assistente":
 		return "assistente:%d" % int(o["indice"])
 	if o.get("tipo", "") == "dono":
@@ -493,7 +495,7 @@ func _disegna_tabellone() -> void:
 		var n: int = s["tempio"]["pile"][pi]
 		var pd: Dictionary = tabd["tempio"]["pile"][pi]
 		var cen := _pos_fraz(pd["pos"]) if pd.has("pos") else _pt(PILE_TEMPIO[pi].x, PILE_TEMPIO[pi].y)
-		if pd.has("pos") and n > 0:
+		if pd.has("pos") and n > 0 and tabd["tempio"].has("accesso"):
 			_immagine(strato_tab, Dati.tessere()["retro_idolo"] if pd.get("idolo", false) else Dati.tessere()["immagini"]["gufo_%d" % int(pd["punti"])], cen, 150)
 		_contatore(cen + (Vector2(60, 50) if pd.has("pos") else Vector2.ZERO), str(n), 40)
 		var kt := "tempio:%d" % pi
@@ -536,9 +538,36 @@ func _disegna_tabellone() -> void:
 			_meeple(_pos_fraz(tabd["ricerca"][rl - 1]["caselle"][int(rv["lanterna"]["c"])]["pos"]) + Vector2(70, 30), Color("#c9a227"), 0.7)
 
 ## Assistenti da soccorrere (Serpente), artefatto custodito (Scimmia), guardiano sul percorso (Lucertola),
-## tessere e passaggi segreti del Gufo.
+## tessere e passaggi segreti del Gufo, altari e tavolette oscure del Ragno.
 func _disegna_percorso_speciale(tabd: Dictionary) -> void:
 	var s: Dictionary = m.s
+	if tabd.has("oscure"):
+		var img_o: String = Dati.tessere()["immagini"]["tavoletta_oscura"]
+		for i in s["oscure"].size():
+			var po := _pos_fraz(tabd["oscure"]["pos"][i])
+			if int(s["oscure"][i]) > 0:
+				_immagine(strato_tab, img_o, po, 95)
+				_contatore(po + Vector2(40, 40), str(s["oscure"][i]), 40)
+		for k in tabd["altari"].size():
+			var a: Dictionary = s["altari"][k]
+			var ta: Dictionary = tabd["altari"][k]
+			var pa := _pos_fraz(ta["pos"])
+			if a["carta"] != "":
+				_immagine(strato_tab, Dati.carta(a["carta"]).get("img", ""), pa, 190, "carta:" + str(a["carta"]), a["carta"])
+			for gi in s["n"]:
+				var col: String = s["giocatori"][gi]["colore"]
+				if int(a["pile"][gi]) > 0 and ta["spazi"].has(col):
+					var pp := _pos_fraz(ta["spazi"][col])
+					_immagine(strato_tab, img_o, pp, 60)
+					_contatore(pp + Vector2(0, -42), str(a["pile"][gi]), 36)
+			if int(a.get("rivale", 0)) > 0:
+				_contatore(pa + Vector2(0, 120), "Rivale %d" % int(a["rivale"]), 36)
+			if _opz_mappa.has("altare:%d" % k):
+				var z := Control.new()
+				z.size = Vector2(230, 260)
+				z.position = pa - z.size / 2.0
+				strato_tab.add_child(z)
+				_rendi_interattivo(z, "altare:%d" % k)
 	for k in s.get("gufo", {}):
 		var gd: Dictionary = tabd["ricerca"][int(k.get_slice("_", 0)) - 1]["caselle"][int(k.get_slice("_", 1))]["gufo"]
 		_immagine(strato_tab, Dati.tessere()["immagini"]["gufo_%d" % int(s["gufo"][k])], _pos_fraz(gd["pos"]), 135, "gufo:" + k)
@@ -923,7 +952,7 @@ func _disegna_sinistra() -> void:
 		var r: Dictionary = g["risorse"]
 		var l2 := Stile.etichetta("Punti %d · Monete %d · Bussole %d" % [m.punteggio(g)["totale"], r["moneta"], r["bussola"]], 17)
 		vb.add_child(l2)
-		var l3 := Stile.etichetta("Tavolette %d · Frecce %d · Gioielli %d" % [r["tavoletta"], r["freccia"], r["gioiello"]], 17)
+		var l3 := Stile.etichetta("Tavolette %d%s · Frecce %d · Gioielli %d" % [r["tavoletta"], (" (oscure %d)" % g["oscure"]) if int(g.get("oscure", 0)) > 0 else "", r["freccia"], r["gioiello"]], 17)
 		vb.add_child(l3)
 		var l4 := Stile.etichetta("Mano %d · Mazzo %d · Archeologi %d/%d" % [g["mano"].size(), g["mazzo"].size(), m.archeologi_liberi(g), g["archeologi"].size()], 17)
 		vb.add_child(l4)
@@ -1040,10 +1069,15 @@ func _mostra_finale() -> void:
 	pc.add_child(vb)
 	vb.add_child(Stile.etichetta("La spedizione è conclusa", 40, Stile.INCHIOSTRO, "titolo"))
 	var griglia := GridContainer.new()
-	griglia.columns = 8
+	var chiavi := ["ricerca", "templi", "idoli", "guardiani", "carte", "paura", "totale"]
+	var titoli := ["Spedizione", "Ricerca", "Templi", "Idoli", "Guardiani", "Carte", "Paura", "Totale"]
+	if m.s.get("altari", []).size() > 0:
+		chiavi.insert(6, "altari")
+		titoli.insert(7, "Altari")
+	griglia.columns = titoli.size()
 	griglia.add_theme_constant_override("h_separation", 18)
 	vb.add_child(griglia)
-	for h in ["Spedizione", "Ricerca", "Templi", "Idoli", "Guardiani", "Carte", "Paura", "Totale"]:
+	for h in titoli:
 		griglia.add_child(Stile.etichetta(h, 22, Stile.INCHIOSTRO, "grassetto"))
 	var righe := []
 	for x in m.classifica():
@@ -1053,7 +1087,7 @@ func _mostra_finale() -> void:
 	for rg in righe:
 		var d: Dictionary = rg[1]
 		griglia.add_child(Stile.etichetta(rg[0], 22, Stile.INCHIOSTRO, "medio"))
-		for k in ["ricerca", "templi", "idoli", "guardiani", "carte", "paura", "totale"]:
+		for k in chiavi:
 			griglia.add_child(Stile.etichetta(str(d.get(k, 0)), 22, Stile.INCHIOSTRO, "grassetto" if k == "totale" else "testo"))
 	var b := Stile.pulsante("Torna al menu", 24)
 	b.pressed.connect(func(): esci.emit())
