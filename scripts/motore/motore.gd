@@ -97,6 +97,30 @@ func nuova_partita(opzioni: Dictionary) -> void:
 	s["pile"]["siti1"] = s1
 	s["pile"]["siti2"] = s2
 	s["pile"]["guardiani"] = gu
+	# --- Albero: pile coperte di idoli (uno per giocatore) prima di distribuirli ai siti
+	var tab0 := Dati.tabellone(s["lato"])
+	var ng0: int = 2 if solo else n
+	s["pile_idoli"] = {}
+	s["camere"] = {}
+	s["cateratte"] = {}
+	for rr in tab0["ricerca"]:
+		if rr.has("pila_idoli"):
+			var pila := []
+			for i in ng0:
+				if idoli.size() > 0:
+					pila.append(idoli.pop_back())
+			s["pile_idoli"][str(int(rr["riga"]))] = pila
+		if rr.has("camera"):
+			s["camere"][str(int(rr["riga"]))] = rr["camera"].map(func(_x): return -1)
+		for ci in rr["caselle"].size():
+			if rr["caselle"][ci].get("cateratta", false):
+				s["cateratte"]["%d_%d" % [int(rr["riga"]), ci]] = 0
+	# --- Cascata: siti di livello I nascosti dietro la cascata, uno per giocatore
+	s["sito_nascosto"] = []
+	if tab0.has("sito_nascosto"):
+		for i in ng0:
+			if s1.size() > 0:
+				s["sito_nascosto"].append(s1.pop_back())
 	# --- siti sul tabellone
 	var tab := Dati.tabellone(s["lato"])
 	s["siti"] = {}
@@ -1298,7 +1322,7 @@ func passi_ricerca(g: Dictionary, seg: String) -> Array:
 	if seg == "lente" and pos.has("pass") or seg == "lanterna" and r < 0:
 		return []
 	var nuova := riga_dopo(g, seg)
-	if seg == "quaderno" and nuova > riga_esploratori(g) + (1 if g["capo"] == "giornalista" else 0):
+	if seg == "quaderno" and nuova > riga_esploratori(g) + (1 if g["capo"] == "giornalista" else 0) + _oltre_sito_nascosto(g):
 		return []
 	if nuova > righe:
 		return [] if seg == "quaderno" or tab["tempio"].get("senza_arrivo", false) else [[-1, 0]]
@@ -1310,9 +1334,18 @@ func passi_ricerca(g: Dictionary, seg: String) -> Array:
 		if caselle[c].get("solo", seg) != seg:
 			continue
 		for v in caselle[c]["costi"].size() if caselle[c].has("costi") else 1:
+			if caselle[c].get("cateratta", false) and v != int(s.get("cateratte", {}).get("%d_%d" % [nuova, c], 0)):
+				continue   # la tessera cascata copre l'altro costo
 			if not (x is Array) or x[1].any(func(y): return int(y) == v):
 				dest.append([c, v])
 	return dest
+
+## Cascata: con la lente sul sito nascosto il quaderno può salire nella riga accanto.
+func _oltre_sito_nascosto(g: Dictionary) -> int:
+	var r: int = int(g["lente"]["r"])
+	if r <= 0 or r > Dati.tabellone(s["lato"])["ricerca"].size():
+		return 0
+	return 1 if _casella(r, int(g["lente"]["c"])).get("sito_nascosto", false) else 0
 
 ## Riga più alta raggiunta da lente o lanterna (il quaderno non può superarla).
 func riga_esploratori(g: Dictionary) -> int:
@@ -1366,6 +1399,8 @@ func _extra_ricerca_ok(g: Dictionary, p: Dictionary) -> bool:
 		return false
 	if p.has("brucia") and g["mano"].is_empty():
 		return false
+	if p.has("artefatto") and not artefatti_esiliabili(g).size() > 0:
+		return false
 	return not p.has("viaggio") or puo_pagare_viaggio(g, p["viaggio"], int(p["costo"].get("moneta", 0)))
 
 func testo_ponte(p: Dictionary) -> String:
@@ -1378,7 +1413,22 @@ func testo_ponte(p: Dictionary) -> String:
 		t.append("un idolo delle casse")
 	if p.has("dono"):
 		t.append("il dono di un guardiano")
+	if p.has("artefatto"):
+		t.append("esiliare un artefatto dalla mano o dall'area di gioco")
 	return ", ".join(t)
+
+## Costo completo di una tessera tempio, compreso l'eventuale viaggio (Albero, Cascata).
+func ponte_tessera_tempio(pi: int) -> Dictionary:
+	var tab := Dati.tabellone(s["lato"])
+	var p := {"costo": _costo_tessera_tempio(pi)}
+	var vt: Array = tab["tempio"].get("viaggi_tessere", [])
+	var v := []
+	for ci in tab["tempio"]["pile"][pi]["costi"]:
+		if int(ci) < vt.size():
+			v.append_array(vt[int(ci)])
+	if v.size() > 0:
+		p["viaggio"] = v
+	return p
 
 func _costo_tessera_tempio(pi: int) -> Dictionary:
 	var tab := Dati.tabellone(s["lato"])
@@ -1421,17 +1471,28 @@ func opzioni_ricerca(g: Dictionary, sconto: Dictionary, seg_ok: String, gratis: 
 			# nel tempio si comprano le tessere; sui percorsi nuovi le più piccole anche da una o due righe sotto
 			var manca: int = righe + 1 - int(g["lente"]["r"])
 			var tetto: int = 99 if manca == 0 else 0
-			if tab.get("tempio_anticipato", false) and manca in [1, 2]:
-				tetto = 6 if manca == 1 else 2
+			var manca_a: int = manca
+			if tab.get("anticipato_qualsiasi", false) and manca > 0:
+				# Albero e Cascata: basta un segnalino qualsiasi nella riga
+				manca_a = mini(manca, righe + 1 - int(g["quaderno"]["r"]))
+			if tab.get("tempio_anticipato", false) and manca_a in [1, 2]:
+				tetto = maxi(tetto, 6 if manca_a == 1 else 2)
 			for pi in tab["tempio"]["pile"].size():
 				if int(s["tempio"]["pile"][pi]) <= 0 or int(tab["tempio"]["pile"][pi]["punti"]) > tetto:
 					continue
 				var costo := _costo_tessera_tempio(pi)
-				if _paga_ricerca_ok(g, costo, sconto, gratis, sconto_alt):
-					r.append({"id": "tempio:%d" % pi, "testo": "Tessera tempio da %d punti (%s)" % [tab["tempio"]["pile"][pi]["punti"], testo_ris(costo)],
+				var pt := ponte_tessera_tempio(pi)
+				if _paga_ricerca_ok(g, costo, sconto, gratis, sconto_alt) and (gratis or _extra_ricerca_ok(g, pt)):
+					r.append({"id": "tempio:%d" % pi, "testo": "Tessera tempio da %d punti (%s)" % [tab["tempio"]["pile"][pi]["punti"], testo_ponte(pt)],
 						"tipo": "ricerca", "segnalino": "lente", "casella": 100 + pi, "ponte": 0})
 			if manca == 0:
 				continue
+			var sc: Dictionary = tab.get("scorciatoia", {})
+			if not sc.is_empty() and int(g["lente"]["r"]) == int(sc["riga"]):
+				var psc := {"costo": sc["costo"], "idolo": true}
+				if _paga_ricerca_ok(g, psc["costo"], sconto, gratis, sconto_alt) and (gratis or _extra_ricerca_ok(g, psc)):
+					r.append({"id": "ricerca:lente:-2", "testo": "Scorciatoia: la lente va dritta al Tempio Perduto (%s)" % testo_ponte(psc),
+						"tipo": "ricerca", "segnalino": "lente", "casella": -2, "ponte": 0})
 		for x in passi_ricerca(g, seg):
 			var c: int = x[0]
 			var v: int = x[1]
@@ -1592,11 +1653,39 @@ func _azione_ricerca(gi: int, seg: String, c: int, sconto: Dictionary, gratis: b
 				return
 		_spingi(dopo, {"g": gi})
 		return
+	if c == -2:
+		var sc: Dictionary = tab["scorciatoia"]
+		var arriva := [{"_arriva_ricerca": {"seg": "lente", "r": tab["ricerca"].size() + 1, "c": -1}}]
+		if not gratis:
+			_paga(g, _miglior_sconto(g, sc["costo"], sconto, sconto_alt))
+			_log("%s prende la scorciatoia della cascata." % g["nome"])
+			if _paga_extra(gi, {"costo": sc["costo"], "idolo": true}, arriva):
+				return
+		_arriva_ricerca(gi, "lente", tab["ricerca"].size() + 1, -1)
+		return
 	if c >= 100:
 		var pi := c - 100
 		var costo := _costo_tessera_tempio(pi)
 		if not gratis:
 			_paga(g, _miglior_sconto(g, costo, sconto, sconto_alt))
+			if _paga_extra(gi, ponte_tessera_tempio(pi), [{"speciale": "_tessera_tempio", "pila": pi}]):
+				return
+		_prendi_tessera_tempio(gi, pi)
+		return
+	var costo := costo_ricerca(g, seg, c, ponte)
+	var r: int = riga_dopo(g, seg)
+	if not gratis:
+		_paga(g, _miglior_sconto(g, costo, sconto, sconto_alt))
+		var p: Dictionary = {} if c == -1 else ponte_ricerca(g, seg, c, ponte)
+		var arriva := [{"_arriva_ricerca": {"seg": seg, "r": r, "c": c}}]
+		if _paga_extra(gi, p, arriva):
+			return
+	_arriva_ricerca(gi, seg, r, c)
+
+func _prendi_tessera_tempio(gi: int, pi: int) -> void:
+	var g: Dictionary = s["giocatori"][gi]
+	var tab := Dati.tabellone(s["lato"])
+	if true:
 		s["tempio"]["pile"][pi] -= 1
 		if not g["flag"].get("premi_lente", {}).is_empty():
 			_guadagna(g, g["flag"]["premi_lente"])
@@ -1609,16 +1698,6 @@ func _azione_ricerca(gi: int, seg: String, c: int, sconto: Dictionary, gratis: b
 		if tab["tempio"].has("accesso"):
 			g["gufi"] = int(g["gufi"]) + 1
 		_log("%s ottiene una tessera tempio da %d punti." % [g["nome"], pd["punti"]])
-		return
-	var costo := costo_ricerca(g, seg, c, ponte)
-	var r: int = riga_dopo(g, seg)
-	if not gratis:
-		_paga(g, _miglior_sconto(g, costo, sconto, sconto_alt))
-		var p: Dictionary = {} if c == -1 else ponte_ricerca(g, seg, c, ponte)
-		var arriva := [{"_arriva_ricerca": {"seg": seg, "r": r, "c": c}}]
-		if _paga_extra(gi, p, arriva):
-			return
-	_arriva_ricerca(gi, seg, r, c)
 
 ## Paga idolo, dono, carta o viaggio di un ponte; true se il resto prosegue dopo un pagamento a scelta.
 func _paga_extra(gi: int, p: Dictionary, dopo: Array) -> bool:
@@ -1632,6 +1711,14 @@ func _paga_extra(gi: int, p: Dictionary, dopo: Array) -> bool:
 				gg["usato"] = true
 				_log("%s spende il dono di un guardiano." % g["nome"])
 				break
+	if p.has("artefatto"):
+		var poi: Array = dopo
+		if p.has("viaggio"):
+			poi = [{"speciale": "_paga_viaggio_ricerca", "viaggio": p["viaggio"], "poi": dopo}]
+		elif p.has("brucia"):
+			poi = [{"brucia": 1}] + dopo
+		_spingi([{"speciale": "_esilia_artefatto", "poi": poi}], {"g": gi})
+		return true
 	if p.has("viaggio"):
 		_avvia_pagamento(gi, p["viaggio"], dopo, {"g": gi}, "Viaggio sul percorso di ricerca")
 		return true
@@ -1698,6 +1785,9 @@ func _arriva_ricerca(gi: int, seg: String, r: int, c: int) -> void:
 	var riga: Dictionary = tab["ricerca"][r - 1]
 	var passi := []
 	var chiave := "%d_%d" % [r, c]
+	if s.get("cateratte", {}).has(chiave):
+		s["cateratte"][chiave] = 1 - int(s["cateratte"][chiave])
+		_log("La tessera cascata scivola: chi arriva dopo paga l'altro costo.")
 	var bb = s["bonus"].get(chiave)
 	if bb is String:
 		s["bonus"].erase(chiave)
@@ -2805,6 +2895,46 @@ func _speciale(p: Dictionary, ctx: Dictionary, gi: int, g: Dictionary) -> String
 				_chiedi(gi, "Scambia due tessere sito di livello I, poi attivane una", opz, "pietre_passaggio")
 		"ingranaggio":
 			_ingranaggio(gi, str(p.get("tipo", "argento")))
+		"_tessera_tempio":
+			_prendi_tessera_tempio(gi, int(p["pila"]))
+		"_paga_viaggio_ricerca":
+			_avvia_pagamento(gi, p["viaggio"], p["poi"], {"g": gi}, "Viaggio sul percorso di ricerca")
+		"_esilia_artefatto":
+			var arts := artefatti_esiliabili(g)
+			if arts.size() == 1:
+				_esilia(g, arts[0])
+				_log("%s esilia %s per aprire la porta." % [g["nome"], nome_carta(arts[0])])
+				_spingi(p["poi"], {"g": gi})
+			elif arts.size() > 1:
+				var opz := []
+				for u in arts:
+					opz.append({"id": "c:" + u, "testo": "Esilia %s" % nome_carta(u), "carta": u})
+				_chiedi(gi, "Esilia un artefatto per aprire la porta", opz, "esilia_artefatto_ric", {"poi": p["poi"]})
+		"camera_idolo":
+			var rk := str(int(p["riga"]))
+			var cam: Array = Dati.tabellone(s["lato"])["ricerca"][int(p["riga"]) - 1]["camera"]
+			var opz := []
+			if g["idoli"].size() > 0:
+				for k in cam.size():
+					if int(s["camere"][rk][k]) < 0:
+						opz.append({"id": "%d" % k, "testo": "Offri un idolo nella camera: %s" % testo_effetto(cam[k]["effetto"])})
+			if opz.size() > 0:
+				opz.append({"id": "no", "testo": "Non offrire idoli"})
+				_chiedi(gi, "Camera degli idoli: offri uno dei tuoi idoli per una ricompensa", opz, "camera_idolo", {"riga": rk})
+		"pila_idoli":
+			var rk := str(int(p["riga"]))
+			var pila: Array = s["pile_idoli"].get(rk, [])
+			if pila.size() > 0:
+				var opz := []
+				for id in pila:
+					opz.append({"id": id, "testo": "Prendi l'idolo: %s" % testo_effetto(Dati.per_id("idoli", id)["effetto"])})
+				_chiedi(gi, "Pila degli idoli: scegline uno", opz, "pila_idoli", {"riga": rk})
+		"sito_nascosto":
+			if s["sito_nascosto"].size() > 0:
+				var opz := []
+				for t in s["sito_nascosto"]:
+					opz.append({"id": t, "testo": "Attiva il sito nascosto: %s" % testo_effetto(Dati.per_id("siti1", t)["effetto"])})
+				_chiedi(gi, "Dietro la cascata: scegli un sito nascosto e attivalo", opz, "sito_nascosto")
 		"_nuova_rotella":
 			_chiedi_rotella(gi, p["coppia"], "")
 		"lavoro_squadra":
@@ -3321,6 +3451,45 @@ func testo_effetto(eff: Array) -> String:
 				p.append(TESTI_SPECIALI.get(q["speciale"], str(q["speciale"]).replace("_", " ")))
 	return ", ".join(p).capitalize().substr(0, 1) + ", ".join(p).substr(1) if p.size() > 0 else "nessun effetto"
 
+
+# --------------------------------------------------------------------- Albero e Cascata
+func artefatti_esiliabili(g: Dictionary) -> Array:
+	var r := []
+	for z in ["mano", "gioco"]:
+		for u in g[z]:
+			if Dati.carta(u).get("tipo", "") == "artefatto":
+				r.append(u)
+	return r
+
+func _r_esilia_artefatto_ric(d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	_esilia(g, o["carta"])
+	_log("%s esilia %s per aprire la porta." % [g["nome"], nome_carta(o["carta"])])
+	_spingi(d["poi"], {"g": _ultimo_g})
+
+func _r_camera_idolo(d: Dictionary, o: Dictionary) -> void:
+	if o["id"] == "no":
+		return
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	var k := int(o["id"])
+	s["camere"][d["riga"]][k] = _ultimo_g
+	g["idoli"].pop_back()
+	var cam: Array = Dati.tabellone(s["lato"])["ricerca"][int(d["riga"]) - 1]["camera"]
+	_log("%s offre un idolo nella camera degli idoli." % g["nome"])
+	_spingi(cam[k]["effetto"], {"g": _ultimo_g})
+
+func _r_pila_idoli(d: Dictionary, o: Dictionary) -> void:
+	var g: Dictionary = s["giocatori"][_ultimo_g]
+	s["pile_idoli"][d["riga"]].erase(o["id"])
+	g["idoli"].append(o["id"])
+	_log("%s prende un idolo dalla pila." % g["nome"])
+	_spingi(Dati.per_id("idoli", o["id"])["effetto"], {"g": _ultimo_g})
+
+func _r_sito_nascosto(_d: Dictionary, o: Dictionary) -> void:
+	s["sito_nascosto"].erase(o["id"])
+	s["pile"]["siti1"].append(o["id"])
+	_log("%s attiva un sito nascosto dietro la cascata." % s["giocatori"][_ultimo_g]["nome"])
+	_spingi(Dati.per_id("siti1", o["id"])["effetto"], {"g": _ultimo_g})
 
 # --------------------------------------------------------------------- Giornalista
 func _prepara_giornalista(g: Dictionary, ngioc: int) -> void:
@@ -3840,6 +4009,10 @@ func _rivale_ricerca(prende_assistente: bool) -> void:
 			s["bonus"].erase(chiave)
 		if tab["ricerca"][nuova - 1]["lente"].any(func(q): return q.get("speciale", "") == "riscatta_assistente"):
 			s["soccorso"].pop_front()
+		if caselle[c].get("sito_nascosto", false) and s.get("sito_nascosto", []).size() > 0:
+			s["pile"]["siti1"].append(s["sito_nascosto"].pop_front())
+		if s.get("cateratte", {}).has(chiave):
+			s["cateratte"][chiave] = 1 - int(s["cateratte"][chiave])
 		_log("La spedizione rivale avanza nella ricerca.")
 	if prende_assistente:
 		var alta := -1

@@ -543,6 +543,37 @@ func _disegna_tabellone() -> void:
 ## tessere e passaggi segreti del Gufo, altari e tavolette oscure del Ragno.
 func _disegna_percorso_speciale(tabd: Dictionary) -> void:
 	var s: Dictionary = m.s
+	# Albero: camere degli idoli e pile di idoli coperti
+	for rr in tabd["ricerca"]:
+		var rk := str(int(rr["riga"]))
+		if rr.has("camera") and s.get("camere", {}).has(rk):
+			for k in rr["camera"].size():
+				var occ: int = int(s["camere"][rk][k])
+				if occ >= 0:
+					var pc := _pos_fraz(rr["camera"][k]["pos"])
+					_immagine(strato_tab, Dati.tessere()["retro_idolo"], pc, 95)
+					var bordo := ColorRect.new()
+					bordo.color = Stile.COLORI_GIOCATORE.get(s["giocatori"][occ]["colore"], Color.WHITE)
+					bordo.size = Vector2(70, 12)
+					bordo.position = pc + Vector2(-35, 50)
+					bordo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					strato_tab.add_child(bordo)
+		if rr.has("pila_idoli") and s.get("pile_idoli", {}).has(rk):
+			var n_i: int = s["pile_idoli"][rk].size()
+			if n_i > 0:
+				var pp := _pos_fraz(rr["pila_idoli"])
+				_immagine(strato_tab, Dati.tessere()["retro_idolo"], pp, 100)
+				_contatore(pp + Vector2(45, 40), str(n_i), 40)
+		# Cascata: la tessera cascata copre il costo che ora non vale
+		for ci in rr["caselle"].size():
+			var cz: Dictionary = rr["caselle"][ci]
+			if cz.get("cateratta", false) and tabd.has("cateratta_img"):
+				var att: int = int(s.get("cateratte", {}).get("%s_%d" % [rk, ci], 0))
+				_immagine(strato_tab, tabd["cateratta_img"], _pos_fraz(cz["costi"][1 - att]["pos"]), 230)
+	if tabd.has("sito_nascosto") and s.get("sito_nascosto", []).size() > 0:
+		var ps := _pos_fraz(tabd["sito_nascosto"])
+		_immagine(strato_tab, Dati.tessere()["immagini"].get("retro_sito1", Dati.tessere()["retro_idolo"]), ps, 150)
+		_contatore(ps + Vector2(60, 55), str(s["sito_nascosto"].size()), 48)
 	if tabd.has("oscure"):
 		var img_o: String = Dati.tessere()["immagini"]["tavoletta_oscura"]
 		for i in s["oscure"].size():
