@@ -134,6 +134,41 @@ FACCE = {
  'Untainted Ruby': 'Se non hai {paura} nella tua|area di gioco, ottieni {gioiello}.',
  'Waystones': 'Scambia di posto due tessere|sito {liv1} sulla mappa.|Attivane una.',
  'Wings of Ara-Anu': '{aereo}{aereo}|Fai un\'altra azione principale|in questo turno.',
+
+ # --- La Spedizione Scomparsa
+ 'Cursed Coin': '{moneta}{moneta}|Puoi riprendere in mano una {paura}|dalla tua area di gioco.',
+ 'Confused Compass': '{archeologo} su un sito {campo} gratis. Invece|di attivarlo, attiva la tessera in fondo|alla pila {liv1}.',
+ 'Improvised Weapon': '{esilia}{esilia}|{o}|Esilia questa carta per ottenere {freccia}.',
+ 'Thoughtful Gift': 'Esilia questa carta e {brucia}|per prendere in mano un {oggetto}.',
+ 'Soda Pop': 'Esilia questa carta per ottenere {bussola}|e rimettere in cima al mazzo|una carta che hai giocato.',
+ 'Dinghy': '{lampo}{bussola}|E un\'altra {bussola} se hai un {archeologo}|su un sito che richiede {barca}.',
+ 'Map to the Temple': 'Esilia questa carta per pescare|una carta dal fondo del mazzo|e ottenere {bussola}{bussola}.',
+ 'Calming Extract': 'Rimetti in cima una carta giocata, {esilia}|{o}|Esilia questa carta per {sconfiggi}.',
+ 'Notes on Guardians': 'Ottieni {tavoletta} per ogni {guardiano} sui siti|che occupi e per ogni {guardiano}|sconfitto, fino a 3.',
+ 'Flare Gun': '{lampo} Esilia questa carta per|{esilia}{bussola}{aereo}',
+ 'Radio Tranceiver': 'Usa il lato oro di un {assistente}|della riserva, poi mettilo in fondo|alla sua pila.',
+ "Prof. Kutil's Diary": 'Scegli 1, 2 o tutte e 3 fra:|{pesca}{esilia}{bussola}|se il {quaderno} è avanzato di 1, 3 o 5 righe.',
+ 'Motorcycle': '{lampo}{bussola}|E un\'altra {bussola} se hai un {archeologo}|su un sito che richiede {auto}.',
+ 'Saddle': 'Un dono di {guardiano} di nuovo usabile, {esilia}|{o}|Gira un dono non usato per {bussola}{bussola}{bussola}.',
+ 'Wicker Cart': 'Scegli 1, 2, 3 o tutte e 4 fra: dono di|{guardiano} di nuovo usabile, {esilia}{moneta}{bussola}|secondo i {guardiano} sconfitti: 0, 1, 2, 3+.',
+ 'Spectacles': '{bussola}{tavoletta}|In questo round puoi comprare|anche gli artefatti esiliati.',
+ 'Repaired Plane': 'Riporta sulla plancia un tuo|{archeologo} piazzato.',
+ "Miner's Helmet": '{lampo}{moneta}{bussola}|In questo round ignori le {paura}|negli effetti delle tessere sito.',
+ "Jeweler's Loupe": 'Metti un {gioiello} sulla tua lente:|lo ottieni dopo la prossima|ricerca con la lente.',
+ 'Walking Stick': '{archeologo} su un sito {campo} con sconto|di {stivale}. Puoi attivare anche|un sito {campo} vicino.',
+ 'Owl Idol': '{tavoletta}{tavoletta}{tavoletta}|{o}|{migliora} per ogni tuo spazio con un {idolo}.',
+ 'Tale of the Origin': '{gioiello}|In questo round puoi usare il dono|di un {guardiano} come {lampo}{tavoletta}.',
+ 'Mantle of Dusk': 'Se non hai carte in mano, {pesca}{pesca}.|Altrimenti ottieni {gioiello}.',
+ 'Dark Statuette': 'Guarda tutto il tuo mazzo. Lascia le {paura},|tieni fino a 2 carte e {brucia} le altre.',
+ 'Sacred Branch': 'Gira un dono di {guardiano} per ottenere|il suo costo: per ogni viaggio {bussola},|per una carta {pesca}.',
+ 'Magnetic Ore': '{freccia}|Puoi cambiare {moneta} in {bussola}|fino a 3 volte.',
+ "Guardian's Blessing": 'Se hai un dono di {guardiano} non usato,|ottieni {gioiello}. Altrimenti {freccia}|e un dono di nuovo usabile.',
+ 'Stone Calendar': 'Attiva un sito {campo}.|Puoi passare per iniziare il prossimo|round con una carta in più.',
+ 'Stone Feather': '{pesca}{tavoletta}|Metti una {tavoletta} sul tuo {quaderno}:|la ottieni dopo la prossima|ricerca col {quaderno}.',
+ 'Scepter of Kar-Kal': '{freccia}|{o}|Se lo giochi dalla mano, puoi esiliarlo|per prendere un {artefatto} della fila.',
+ 'Guardian Hatchling': '{bussola}{bussola}|{o}|Attiva un sito {liv1} con un {guardiano}.',
+ 'Gong of Awakening': '{moneta}{moneta}|{o}|Se lo giochi dalla mano, fino a 3 doni|di {guardiano} di nuovo usabili.',
+ 'Peculiar Egg': 'Nessun effetto.|{o}|Se lo giochi dalla mano, puoi|esiliarlo per {moneta}{sconfiggi}.',
  # --- promo
  'Saxophone': 'Usa il lato argento di fino a tre|{assistente} della plancia rifornimento.',
  "Soothsayer's Runes": "Scegli il mazzo di un avversario, prendi|una carta e copiane l'effetto. Poi|rimettila in cima al suo mazzo.",
@@ -266,7 +301,7 @@ def titolo(img, nome_it, tipo):
 
 def applica_faccia(img, tipo, faccia, forte=False):
     if forte:
-        zone = [(26, 500, 606, 748)] if tipo == 'oggetto' else [(80, 480, 604, 556), (44, 548, 604, 756)]
+        zone = [(14, 500, 614, 758)] if tipo == 'oggetto' else [(80, 480, 604, 556), (44, 548, 604, 768)]
         rgb = img.convert('RGB')
         for z in zone:
             rgb = cancella_forte(rgb, z)
@@ -313,7 +348,7 @@ def main():
         img = titolo(img, c['nome'], c['tipo'])
         faccia = FACCE.get(c['en'])
         if faccia:
-            img = applica_faccia(img, c['tipo'], faccia, c['id'].startswith('3'))
+            img = applica_faccia(img, c['tipo'], faccia, c['id'][0] in '32')
         out = os.path.join(OUT, os.path.basename(c['img']))
         img.convert('RGB').resize((520, round(520 * 882 / 632)), Image.LANCZOS).save(out, 'WEBP', quality=88)
         fatte += 1
@@ -331,7 +366,7 @@ if __name__ == '__main__':
                 img = Image.open(os.path.join(SRC, f)).convert('RGBA').resize((632, 882))
                 img = titolo(img, c['nome'], c['tipo'])
                 if c['en'] in FACCE:
-                    img = applica_faccia(img, c['tipo'], FACCE[c['en']], c['id'].startswith('3'))
+                    img = applica_faccia(img, c['tipo'], FACCE[c['en']], c['id'][0] in '32')
                 imgs.append(img)
         S = Image.new('RGB', (632 * min(4, len(imgs)), 882 * ((len(imgs) + 3) // 4)))
         for i, im in enumerate(imgs):

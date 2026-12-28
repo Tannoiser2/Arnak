@@ -375,6 +375,56 @@
    },
    "img": "res://assets/tessere/Guardians_Twisted_Paths/carta_4.webp",
    "esp": "sentieri"
+  },
+  {
+   "id": "gm1",
+   "costo": {
+    "brucia": 1,
+    "bussola": 2
+   },
+   "dono": {
+    "paga_viaggio_per": {
+     "paga": [
+      "stivale"
+     ],
+     "poi": [
+      {
+       "g": {
+        "freccia": 1
+       }
+      }
+     ]
+    }
+   },
+   "img": "res://assets/tessere/Guardians_Missing_Expedition/carta.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "gm2",
+   "costo": {
+    "viaggio": [
+     "aereo"
+    ],
+    "tavoletta": 2
+   },
+   "dono": {
+    "g": {
+     "bussola": 1
+    }
+   },
+   "img": "res://assets/tessere/Guardians_Missing_Expedition/carta_2.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "gm3",
+   "costo": {
+    "freccia": 2
+   },
+   "dono": {
+    "pesca": 1
+   },
+   "img": "res://assets/tessere/Guardians_Missing_Expedition/carta_3.webp",
+   "esp": "spedizione"
   }
  ],
  "idoli": [
@@ -763,6 +813,96 @@
    ],
    "img": "res://assets/tessere/Idols_Twisted_Paths/carta_10.webp",
    "esp": "sentieri"
+  },
+  {
+   "id": "im1",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im2",
+   "effetto": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_2.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im3",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_3.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im4",
+   "effetto": [
+    {
+     "paura": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_4.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im5",
+   "effetto": [
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_5.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im6",
+   "effetto": [
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_6.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im7",
+   "effetto": [
+    {
+     "speciale": "tessera_tempio_2"
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_7.webp",
+   "esp": "spedizione"
+  },
+  {
+   "id": "im8",
+   "effetto": [
+    {
+     "speciale": "tessera_tempio_2"
+    }
+   ],
+   "img": "res://assets/tessere/Idols_Missing_Expedition/carta_8.webp",
+   "esp": "spedizione"
   }
  ],
  "assistenti": [
@@ -1536,6 +1676,127 @@
    "img": "res://assets/tessere/Assistants_Twisted_Paths/carta_8.webp",
    "img_oro": "res://assets/tessere/Assistants_Twisted_Paths_retro/carta_8.webp",
    "esp": "sentieri",
+   "principale": false
+  },
+  {
+   "id": "am1",
+   "nome": "Studioso",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "tavoletta": 1
+        }
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "auto"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "viaggio": [
+      "auto"
+     ]
+    }
+   ],
+   "img": "res://assets/tessere/Assistants_Missing_Expedition/carta.webp",
+   "img_oro": "res://assets/tessere/Assistants_Missing_Expedition_retro/carta.webp",
+   "esp": "spedizione",
+   "principale": false
+  },
+  {
+   "id": "am2",
+   "nome": "Facchino",
+   "argento": [
+    {
+     "esilia": 1
+    }
+   ],
+   "oro": [
+    {
+     "pesca": 1
+    }
+   ],
+   "img": "res://assets/tessere/Assistants_Missing_Expedition/carta_2.webp",
+   "img_oro": "res://assets/tessere/Assistants_Missing_Expedition_retro/carta_2.webp",
+   "esp": "spedizione",
+   "principale": false
+  },
+  {
+   "id": "am3",
+   "nome": "Capitana",
+   "argento": [
+    {
+     "o": [
+      [
+       {
+        "migliora": 1
+       }
+      ],
+      [
+       {
+        "viaggio": [
+         "barca"
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "viaggio": [
+      "barca"
+     ]
+    }
+   ],
+   "img": "res://assets/tessere/Assistants_Missing_Expedition/carta_3.webp",
+   "img_oro": "res://assets/tessere/Assistants_Missing_Expedition_retro/carta_3.webp",
+   "esp": "spedizione",
+   "principale": false
+  },
+  {
+   "id": "am4",
+   "nome": "Domatrice",
+   "argento": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    }
+   ],
+   "oro": [
+    {
+     "g": {
+      "moneta": 1
+     }
+    },
+    {
+     "speciale": "ricarica_dono"
+    }
+   ],
+   "img": "res://assets/tessere/Assistants_Missing_Expedition/carta_4.webp",
+   "img_oro": "res://assets/tessere/Assistants_Missing_Expedition_retro/carta_4.webp",
+   "esp": "spedizione",
    "principale": false
   }
  ],

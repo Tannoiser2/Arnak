@@ -8,7 +8,7 @@ func nuova(lato: String, n: int = 2) -> Motore:
 	var m := Motore.new()
 	var gi := []
 	for i in n: gi.append({"nome": "G%d" % i, "ia": false})
-	m.nuova_partita({"giocatori": gi, "seme": 5, "lato": lato})
+	m.nuova_partita({"giocatori": gi, "seme": 5, "lato": lato, "espansioni": ["capi", "promo"]})
 	for g in m.s["giocatori"]:
 		for r in g["risorse"]: g["risorse"][r] = 20
 	m._menu()

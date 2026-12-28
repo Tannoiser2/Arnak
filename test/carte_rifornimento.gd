@@ -7,7 +7,7 @@ func ok(c: bool, t: String) -> void:
 func _init() -> void:
 	var ids := []
 	for id in Dati.tutte_le_carte():
-		if str(id).begins_with("3"):
+		if str(id).begins_with("3") or str(id).begins_with("21") or str(id).begins_with("22"):
 			ids.append(str(id))
 	ids.sort()
 	for id in ids:

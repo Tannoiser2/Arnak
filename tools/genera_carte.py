@@ -255,6 +255,46 @@ carta("3228",A,"Untainted Ruby","Rubino Incontaminato","Se non hai Paure nella t
 carta("3229",A,"Waystones","Pietre di Passaggio","Scambia di posto due tessere sito di livello I sulla mappa. Attivane una.",[{"speciale":"pietre_passaggio"}])
 carta("3230",A,"Wings of Ara-Anu","Ali di Ara-Anu","Ottieni 2 Aerei. Fai un'altra azione principale in questo turno.",[{"viaggio":["aereo","aereo"]},EXTRA])
 
+
+# ---------------- LA SPEDIZIONE SCOMPARSA (carte per la partita normale) ----------------
+def EQ(*poi): return {"speciale": "esilia_questa", "poi": list(poi)}
+def DM(*poi, esilia=True): return {"speciale": "se_dalla_mano", "poi": list(poi), "con_esilio": esilia}
+RD = {"speciale": "ricarica_dono"}
+carta("2101",O,"Cursed Coin","Moneta Maledetta","Guadagna 2 monete. Puoi riprendere in mano una Paura dalla tua area di gioco.",[G(moneta=2),{"speciale":"paura_in_mano"}])
+carta("2102",O,"Well Bucket","Secchio del Pozzo","Pesca 1 carta dal fondo del tuo mazzo.",[{"pesca_fondo":1}])
+carta("2103",O,"Confused Compass","Bussola Confusa","Manda gratis un archeologo su un sito di campo. Invece di attivarlo, attiva la tessera in fondo alla pila dei siti di livello I.",[{"scava":{"livello":"campo","gratis":True,"senza_attivare":True}},{"speciale":"attiva_pila","livello":"1","fondo":True}])
+carta("2104",O,"Improvised Weapon","Arma Improvvisata","Esilia fino a 2 carte. OPPURE esilia questa carta per guadagnare 1 punta di freccia.",[{"o":[[{"esilia":2}],[EQ(G(freccia=1))]]}])
+carta("2105",O,"Thoughtful Gift","Regalo Premuroso","Esilia questa carta e metti in gioco una carta dalla mano per prendere in mano un oggetto della fila.",[{"brucia":1},{"ottieni":{"tipo":"oggetto","dove":"mano","da":"fila"}}],esilia_se_stessa=True)
+carta("2106",O,"Soda Pop","Gazzosa","Esilia questa carta per guadagnare 1 bussola e rimettere in cima al mazzo una carta che hai giocato.",[G(bussola=1),{"in_cima":1}],esilia_se_stessa=True)
+carta("2107",O,"Dinghy","Gommone","Azione gratuita: guadagna 1 bussola, e un'altra se hai un archeologo su un sito che richiede una Barca.",[G(bussola=1),{"speciale":"bonus_viaggio_sito","mezzo":"barca"}],gratis=True)
+carta("2108",O,"Map to the Temple","Mappa del Tempio","Esilia questa carta per pescare 1 carta dal fondo del mazzo e guadagnare 2 bussole.",[{"pesca_fondo":1},G(bussola=2)],esilia_se_stessa=True)
+carta("2109",O,"Calming Extract","Estratto Calmante","Rimetti in cima al mazzo una carta giocata ed esilia una carta. OPPURE esilia questa carta per sconfiggere gratis un guardiano dove hai un archeologo.",[{"o":[[{"in_cima":1},{"esilia":1}],[EQ({"sconfiggi":{"gratis":True,"solo_mio_sito":True}})]]}])
+carta("2110",O,"Notes on Guardians","Appunti sui Guardiani","Guadagna 1 tavoletta per ogni guardiano sui siti che occupi e per ogni guardiano sconfitto (massimo 3).",[{"conta":{"ris":"tavoletta","per":"guardiani_tot","max":3}}])
+carta("2111",O,"Flare Gun","Pistola Lanciarazzi","Azione gratuita: esilia questa carta per esiliare una carta, guadagnare 1 bussola e ottenere 1 Aereo.",[{"esilia":1},G(bussola=1),{"viaggio":["aereo"]}],esilia_se_stessa=True,gratis=True)
+carta("2112",O,"Radio Tranceiver","Ricetrasmittente","Usa il lato oro di un assistente della riserva, poi mettilo in fondo alla sua pila.",[{"speciale":"assistente_della_riserva","oro":True}])
+carta("2113",O,"Prof. Kutil's Diary","Diario del Prof. Kutil","Scegli 1, 2 o tutte e 3 fra: pesca, esilia, 1 bussola, se il quaderno è avanzato di 1, 3 o 5 righe.",[{"speciale":"kutil"}])
+carta("2114",O,"Motorcycle","Motocicletta","Azione gratuita: guadagna 1 bussola, e un'altra se hai un archeologo su un sito che richiede un'Auto.",[G(bussola=1),{"speciale":"bonus_viaggio_sito","mezzo":"auto"}],gratis=True)
+carta("2115",O,"Saddle","Sella","Ricarica un dono ed esilia una carta. OPPURE gira a faccia in giù un dono non usato per guadagnare 3 bussole.",[{"o":[[RD,{"esilia":1}],[{"speciale":"spendi_dono","poi":[G(bussola=3)]}]]}])
+carta("2116",O,"Wicker Cart","Carretto di Vimini","Scegli 1, 2, 3 o tutte e 4 fra: ricarica un dono, esilia, 1 moneta, 1 bussola, secondo quanti guardiani hai sconfitto (0, 1, 2, 3 o più).",[{"speciale":"carro"}])
+carta("2117",O,"Spectacles","Occhiali","Guadagna 1 bussola e 1 tavoletta. In questo round puoi comprare anche gli artefatti esiliati.",[G(bussola=1,tavoletta=1),{"speciale":"flag","nome":"compra_esilio"}])
+carta("2118",O,"Repaired Plane","Aereo Riparato","Riporta sulla plancia un tuo archeologo piazzato.",[{"ritira":{"da":"qualsiasi"}}])
+carta("2119",O,"Miner's Helmet","Elmetto da Minatore","Azione gratuita: guadagna 1 moneta e 1 bussola. In questo round ignori le Paure degli effetti delle tessere sito.",[G(moneta=1,bussola=1),{"speciale":"flag","nome":"niente_paura_siti"}],gratis=True)
+carta("2120",O,"Jeweler's Loupe","Lente del Gioielliere","Metti un gioiello sulla tua lente: lo guadagni dopo la prossima ricerca con la lente.",[{"speciale":"premio_segnalino","seg":"lente","ris":{"gioiello":1}}])
+carta("2121",O,"Walking Stick","Bastone da Passeggio","Manda un archeologo su un sito di campo con uno sconto di 1 Stivale. Puoi attivare anche un sito di campo vicino.",[{"scava":{"livello":"campo","sconto":["stivale"]}},{"speciale":"campo_vicino"}])
+carta("2201",A,"Owl Idol","Idolo del Gufo","Guadagna 3 tavolette. OPPURE migliora una risorsa per ogni tuo spazio con un idolo.",[{"o":[[G(tavoletta=3)],[{"speciale":"migliora_per_idoli"}]]}])
+carta("2202",A,"Tale of the Origin","Racconto dell'Origine","Guadagna 1 gioiello. In questo round puoi usare il dono di un guardiano come azione gratuita per 1 tavoletta.",[G(gioiello=1),{"speciale":"flag","nome":"dono_tavoletta"}])
+carta("2203",A,"Mantle of Dusk","Mantello del Crepuscolo","Se non hai carte in mano, pesca 2 carte. Altrimenti guadagna 1 gioiello.",[{"speciale":"mantello_crepuscolo"}])
+carta("2204",A,"Dark Statuette","Statuetta Oscura","Guarda tutto il tuo mazzo. Lascia le Paure, tieni fino a 2 carte e metti in gioco le altre.",[{"speciale":"statuetta_oscura"}])
+carta("2205",A,"Sacred Branch","Ramo Sacro","Gira a faccia in giù il dono di un guardiano per ottenere il suo costo: 1 bussola per ogni viaggio, pesca per una carta.",[{"speciale":"ramo_sacro"}])
+carta("2206",A,"Magnetic Ore","Minerale Magnetico","Guadagna 1 punta di freccia. Puoi cambiare 1 moneta in 1 bussola fino a 3 volte.",[G(freccia=1)]+[{"scambio":{"paga":{"moneta":1},"poi":[G(bussola=1)]}}]*3)
+carta("2207",A,"Guardian's Blessing","Benedizione del Guardiano","Se hai un dono non usato, guadagna 1 gioiello. Altrimenti guadagna 1 punta di freccia e ricarica un dono.",[{"speciale":"benedizione"}])
+carta("2208",A,"Stone Calendar","Calendario di Pietra","Attiva un sito di campo. Puoi passare per iniziare il prossimo round con una carta in più.",[{"attiva":{"livello":"campo"}},{"speciale":"calendario_pietra"}])
+carta("2209",A,"Stone Feather","Piuma di Pietra","Pesca 1 carta e guadagna 1 tavoletta. Metti una tavoletta sul quaderno: la guadagni dopo la prossima ricerca col quaderno.",[{"pesca":1},G(tavoletta=1),{"speciale":"premio_segnalino","seg":"quaderno","ris":{"tavoletta":1}}])
+carta("2210",A,"Scepter of Kar-Kal","Scettro di Kar-Kal","Guadagna 1 punta di freccia. OPPURE, se l'hai giocato dalla mano, esilialo per prendere un artefatto della fila.",[{"o":[[G(freccia=1)],[DM({"ottieni":{"tipo":"artefatto","dove":"gioco","da":"fila"}})]]}])
+carta("2211",A,"Guardian Hatchling","Cucciolo di Guardiano","Guadagna 2 bussole. OPPURE attiva un sito di livello I con un guardiano.",[{"o":[[G(bussola=2)],[{"attiva":{"livello":"1","con_guardiano":True}}]]}])
+carta("2212",A,"Gong of Awakening","Gong del Risveglio","Guadagna 2 monete. OPPURE, se l'hai giocato dalla mano, ricarica fino a 3 doni.",[{"o":[[G(moneta=2)],[DM(RD,RD,RD,esilia=False)]]}])
+carta("2213",A,"Peculiar Egg","Uovo Curioso","Nessun effetto. OPPURE, se l'hai giocato dalla mano, esilialo per guadagnare 1 moneta e sconfiggere gratis un guardiano dove hai un archeologo.",[{"o":[[],[DM(G(moneta=1),{"sconfiggi":{"gratis":True,"solo_mio_sito":True}})]]}])
+
 # ---- metadati dal modulo TTS (viaggio, costo, punti, immagine) ----
 meta = {}
 for riga in open(os.path.join(os.path.dirname(__file__), 'meta.txt')):
@@ -302,7 +342,7 @@ for id_, c in carte.items():
 # espansione dall'id
 for c in carte.values():
     i = c["id"]
-    c["espansione"] = "promo" if i.startswith("9") else ("rifornimento" if i.startswith("3") else ("capi" if i.startswith("1") and i != "1208" else "base"))
+    c["espansione"] = "promo" if i.startswith("9") else ("rifornimento" if i.startswith("3") else ("spedizione" if i.startswith("2") and i[1] in "12" else ("capi" if i.startswith("1") and i != "1208" else "base")))
 # Paura: viaggio stivale
 carte["0000"]["viaggio"] = ["stivale"]; carte["0000"]["punti"] = -1
 

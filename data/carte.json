@@ -5208,6 +5208,983 @@
    "punti": 1,
    "img": "res://assets/carte/Wings_of_Ara-Anu.webp",
    "espansione": "rifornimento"
+  },
+  "2101": {
+   "id": "2101",
+   "tipo": "oggetto",
+   "en": "Cursed Coin",
+   "nome": "Moneta Maledetta",
+   "testo": "Guadagna 2 monete. Puoi riprendere in mano una Paura dalla tua area di gioco.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 2
+     }
+    },
+    {
+     "speciale": "paura_in_mano"
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Cursed_Coin.webp",
+   "espansione": "spedizione"
+  },
+  "2102": {
+   "id": "2102",
+   "tipo": "oggetto",
+   "en": "Well Bucket",
+   "nome": "Secchio del Pozzo",
+   "testo": "Pesca 1 carta dal fondo del tuo mazzo.",
+   "effetto": [
+    {
+     "pesca_fondo": 1
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Well_Bucket.webp",
+   "espansione": "spedizione"
+  },
+  "2103": {
+   "id": "2103",
+   "tipo": "oggetto",
+   "en": "Confused Compass",
+   "nome": "Bussola Confusa",
+   "testo": "Manda gratis un archeologo su un sito di campo. Invece di attivarlo, attiva la tessera in fondo alla pila dei siti di livello I.",
+   "effetto": [
+    {
+     "scava": {
+      "livello": "campo",
+      "gratis": true,
+      "senza_attivare": true
+     }
+    },
+    {
+     "speciale": "attiva_pila",
+     "livello": "1",
+     "fondo": true
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Confused_Compass.webp",
+   "espansione": "spedizione"
+  },
+  "2104": {
+   "id": "2104",
+   "tipo": "oggetto",
+   "en": "Improvised Weapon",
+   "nome": "Arma Improvvisata",
+   "testo": "Esilia fino a 2 carte. OPPURE esilia questa carta per guadagnare 1 punta di freccia.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "esilia": 2
+       }
+      ],
+      [
+       {
+        "speciale": "esilia_questa",
+        "poi": [
+         {
+          "g": {
+           "freccia": 1
+          }
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Improvised_Weapon.webp",
+   "espansione": "spedizione"
+  },
+  "2105": {
+   "id": "2105",
+   "tipo": "oggetto",
+   "en": "Thoughtful Gift",
+   "nome": "Regalo Premuroso",
+   "testo": "Esilia questa carta e metti in gioco una carta dalla mano per prendere in mano un oggetto della fila.",
+   "effetto": [
+    {
+     "brucia": 1
+    },
+    {
+     "ottieni": {
+      "tipo": "oggetto",
+      "dove": "mano",
+      "da": "fila"
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Thoughtful_Gift.webp",
+   "espansione": "spedizione"
+  },
+  "2106": {
+   "id": "2106",
+   "tipo": "oggetto",
+   "en": "Soda Pop",
+   "nome": "Gazzosa",
+   "testo": "Esilia questa carta per guadagnare 1 bussola e rimettere in cima al mazzo una carta che hai giocato.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "in_cima": 1
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Soda_Pop.webp",
+   "espansione": "spedizione"
+  },
+  "2107": {
+   "id": "2107",
+   "tipo": "oggetto",
+   "en": "Dinghy",
+   "nome": "Gommone",
+   "testo": "Azione gratuita: guadagna 1 bussola, e un'altra se hai un archeologo su un sito che richiede una Barca.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "bonus_viaggio_sito",
+     "mezzo": "barca"
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Dinghy.webp",
+   "espansione": "spedizione"
+  },
+  "2108": {
+   "id": "2108",
+   "tipo": "oggetto",
+   "en": "Map to the Temple",
+   "nome": "Mappa del Tempio",
+   "testo": "Esilia questa carta per pescare 1 carta dal fondo del mazzo e guadagnare 2 bussole.",
+   "effetto": [
+    {
+     "pesca_fondo": 1
+    },
+    {
+     "g": {
+      "bussola": 2
+     }
+    }
+   ],
+   "esilia_se_stessa": true,
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Map_to_the_Temple.webp",
+   "espansione": "spedizione"
+  },
+  "2109": {
+   "id": "2109",
+   "tipo": "oggetto",
+   "en": "Calming Extract",
+   "nome": "Estratto Calmante",
+   "testo": "Rimetti in cima al mazzo una carta giocata ed esilia una carta. OPPURE esilia questa carta per sconfiggere gratis un guardiano dove hai un archeologo.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "in_cima": 1
+       },
+       {
+        "esilia": 1
+       }
+      ],
+      [
+       {
+        "speciale": "esilia_questa",
+        "poi": [
+         {
+          "sconfiggi": {
+           "gratis": true,
+           "solo_mio_sito": true
+          }
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Calming_Extract.webp",
+   "espansione": "spedizione"
+  },
+  "2110": {
+   "id": "2110",
+   "tipo": "oggetto",
+   "en": "Notes on Guardians",
+   "nome": "Appunti sui Guardiani",
+   "testo": "Guadagna 1 tavoletta per ogni guardiano sui siti che occupi e per ogni guardiano sconfitto (massimo 3).",
+   "effetto": [
+    {
+     "conta": {
+      "ris": "tavoletta",
+      "per": "guardiani_tot",
+      "max": 3
+     }
+    }
+   ],
+   "viaggio": [
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Notes_on_Guardians.webp",
+   "espansione": "spedizione"
+  },
+  "2111": {
+   "id": "2111",
+   "tipo": "oggetto",
+   "en": "Flare Gun",
+   "nome": "Pistola Lanciarazzi",
+   "testo": "Azione gratuita: esilia questa carta per esiliare una carta, guadagnare 1 bussola e ottenere 1 Aereo.",
+   "effetto": [
+    {
+     "esilia": 1
+    },
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "viaggio": [
+      "aereo"
+     ]
+    }
+   ],
+   "esilia_se_stessa": true,
+   "gratis": true,
+   "viaggio": [
+    "auto",
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Flare_Gun.webp",
+   "espansione": "spedizione"
+  },
+  "2112": {
+   "id": "2112",
+   "tipo": "oggetto",
+   "en": "Radio Tranceiver",
+   "nome": "Ricetrasmittente",
+   "testo": "Usa il lato oro di un assistente della riserva, poi mettilo in fondo alla sua pila.",
+   "effetto": [
+    {
+     "speciale": "assistente_della_riserva",
+     "oro": true
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "barca"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Radio_Tranceiver.webp",
+   "espansione": "spedizione"
+  },
+  "2113": {
+   "id": "2113",
+   "tipo": "oggetto",
+   "en": "Prof. Kutil's Diary",
+   "nome": "Diario del Prof. Kutil",
+   "testo": "Scegli 1, 2 o tutte e 3 fra: pesca, esilia, 1 bussola, se il quaderno è avanzato di 1, 3 o 5 righe.",
+   "effetto": [
+    {
+     "speciale": "kutil"
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Prof_Kutils_Diary.webp",
+   "espansione": "spedizione"
+  },
+  "2114": {
+   "id": "2114",
+   "tipo": "oggetto",
+   "en": "Motorcycle",
+   "nome": "Motocicletta",
+   "testo": "Azione gratuita: guadagna 1 bussola, e un'altra se hai un archeologo su un sito che richiede un'Auto.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "bonus_viaggio_sito",
+     "mezzo": "auto"
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 2,
+   "punti": 2,
+   "img": "res://assets/carte/Motorcycle.webp",
+   "espansione": "spedizione"
+  },
+  "2115": {
+   "id": "2115",
+   "tipo": "oggetto",
+   "en": "Saddle",
+   "nome": "Sella",
+   "testo": "Ricarica un dono ed esilia una carta. OPPURE gira a faccia in giù un dono non usato per guadagnare 3 bussole.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "speciale": "ricarica_dono"
+       },
+       {
+        "esilia": 1
+       }
+      ],
+      [
+       {
+        "speciale": "spendi_dono",
+        "poi": [
+         {
+          "g": {
+           "bussola": 3
+          }
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Saddle.webp",
+   "espansione": "spedizione"
+  },
+  "2116": {
+   "id": "2116",
+   "tipo": "oggetto",
+   "en": "Wicker Cart",
+   "nome": "Carretto di Vimini",
+   "testo": "Scegli 1, 2, 3 o tutte e 4 fra: ricarica un dono, esilia, 1 moneta, 1 bussola, secondo quanti guardiani hai sconfitto (0, 1, 2, 3 o più).",
+   "effetto": [
+    {
+     "speciale": "carro"
+    }
+   ],
+   "viaggio": [
+    "auto",
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Wicker_Cart.webp",
+   "espansione": "spedizione"
+  },
+  "2117": {
+   "id": "2117",
+   "tipo": "oggetto",
+   "en": "Spectacles",
+   "nome": "Occhiali",
+   "testo": "Guadagna 1 bussola e 1 tavoletta. In questo round puoi comprare anche gli artefatti esiliati.",
+   "effetto": [
+    {
+     "g": {
+      "bussola": 1,
+      "tavoletta": 1
+     }
+    },
+    {
+     "speciale": "flag",
+     "nome": "compra_esilio"
+    }
+   ],
+   "viaggio": [
+    "barca",
+    "barca"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Spectacles.webp",
+   "espansione": "spedizione"
+  },
+  "2118": {
+   "id": "2118",
+   "tipo": "oggetto",
+   "en": "Repaired Plane",
+   "nome": "Aereo Riparato",
+   "testo": "Riporta sulla plancia un tuo archeologo piazzato.",
+   "effetto": [
+    {
+     "ritira": {
+      "da": "qualsiasi"
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo",
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Repaired_Plane.webp",
+   "espansione": "spedizione"
+  },
+  "2119": {
+   "id": "2119",
+   "tipo": "oggetto",
+   "en": "Miner's Helmet",
+   "nome": "Elmetto da Minatore",
+   "testo": "Azione gratuita: guadagna 1 moneta e 1 bussola. In questo round ignori le Paure degli effetti delle tessere sito.",
+   "effetto": [
+    {
+     "g": {
+      "moneta": 1,
+      "bussola": 1
+     }
+    },
+    {
+     "speciale": "flag",
+     "nome": "niente_paura_siti"
+    }
+   ],
+   "gratis": true,
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 3,
+   "img": "res://assets/carte/Miners_Helmet.webp",
+   "espansione": "spedizione"
+  },
+  "2120": {
+   "id": "2120",
+   "tipo": "oggetto",
+   "en": "Jeweler's Loupe",
+   "nome": "Lente del Gioielliere",
+   "testo": "Metti un gioiello sulla tua lente: lo guadagni dopo la prossima ricerca con la lente.",
+   "effetto": [
+    {
+     "speciale": "premio_segnalino",
+     "seg": "lente",
+     "ris": {
+      "gioiello": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "auto"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Jewelers_Loupe.webp",
+   "espansione": "spedizione"
+  },
+  "2121": {
+   "id": "2121",
+   "tipo": "oggetto",
+   "en": "Walking Stick",
+   "nome": "Bastone da Passeggio",
+   "testo": "Manda un archeologo su un sito di campo con uno sconto di 1 Stivale. Puoi attivare anche un sito di campo vicino.",
+   "effetto": [
+    {
+     "scava": {
+      "livello": "campo",
+      "sconto": [
+       "stivale"
+      ]
+     }
+    },
+    {
+     "speciale": "campo_vicino"
+    }
+   ],
+   "viaggio": [
+    "stivale",
+    "stivale"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Walking_Stick.webp",
+   "espansione": "spedizione"
+  },
+  "2201": {
+   "id": "2201",
+   "tipo": "artefatto",
+   "en": "Owl Idol",
+   "nome": "Idolo del Gufo",
+   "testo": "Guadagna 3 tavolette. OPPURE migliora una risorsa per ogni tuo spazio con un idolo.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "tavoletta": 3
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "migliora_per_idoli"
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Owl_Idol.webp",
+   "espansione": "spedizione"
+  },
+  "2202": {
+   "id": "2202",
+   "tipo": "artefatto",
+   "en": "Tale of the Origin",
+   "nome": "Racconto dell'Origine",
+   "testo": "Guadagna 1 gioiello. In questo round puoi usare il dono di un guardiano come azione gratuita per 1 tavoletta.",
+   "effetto": [
+    {
+     "g": {
+      "gioiello": 1
+     }
+    },
+    {
+     "speciale": "flag",
+     "nome": "dono_tavoletta"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Tale_of_the_Origin.webp",
+   "espansione": "spedizione"
+  },
+  "2203": {
+   "id": "2203",
+   "tipo": "artefatto",
+   "en": "Mantle of Dusk",
+   "nome": "Mantello del Crepuscolo",
+   "testo": "Se non hai carte in mano, pesca 2 carte. Altrimenti guadagna 1 gioiello.",
+   "effetto": [
+    {
+     "speciale": "mantello_crepuscolo"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 2,
+   "img": "res://assets/carte/Mantle_of_Dusk.webp",
+   "espansione": "spedizione"
+  },
+  "2204": {
+   "id": "2204",
+   "tipo": "artefatto",
+   "en": "Dark Statuette",
+   "nome": "Statuetta Oscura",
+   "testo": "Guarda tutto il tuo mazzo. Lascia le Paure, tieni fino a 2 carte e metti in gioco le altre.",
+   "effetto": [
+    {
+     "speciale": "statuetta_oscura"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 4,
+   "punti": 1,
+   "img": "res://assets/carte/Dark_Statuette.webp",
+   "espansione": "spedizione"
+  },
+  "2205": {
+   "id": "2205",
+   "tipo": "artefatto",
+   "en": "Sacred Branch",
+   "nome": "Ramo Sacro",
+   "testo": "Gira a faccia in giù il dono di un guardiano per ottenere il suo costo: 1 bussola per ogni viaggio, pesca per una carta.",
+   "effetto": [
+    {
+     "speciale": "ramo_sacro"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 2,
+   "img": "res://assets/carte/Sacred_Branch.webp",
+   "espansione": "spedizione"
+  },
+  "2206": {
+   "id": "2206",
+   "tipo": "artefatto",
+   "en": "Magnetic Ore",
+   "nome": "Minerale Magnetico",
+   "testo": "Guadagna 1 punta di freccia. Puoi cambiare 1 moneta in 1 bussola fino a 3 volte.",
+   "effetto": [
+    {
+     "g": {
+      "freccia": 1
+     }
+    },
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ]
+     }
+    },
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ]
+     }
+    },
+    {
+     "scambio": {
+      "paga": {
+       "moneta": 1
+      },
+      "poi": [
+       {
+        "g": {
+         "bussola": 1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Magnetic_Ore.webp",
+   "espansione": "spedizione"
+  },
+  "2207": {
+   "id": "2207",
+   "tipo": "artefatto",
+   "en": "Guardian's Blessing",
+   "nome": "Benedizione del Guardiano",
+   "testo": "Se hai un dono non usato, guadagna 1 gioiello. Altrimenti guadagna 1 punta di freccia e ricarica un dono.",
+   "effetto": [
+    {
+     "speciale": "benedizione"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Guardians_Blessing.webp",
+   "espansione": "spedizione"
+  },
+  "2208": {
+   "id": "2208",
+   "tipo": "artefatto",
+   "en": "Stone Calendar",
+   "nome": "Calendario di Pietra",
+   "testo": "Attiva un sito di campo. Puoi passare per iniziare il prossimo round con una carta in più.",
+   "effetto": [
+    {
+     "attiva": {
+      "livello": "campo"
+     }
+    },
+    {
+     "speciale": "calendario_pietra"
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Stone_Calendar.webp",
+   "espansione": "spedizione"
+  },
+  "2209": {
+   "id": "2209",
+   "tipo": "artefatto",
+   "en": "Stone Feather",
+   "nome": "Piuma di Pietra",
+   "testo": "Pesca 1 carta e guadagna 1 tavoletta. Metti una tavoletta sul quaderno: la guadagni dopo la prossima ricerca col quaderno.",
+   "effetto": [
+    {
+     "pesca": 1
+    },
+    {
+     "g": {
+      "tavoletta": 1
+     }
+    },
+    {
+     "speciale": "premio_segnalino",
+     "seg": "quaderno",
+     "ris": {
+      "tavoletta": 1
+     }
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Stone_Feather.webp",
+   "espansione": "spedizione"
+  },
+  "2210": {
+   "id": "2210",
+   "tipo": "artefatto",
+   "en": "Scepter of Kar-Kal",
+   "nome": "Scettro di Kar-Kal",
+   "testo": "Guadagna 1 punta di freccia. OPPURE, se l'hai giocato dalla mano, esilialo per prendere un artefatto della fila.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "freccia": 1
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "se_dalla_mano",
+        "poi": [
+         {
+          "ottieni": {
+           "tipo": "artefatto",
+           "dove": "gioco",
+           "da": "fila"
+          }
+         }
+        ],
+        "con_esilio": true
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Scepter_of_Kar-Kal.webp",
+   "espansione": "spedizione"
+  },
+  "2211": {
+   "id": "2211",
+   "tipo": "artefatto",
+   "en": "Guardian Hatchling",
+   "nome": "Cucciolo di Guardiano",
+   "testo": "Guadagna 2 bussole. OPPURE attiva un sito di livello I con un guardiano.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "bussola": 2
+        }
+       }
+      ],
+      [
+       {
+        "attiva": {
+         "livello": "1",
+         "con_guardiano": true
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 3,
+   "punti": 1,
+   "img": "res://assets/carte/Guardian_Hatchling.webp",
+   "espansione": "spedizione"
+  },
+  "2212": {
+   "id": "2212",
+   "tipo": "artefatto",
+   "en": "Gong of Awakening",
+   "nome": "Gong del Risveglio",
+   "testo": "Guadagna 2 monete. OPPURE, se l'hai giocato dalla mano, ricarica fino a 3 doni.",
+   "effetto": [
+    {
+     "o": [
+      [
+       {
+        "g": {
+         "moneta": 2
+        }
+       }
+      ],
+      [
+       {
+        "speciale": "se_dalla_mano",
+        "poi": [
+         {
+          "speciale": "ricarica_dono"
+         },
+         {
+          "speciale": "ricarica_dono"
+         },
+         {
+          "speciale": "ricarica_dono"
+         }
+        ],
+        "con_esilio": false
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 2,
+   "punti": 1,
+   "img": "res://assets/carte/Gong_of_Awakening.webp",
+   "espansione": "spedizione"
+  },
+  "2213": {
+   "id": "2213",
+   "tipo": "artefatto",
+   "en": "Peculiar Egg",
+   "nome": "Uovo Curioso",
+   "testo": "Nessun effetto. OPPURE, se l'hai giocato dalla mano, esilialo per guadagnare 1 moneta e sconfiggere gratis un guardiano dove hai un archeologo.",
+   "effetto": [
+    {
+     "o": [
+      [],
+      [
+       {
+        "speciale": "se_dalla_mano",
+        "poi": [
+         {
+          "g": {
+           "moneta": 1
+          }
+         },
+         {
+          "sconfiggi": {
+           "gratis": true,
+           "solo_mio_sito": true
+          }
+         }
+        ],
+        "con_esilio": true
+       }
+      ]
+     ]
+    }
+   ],
+   "viaggio": [
+    "aereo"
+   ],
+   "costo": 1,
+   "punti": 1,
+   "img": "res://assets/carte/Peculiar_Egg.webp",
+   "espansione": "spedizione"
   }
  },
  "mazzi_iniziali": {

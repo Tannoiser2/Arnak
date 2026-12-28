@@ -198,3 +198,37 @@
 3228 Artifact Untainted Ruby {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Untainted Ruby.webp
 3229 Artifact Waystones {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Waystones.webp
 3230 Artifact Wings of Ara-Anu {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Wings of Ara-Anu.webp
+2101 Item Cursed Coin {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Cursed Coin.webp
+2102 Item Well Bucket {'boat': 1, 'cost': 1, 'points': 1} All Cards/fronte/Well Bucket.webp
+2103 Item Confused Compass {'car': 2, 'cost': 1, 'points': 1} All Cards/fronte/Confused Compass.webp
+2104 Item Improvised Weapon {'car': 1, 'cost': 1, 'points': 1} All Cards/fronte/Improvised Weapon.webp
+2105 Item Thoughtful Gift {'plane': 1, 'cost': 1, 'points': 1} All Cards/fronte/Thoughtful Gift.webp
+2106 Item Soda Pop {'boat': 2, 'cost': 1, 'points': 1} All Cards/fronte/Soda Pop.webp
+2107 Item Dinghy {'boat': 2, 'cost': 2, 'points': 2} All Cards/fronte/Dinghy.webp
+2108 Item Map to the Temple {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Map to the Temple.webp
+2109 Item Calming Extract {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Calming Extract.webp
+2110 Item Notes on Guardians {'boat': 1, 'cost': 2, 'points': 1} All Cards/fronte/Notes on Guardians.webp
+2111 Item Flare Gun {'car': 1, 'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Flare Gun.webp
+2112 Item Radio Tranceiver {'boat': 1, 'car': 1, 'cost': 2, 'points': 1} All Cards/fronte/Radio Tranceiver.webp
+2113 Item Prof. Kutil's Diary {'boat': 1, 'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Prof Kutils Diary.webp
+2114 Item Motorcycle {'car': 2, 'cost': 2, 'points': 2} All Cards/fronte/Motorcycle.webp
+2115 Item Saddle {'car': 1, 'cost': 3, 'points': 2} All Cards/fronte/Saddle.webp
+2116 Item Wicker Cart {'car': 2, 'cost': 3, 'points': 1} All Cards/fronte/Wicker Cart.webp
+2117 Item Spectacles {'boat': 2, 'cost': 3, 'points': 2} All Cards/fronte/Spectacles.webp
+2118 Item Repaired Plane {'plane': 2, 'cost': 3, 'points': 2} All Cards/fronte/Repaired Plane.webp
+2119 Item Miner's Helmet {'car': 1, 'cost': 3, 'points': 3} All Cards/fronte/Miners Helmet.webp
+2120 Item Jeweler's Loupe {'car': 1, 'cost': 3, 'points': 1} All Cards/fronte/Jewelers Loupe.webp
+2121 Item Walking Stick {'boot': 2, 'cost': 3, 'points': 1} All Cards/fronte/Walking Stick.webp
+2201 Artifact Owl Idol {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Owl Idol.webp
+2202 Artifact Tale of the Origin {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Tale of the Origin.webp
+2203 Artifact Mantle of Dusk {'plane': 1, 'cost': 4, 'points': 2} All Cards/fronte/Mantle of Dusk.webp
+2204 Artifact Dark Statuette {'plane': 1, 'cost': 4, 'points': 1} All Cards/fronte/Dark Statuette.webp
+2205 Artifact Sacred Branch {'plane': 1, 'cost': 3, 'points': 2} All Cards/fronte/Sacred Branch.webp
+2206 Artifact Magnetic Ore {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Magnetic Ore.webp
+2207 Artifact Guardian's Blessing {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Guardians Blessing.webp
+2208 Artifact Stone Calendar {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Stone Calendar.webp
+2209 Artifact Stone Feather {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Stone Feather.webp
+2210 Artifact Scepter of Kar-Kal {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Scepter of Kar-Kal.webp
+2211 Artifact Guardian Hatchling {'plane': 1, 'cost': 3, 'points': 1} All Cards/fronte/Guardian Hatchling.webp
+2212 Artifact Gong of Awakening {'plane': 1, 'cost': 2, 'points': 1} All Cards/fronte/Gong of Awakening.webp
+2213 Artifact Peculiar Egg {'plane': 1, 'cost': 1, 'points': 1} All Cards/fronte/Peculiar Egg.webp
